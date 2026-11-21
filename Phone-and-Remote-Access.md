@@ -1,0 +1,91 @@
+# Phone and remote access
+
+By default Busybits only accepts connections from the computer it runs on. There are three ways to reach it from a phone, from
+the simplest (and least protected) to the safest.
+
+![Busybits on a phone: usage at the top and the room list as a drawer](images/phone.png)
+
+| Way | Protection | Needs |
+| --- | --- | --- |
+| **Same Wi-Fi, no login** | None: anyone on the network sees the office | One setting |
+| **Phone login with HTTPS** (recommended) | Username, password, HTTPS and a restricted local CA | A clone of the repository for the setup step |
+| **Away from home** (Tailscale) | The login port, published only to your devices | Phone login + Tailscale |
+
+## Same Wi-Fi, no login
+
+```bash
+echo "HABBLAUD_HOST=0.0.0.0" >> ~/.config/habblaud/env
+systemctl --user restart busybits
+```
+
+(Use `set_env`, the helper in [[Settings Reference]], to avoid duplicate lines.) Then open `http://<computer-ip>:4747` on the
+phone (Linux: `hostname -I`; macOS: `ipconfig getifaddr en0`). To open it by name add `HABBLAUD_ALLOWED_HOSTS=my-mac.local`.
+
+> With this, any device on the network can see the agents' activity (commands, files, session titles). Use it only on
+> trusted networks. **The terminal, answering, messages and New agent stay off while the port is exposed.** To go back, delete
+> the `HABBLAUD_HOST` line and restart. From a clone with Docker: `printf 'HABBLAUD_BIND=0.0.0.0\n' > .env && npm run docker:up -- --no-build`.
+
+## Phone with login and HTTPS (approving requests)
+
+A **second port** with a username, a password and HTTPS. Port 4747 stays local (hooks, plugins and your browser keep working
+without a login); the remote port goes to the network and every request on it needs a login. What separates the two is the
+port a connection arrived on, never the Host header. Nothing exists until you run the setup.
+
+> The setup script is **not in the npm package yet** (there is no `busybits remote` command): run it from a clone of the
+> repository. It writes into `~/.config/habblaud/env` and `~/.habblaud/remote-tls`, which a packaged install's service reads
+> after a restart, so the clone is only needed for this step.
+
+```bash
+npm run remote:setup                  # from a clone: username, password, address name, optional own address
+systemctl --user restart busybits     # packaged/Node install (macOS: launchctl kickstart -k gui/$UID/com.busybits.server)
+npm run docker:up                     # Docker install, instead of the restart
+```
+
+Options: `--user <name>`, `--name <name>` (address `<name>.local`, default `busybits`), `--domain <address>` (your own address,
+needs a DNS entry on your router), `--no-service`, `--off` (turn it off, keeping the CA).
+
+The script writes the username (`HABBLAUD_REMOTE_USER`) and only the **scrypt hash** of the password
+(`HABBLAUD_REMOTE_PASSWORD_HASH`); plain-text passwords are rejected by the server. It creates a local CA and the server
+certificate in `~/.habblaud/remote-tls` and leaves a service announcing `<name>.local` on the network (mDNS). Open
+`https://<name>.local` on the phone (add `:4748` if 443 was taken). The first time, accept the warning, tap **Install the
+Busybits certificate** and trust it (iPhone: Settings › Profile Downloaded › Install, then Settings › General › About ›
+Certificate Trust Settings; Android: Security › Encryption & credentials › Install a certificate › CA certificate), checking
+the fingerprint the setup showed.
+
+- **Restricted CA:** it only signs `localhost`, `.local` names, your own address and private-network IPs; even if its key
+  leaked, a certificate for any other site would be rejected. The CA key never goes into the container.
+- **What the phone can do** is set by `HABBLAUD_REMOTE_ALLOW`: `permissions` (the default: approve or deny requests and answer
+  questions), `messages`, `terminal` (live terminal and deliveries; the interactive terminal never works from the phone),
+  `spawn` (New agent), `demo`, comma-separated, or `none` (view only).
+- **Deliveries:** with `terminal` allowed, the box button lists what each agent finished, with a summary and attachments.
+- **Session:** 30 days; changing the password ends all sessions; **Settings › Phone access › Sign out** ends one. After 5
+  wrong passwords in a row, each new attempt waits from 1 second up to 5 minutes.
+- **Without HTTPS** the remote port does not start; `HABBLAUD_REMOTE_INSECURE_HTTP=1` forces plain HTTP (password and cookie in
+  the clear): do not.
+
+## Away from home (Tailscale)
+
+With Tailscale on the computer and the phone:
+
+```bash
+tailscale serve --bg --https=443 https+insecure://127.0.0.1:443
+```
+
+publishes the remote (login) port only to your own devices, with a valid certificate at
+`https://<computer>.<tailnet>.ts.net`; add that name to `HABBLAUD_ALLOWED_HOSTS`. Always point it at the remote port, **never
+at 4747** (which has no login).
+
+## Using it on a phone
+
+The interface adapts to small screens: usage at the top, rooms in a drawer, details opening from the bottom, a **More** menu in
+the top bar, the chat view by default and a soft-key bar for the terminal. Phones cannot edit rooms.
+**Dictation** (New agent and the message box) needs `whisper-cli` and `ffmpeg` on the computer and never sends your voice off it.
+
+## Limits
+
+- The phone can never use the interactive terminal, the character editor or room renaming.
+- Everything it does is recorded in the audit log ([[Security and Privacy]]).
+- Whoever has the password gets what you allowed with `HABBLAUD_REMOTE_ALLOW`: choose a strong one and allow only what you need.
+- If the computer's IP changes, `docker:up` re-issues the server certificate with the same CA when needed.
+
+Step by step with an AI agent: [[Guided Install Phone Access]].

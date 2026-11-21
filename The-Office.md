@@ -1,0 +1,171 @@
+# The office
+
+Each project with an open session becomes a **room** along the hallway; each session becomes a **character**. The building
+also has a lobby with elevators, a kitchen, restrooms and a lounge. When you close a project's last session, the last
+character turns off the lights and leaves, and the room becomes a garden until a new project arrives.
+
+![Overview: rooms with agents at desks, per-account usage at the top, rooms and agents on the left, activity feed at the bottom](images/office.png)
+
+## What each character is doing
+
+| State | What you see |
+| --- | --- |
+| **Working** | At the desk, typing. A bubble shows the activity: reading, editing, terminal, tests, searching... |
+| **Needs you** | Rushes to the desk and raises a hand with a blinking alert: it is waiting for a permission or an answer. |
+| **Waiting on shell** | Finished its turn but left a command running (tests, build, deploy). Hourglass over its head, popcorn first; after 3 minutes it crosses its arms, after 10 it gathers cobwebs, after 25 it dozes off. When the command ends it celebrates with confetti (or gets a rain cloud if it failed). |
+| **Waiting for background agents** | Finished its turn while background agents still run. The terminal shows each agent's type, task and elapsed time. |
+| **Idle** | Wanders: coffee, the water cooler, the lounge, the mirror. With idle coworkers it joins a hangout ([[Social Life]]). After 10 minutes without moving it dozes off. |
+| **Tired** (on top of any state) | Context window nearly full, or the account's quota used up. See below. |
+| **Finished / failed, not seen yet** (on top of any state) | A green check (or a rain cloud) over the head and a chip in the sidebar, until *you* open the agent. |
+| **Subagent done** | Walks to the agent that called it, delivers the result and leaves by elevator. |
+| **Session ended** | Leaves; if it was the last one, it turns off the lights on the way out. |
+
+Each character has a **unique Brazilian name** (Marina, Henrique, Luan...) that lasts as long as the session, and a colored
+chip with the **account letter**. You can pin a project's character or give your agents fixed names and roles: see
+[[Floor Editor and My Office]] (which also covers the declared team roster).
+
+### Tired agents
+
+An agent is **getting tired** from **75%** of its context window (a sweat drop floats over its head) and **tired** from
+**90%**, or when its account's 5-hour or weekly quota is at 100%, or a Codex workspace has no credits: it walks about a third
+slower and, seated, yawns every ten seconds or so. It recovers by itself when the context drops (`/compact`, `/clear`) or the
+quota resets; unknown numbers never count as tired. When a **main agent** becomes tired the office posts one notice
+("Marina is overloaded: context 92%"). It is informational: no button, and nothing starts a new session.
+
+### Finished and failed marks
+
+A finished turn, a finished job or a failed job or subagent keeps its mark until you open the agent (details or terminal) or
+click it. The time you saw it is saved, so a dismissed mark does not come back after a restart. Only your own screen clears
+it: a phone looking at the agent does not. A finished job or failed subagent also stays in the office for up to 12 hours
+until you see it.
+
+### Office party
+
+The confetti button in the top bar (or `Ctrl+K` then *Office party*) calls every present character to one room to celebrate
+for a couple of minutes and then go back. It is purely visual: no agent or session changes. On a phone it sits in the top
+bar's **More** menu.
+
+![The office party: every character gathered in one room with confetti](images/party.png)
+
+## What you can do on the screen
+
+- **Top bar:** counters (rooms, agents, working, subagents, shells running, need you), per-account usage, the connection and
+  the version (which turns into a **New version** badge when one is out).
+- **Side panel:** search, account filter, and the rooms with their agents.
+- **Details drawer:** click a character to see its activity, tasks, subagents, timeline and stats (tools, tokens, cost, lines
+  changed, model, branch).
+- **Feed:** the latest activity across the whole office.
+- **Camera:** drag to move, scroll to zoom, double-click a character to follow it.
+- **Command palette:** `Ctrl+K` (`Cmd+K` on a Mac) or `/` opens a fuzzy search over agents, rooms, board tasks and actions
+  (New agent, Board, Settings, Help, Demo, sounds, timelapse, buildings, Office party). `?` lists the shortcuts; the
+  single-key ones never fire inside a text field, the terminal or a dialog.
+- **Shortcuts:** `F` follow the selected one, `T` terminal, `L` timelapse, `M` My day, `P` next request, `O` or `0` overview,
+  `Esc` clear selection, `[` side panel, `]` feed, arrows or `WASD` move, `+` `-` zoom, `N` new agent, `B` board, `,` settings,
+  `G` getting started, `H` help.
+
+## Names, bubbles and movement
+
+In **Settings** you choose how busy the screen looks:
+
+| Setting | Options |
+| --- | --- |
+| **Character names** (labels) | Always, Automatic, or Only when pointing |
+| **Activity bubbles** | All, Important, or None |
+| **Movement around the office** | Calm, Normal or Lively |
+| **FPS limit** | 60, 30 or 15 (an upper bound: the map slows itself down when nothing moves) |
+| **Battery saver** | Automatic (phones and laptops on battery), On or Off: lowers the frame rate and drops blur and big shadows |
+
+## Themes, wallpaper and time of day
+
+- **Office theme** (Settings › Appearance): **Automatic** follows the calendar (Halloween in October, Christmas from November 1
+  to December 26, the original look otherwise), or choose None, Christmas or Halloween. The choice is saved in this browser
+  and keeps all paths and animations. More themes are in development.
+- **Day and night** follows local time: dusk and dawn take a warm tone, streetlights and lit rooms glow at night. In
+  **Settings › Day/night cycle** choose automatic, always day or always night. `?hora=21:30` in the address tests a time.
+- **Sounds** come off. Turned on in **Settings › Sounds** they are synthesized in the browser and quiet: typing, the elevator
+  ding, the bell when someone needs you, the click of a finished task. A master volume and per-category switches exist; with
+  the tab hidden only the bell rings.
+- **Languages:** the interface is in Portuguese, English, Spanish and French and follows the browser; pin one in
+  **Settings › Language**. Texts the server builds follow `HABBLAUD_LANG`.
+- **Wallpaper mode:** add `?wallpaper=1` (<http://localhost:4747/?wallpaper=1>) to show the office alone: no panels, sounds,
+  notifications or dialogs, and nothing on the page can change anything. A small panel keeps each account's usage and the
+  zoom buttons; after 45 seconds without a touch the view returns to the whole office, drawn at 30 frames per second. With
+  [Lively Wallpaper](https://github.com/rocksdanister/lively) on Windows: **Add Wallpaper**, paste that address, **OK**.
+
+![Wallpaper mode: only the office, the usage panel and the zoom buttons](images/wallpaper.png)
+
+## GitHub in the office
+
+No token and no internet: Busybits reads the calls in the transcripts (`gh pr create`, `gh pr merge`, `git push`,
+`gh run watch`, `gh pr checks`, `gh release create` and the GitHub MCP tools) and their results.
+
+| Event | What happens |
+| --- | --- |
+| PR opened or merged, release published | Confetti, everyone celebrates and a banner says why ("PR #12 merged!") for about 12 seconds |
+| Red CI | A rotating beacon in the room corners, a reddish floor and a "!" bubble, until a green CI or for 10 minutes |
+| Push | Just the notice and the feed |
+
+Only what happens live livens up the room; whatever was already in the transcripts goes only to the history. With "reduce
+motion" on in the system, nothing flashes or spins.
+
+## My day, timelapse and history
+
+- **My day** (`M`): where the day went. How much time the agents worked and, highlighted, how much they spent **waiting on
+  you**, with the longest waits, charts by hour, project and account, tokens and cost. Busybits keeps the last 30 days. The
+  time is agent time (two agents for an hour count as two hours) and the day follows your browser's time zone. The picker
+  also has **This week**, **Last week**, **Last 7 days**, **Last 30 days** and earlier weeks (weeks start on your language's
+  first day of the week): the title becomes "My week", **By hour** becomes **By day**, and tiles, projects, waits and accounts
+  add up the whole range, with an average per active day. API: `GET /api/stats?day=YYYY-MM-DD[&to=YYYY-MM-DD]` (up to 31 days).
+- **Timelapse** (`L`): replays the day at 60x, 180x or 600x, with a draggable timeline, peak markers and **Back to live**.
+  The server records the timeline **from the moment it is on** (the past cannot be rebuilt): one-line summaries, no
+  conversations, kept for 7 days by default. `HABBLAUD_TIMELINE=0` turns recording off.
+- **Session history** (the clock in the top bar): sessions of the last 7 days across all accounts, searchable; an ended
+  session opens read-only in the terminal.
+- **Performance panel** (the gauge icon): CPU, memory, event-loop delay and workload per machine, plus FPS, frame time and
+  frame pacing in the browser. It polls only while open.
+- **Covered canvases do not draw:** when windows hide about 85% of the office, it stops drawing and redraws once when it
+  shows again.
+
+## Office inbox (your desk)
+
+Agents and scripts can leave something on your desk:
+
+```bash
+busybits post --title "ROO7-1234 rejected in QA" --link https://example.com/ROO7-1234 --key ROO7-1234
+```
+
+In **My office** the open items show up as a stack of papers with a count; the sending agent walks over with the paper (a
+courier does when it came from a script) and a bell rings. Click the stack (or the desk button in the top bar) to read, open
+the link and **Resolve** each item. The same `--key` updates an item instead of duplicating it, and reopens it if resolved.
+Options: `--title` (required, up to 200 characters), `--body` (up to 8 KB), `--link` (http or https), `--key`, `--source`.
+
+## Resting when nothing is happening
+
+Busybits is always on, so when nothing is going on it goes quiet. After **1 minute with no live agents and nobody looking at
+the office** (no page, no phone) the server *rests*: the readers of each tool's sessions, the usage and statistics clocks
+and the office clock slow down to every 5 to 10 seconds (the account usage refresh to every 5 minutes), nothing is built or
+sent to pages, and the internal event-loop meter is switched off. An idle server drops to almost no CPU (about 0.01% of one
+core on an empty office, from about 0.75%).
+
+It wakes **at once**, and every reader does one poll right away, when:
+
+- a page opens the office (computer or phone) or you do anything over HTTP (a click, a command like `busybits task`);
+- an agent hook posts an event (Claude Code, Codex, Grok);
+- a file changes in a watched sessions folder (Claude Code, Codex and Grok report new sessions through the file system);
+- a satellite sends an agent, a notice or a result to a central (a satellite that only sends its heartbeat does not wake it).
+
+What keeps working while it rests: hooks, attention and permission or message requests are delivered immediately (they wake
+it first); the satellite heartbeat (every 10 s), the central's keepalive and building links keep their rhythm, because their
+peers depend on it. A source with no file event to listen to (Antigravity, Cursor, Gentle Shell, Agent Hub, OpenCode) notices a
+brand-new session on its next slow poll, so it can show up up to 10 to 15 seconds late until something else wakes the server;
+once an agent is there everything runs at full speed again. The **Performance** panel (top bar) shows `Rest: resting` or
+`awake (N wake-ups)` for each machine, and `/api/health` has a `rest` field. Set `HABBLAUD_REST=0` to turn it off.
+
+## Limits
+
+- Busybits shows only **open** sessions and only what the tools write to disk; formats are not a documented contract and
+  can change between tool versions.
+- The simulation of social life, coins and personalities lives in the browser and has no effect on real agents.
+- Timelapse and stats only cover the time Busybits was running.
+
+Next: [[Social Life]], [[Agents and Sources]], [[Settings Reference]].

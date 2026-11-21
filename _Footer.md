@@ -1,0 +1,1 @@
+Busybits is an independent project, not affiliated with Anthropic. Based on [Habblaud](https://github.com/marmottajr/habblaud) by Márcio Junior (MIT). Report bugs at [busybits-issues](https://github.com/Midnightgb/busybits-issues/issues). These pages are synced from `docs/wiki/` in the repository: see [[Contributing]].

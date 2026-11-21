@@ -1,0 +1,109 @@
+# Troubleshooting and FAQ
+
+> Commands here are for a packaged (npm) install. From a clone, the same steps are `npm run setup`, `npm run mod:install`,
+> `npm run codex:install`, `npm run pi:install`, `npm run mod:status`, `npm run satellite:pair` and `npm start`. Docker, the
+> Codex bridge and the phone login setup exist only in a clone.
+
+**First check, always:**
+
+```bash
+busybits status
+curl -s http://127.0.0.1:4747/api/health
+journalctl --user -u busybits -n 80      # the service log on Linux
+```
+
+`/api/health` shows the version, whether the terminal, answering and messages are on, each source and each account's usage state.
+
+## The office is empty
+
+Only **open** sessions show up. Check one is running and the account was detected at `http://localhost:4747/api/health`. If
+your account folders are elsewhere, set `HABBLAUD_CLAUDE_DIRS=/path/account1,/path/account2` in the env file
+([[Settings Reference]]). For other tools see [[Agents and Sources]] (Cursor and OpenCode, for example, have their own rules).
+
+A session of Antigravity, Cursor, Gentle Shell, Agent Hub or OpenCode can take up to 10 to 15 seconds to appear when the server
+was resting (no live agents and nobody looking): those tools have no file event that wakes it. Opening the office wakes it at
+once. `/api/health` shows `rest.resting`; `HABBLAUD_REST=0` turns rest off ([[The Office]]).
+
+## Usage shows "no data" or "outdated"
+
+Run `busybits setup` and check with `busybits status`. Numbers arrive after the next reply in an open session of that account;
+in a session opened before the install run `/reload-plugins` or reopen it. A **—** instead of a percentage means the window has
+reset since the last collection. On Claude Code older than 2.1.287 the statusline tap exists only in a clone
+(`npm run usage:install`).
+
+## The mod does not load in a session
+
+`busybits status` shows the Claude Code version (the mod needs 2.1.287 or newer) and, per account, whether the plugins are
+installed and enabled. In a session opened before the install run `/reload-plugins`; `/plugin` shows the loaded mods. Mods do
+not run with `"disableAllHooks": true` in the account's `settings.json` or with `claude --safe-mode`.
+
+## "Port 4747 is already in use"
+
+Another Busybits is running (often the service itself, or a `busybits start` in a terminal). Stop it
+(`systemctl --user stop busybits`, or Ctrl+C) or change the port: `set_env HABBLAUD_PORT 4848 && systemctl --user restart
+busybits` (the helper is in [[Settings Reference]]).
+
+## It does not open on my phone
+
+Check `HABBLAUD_HOST=0.0.0.0` is in the env file and you restarted, that the phone is on the same Wi-Fi and that the firewall
+allows port 4747. By IP it works at once; to use a name add `HABBLAUD_ALLOWED_HOSTS`. See [[Phone and Remote Access]].
+
+## The terminal does not open
+
+The terminal exists only with Busybits reachable only from this computer. Check the env file has no `HABBLAUD_HOST=0.0.0.0`,
+`HABBLAUD_TERMINAL=0` or `HABBLAUD_PTY=0`, and open it through `http://localhost:4747` (an IP or a name from
+`HABBLAUD_ALLOWED_HOSTS` is refused). The service log says whether the terminal is on and, if not, why. On Linux without build
+tools `node-pty` may be missing: the app says so in one line and **New agent** still works.
+
+## The permission request or question does not show up in the office
+
+`busybits status` says, per account, whether the `busybits-permissions` plugin is installed and enabled (and whether an old
+hook was left alongside, which would make two answer). The request is only diverted with some Busybits page open through
+`http://localhost` and with the terminal on. Sessions opened before the install load the plugin with `/reload-plugins`. For
+agent questions the plugin must be 0.6.0 or newer: run `busybits setup` after updating.
+
+## Codex does not show up (or shows up late)
+
+The service log says how many Codex accounts were found; if none, set `HABBLAUD_CODEX_DIRS`. Without hooks Codex shows up
+through its files, written only after each step: run `busybits setup`, **approve the hooks in `/hooks` inside Codex**, and check
+with `busybits status`. A freshly opened CLI session appears with its **first message**.
+
+## The message box does not show up (or stays queued)
+
+The box shows only for main agents whose session has the `busybits-messages` plugin connected: `busybits status`, then
+`/reload-plugins` in sessions opened before the install. Messages follow the terminal's safeguard and
+`HABBLAUD_MENSAGENS=0` turns them off. A message that stays queued and fails with "the session didn't fetch the message" means
+the session stopped asking Busybits (it closed, or the plugin was turned off).
+
+## A machine shows offline
+
+Windows shuts an idle WSL down: open a WSL terminal, or see the keep-awake tips in [[Multiple Machines]]. Otherwise check
+`busybits status` on that machine and that Tailscale is up on both.
+
+## In Docker
+
+- A closed session stays in the office: Claude Code was force-quit without deleting its own entry (Docker cannot check the
+  process). With Node (`npm start`) Busybits checks processes and this does not happen.
+- An account outside `/Users` does not show: Docker Desktop shares only some Mac folders; add it in *Settings › Resources ›
+  File sharing*.
+- Start from scratch: `npm run docker:down`, `docker volume rm habblaud_habblaud-data` (deletes the saved names), then
+  `npm run docker:up`.
+
+## FAQ
+
+**Does Busybits send my code or conversations anywhere?** No. See [[Security and Privacy]].
+
+**Does it work without Claude Code?** Yes, for the other tools ([[Agents and Sources]]), or in demo mode.
+
+**Can I use it on Windows?** Through WSL, or as a satellite of a central office ([[Multiple Machines]]).
+
+**Do the agents change because of the social life?** No; it is only a show ([[Social Life]]).
+
+**How do I update or go back?** `busybits update` and `busybits update --rollback` ([[Getting Started]]).
+
+**Where do I report a bug?** [busybits-issues](https://github.com/Midnightgb/busybits-issues/issues): include your version and
+OS and redact paths, chat text and tokens first.
+
+**Disclaimer:** Busybits is independent and not affiliated with, sponsored or endorsed by Anthropic. "Claude" and "Claude Code"
+are trademarks of Anthropic. It reads local files in formats that are not documented and may change: after a tool update,
+Busybits may stop working fully or partially until adjusted.
