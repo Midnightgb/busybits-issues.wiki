@@ -126,6 +126,7 @@ sed -i '/^HABBLAUD_PORT=/d' ~/.config/habblaud/env                    # back to 
 | Phone alerts (ntfy) | [[Notifications]] |
 | Language | Pin the interface language for this browser |
 | Characters › Default style, My avatar | Appearance for new agents, your own character and traits |
+| My avatar › Pet | A cat in your office (off by default): coat, name and name tag; teammates see it on your floor |
 | Machines | Pairing codes, revoke, last seen ([[Multiple Machines]]) |
 | Phone access | Sign out ([[Phone and Remote Access]]) |
 | Buildings | Linked buildings ([[Buildings and Teammates]]) |

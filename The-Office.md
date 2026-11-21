@@ -32,6 +32,15 @@ slower and, seated, yawns every ten seconds or so. It recovers by itself when th
 quota resets; unknown numbers never count as tired. When a **main agent** becomes tired the office posts one notice
 ("Marina is overloaded: context 92%"). It is informational: no button, and nothing starts a new session.
 
+The context window it measures against comes from, in this order: the window **you configured** with `/autocompact <tokens>`
+(Busybits reads that one key, `autoCompactWindow`, from the project's `.claude/settings.local.json` and
+`.claude/settings.json` and the account's `settings.json`; it is capped by the model window the session reported, as Claude
+Code does) > the window the session **reported** (the Busybits mod, or the statusline tap from `npm run usage:install`, which wraps
+the statusline you already have) > an **estimate** from the model (500k for Claude 5, 1M for `[1m]`, otherwise 200k). The context
+meter in the agent details ends with "(reported)", "(auto-compact setting)" or "(estimated)" and its tooltip says how to get the real
+window; when it is only an estimate, the tired chip and the hover tip say "(estimated window)". `CLAUDE_CODE_AUTO_COMPACT_WINDOW`
+is an environment variable of the session itself and is not visible to Busybits: the reported window is the way to see it.
+
 ### Finished and failed marks
 
 A finished turn, a finished job or a failed job or subagent keeps its mark until you open the agent (details or terminal) or
@@ -93,6 +102,16 @@ In **Settings** you choose how busy the screen looks:
   [Lively Wallpaper](https://github.com/rocksdanister/lively) on Windows: **Add Wallpaper**, paste that address, **OK**.
 
 ![Wallpaper mode: only the office, the usage panel and the zoom buttons](images/wallpaper.png)
+
+## Your pet cat
+
+A cat can live in **My office**. It is off by default: turn it on in **Settings › My avatar › Pet**, where you also pick the coat (six, each with a live preview), give it a name (up to 20 characters) and choose whether the name tag shows over it.
+
+The cat does what a cat does, slowly: it strolls on the free tiles of your office (the one Busybits generates or the one you arranged in the floor editor), sits, grooms itself and sleeps for long stretches, and sleeps much more when the office is dark. Now and then it comes a few tiles after your avatar. **Click it** and it purrs, with small hearts.
+
+It never gets in the way: it does not take part in the agents' life, never stands on the tiles between your chair and the door, and it keeps still more with the battery saver on (less walking, no following) and does not walk at all if your system asks for reduced motion. It is drawn only on your screens, by the page itself, so it costs the server nothing.
+
+Teammates in a building see the cat walking in your office on your floor. What is published is only its coat and, while the name tag is on, its name; turn the tag off and the name stays on your computer. Demo mode shows an example calico cat called Miso.
 
 ## GitHub in the office
 
