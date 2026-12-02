@@ -7,10 +7,34 @@
 **First check, always:**
 
 ```bash
+busybits doctor
 busybits status
 curl -s http://127.0.0.1:4747/api/health
 journalctl --user -u busybits -n 80      # the service log on Linux
 ```
+
+## Guided diagnosis (`busybits doctor`)
+
+`busybits doctor` runs a guided diagnosis of the entire Busybits installation. It inspects nine essential components and outputs a single line per check (`OK`, `WARN`, or `ERROR`) with a concise reason and the exact fix command:
+
+1. **Node**: checks the running Node version against engine requirements (Node 24 or newer).
+2. **Server**: checks if Busybits is reachable on its resolved port (`server.json` or `HABBLAUD_PORT`) and responds to `/api/health`.
+3. **Accounts**: discovers configured accounts for Claude Code, Codex, Grok, agy, and Cursor.
+4. **Claude Code plugins**: verifies that the Busybits plugins (`busybits-mod`, `busybits-permissions`, `busybits-messages`, `busybits-tasks`) are installed, enabled, and up-to-date with this package's version.
+5. **Codex / Grok hooks**: checks that the event hooks in Codex (`hooks.json`) and Grok are present and properly configured.
+6. **node-pty**: verifies that the native interactive pseudo-terminal addon is loadable.
+7. **Satellite pairing**: checks if satellite pairing is configured (`link.json`) and verifies reachability of the central server.
+8. **Clock skew**: when paired as a satellite, compares local machine time against the central server's HTTP `Date` header (issues a `WARN` if skew exceeds 60 seconds).
+9. **GitHub CLI (`gh`)**: verifies that `gh` is installed on the system and authenticated (`gh auth status`; issues a `WARN` only).
+
+Use `--json` to output machine-readable JSON:
+
+```bash
+busybits doctor --json
+```
+
+It exits with code 0 when all checks pass or only warnings are reported, and code 1 when any error is detected.
+
 
 `/api/health` shows the version, whether the terminal, answering and messages are on, each source and each account's usage state.
 
@@ -27,7 +51,7 @@ once. `/api/health` shows `rest.resting`; `HABBLAUD_REST=0` turns rest off ([[Th
 ## Usage shows "no data" or "outdated"
 
 Run `busybits setup` and check with `busybits status`. Numbers arrive after the next reply in an open session of that account;
-in a session opened before the install run `/reload-plugins` or reopen it. A **—** instead of a percentage means the window has
+in a session opened before the install run `/reload-plugins`. A **—** instead of a percentage means the window has
 reset since the last collection. On Claude Code older than 2.1.287 the statusline tap exists only in a clone
 (`npm run usage:install`).
 
@@ -42,6 +66,13 @@ not run with `"disableAllHooks": true` in the account's `settings.json` or with 
 Another Busybits is running (often the service itself, or a `busybits start` in a terminal). Stop it
 (`systemctl --user stop busybits`, or Ctrl+C) or change the port: `set_env HABBLAUD_PORT 4848 && systemctl --user restart
 busybits` (the helper is in [[Settings Reference]]).
+
+## My agents do not reach Busybits (no messages, no permission answers)
+
+When Busybits listens on a port other than 4747 (`HABBLAUD_PORT` in the env file) and a plugin of an older version still looks
+at 4747, the session registers with whatever answers there. Run `busybits status`: it shows the port Busybits is on and
+whether something that is not Busybits holds the other one. Then `busybits setup` (updates the plugins) and run `/reload-plugins` in the open sessions.
+Plugins of this version find the port by themselves; see "Which port the plugins and the CLI use" in [[Settings Reference]].
 
 ## It does not open on my phone
 

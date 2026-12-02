@@ -85,6 +85,8 @@ the page itself, so list only sites you trust. The phone port never takes this l
 | Attachments you send | `attachments/` (folders 700, files 600) | 7 days by default, or **Delete attachments now** |
 | Message text | nowhere | gone once delivered |
 | Character choices | `names.json` | 60 days without use |
+| GitHub pictures of people in the Pull requests window (public avatars, fetched by this computer) | `pr-avatars/` (folder 700, files 600) | 24 hours each; at most 500 files / 20 MB |
+| Session history (the sessions this machine has seen: titles, folders, first prompt; owner on this computer only, never sent to the building or teammates) | `session-history.json` (0600) | Up to 2000 sessions / 180 days |
 | Look salt | `look-salt` (0600) | forever; never sent anywhere. It makes an agent's published look unlinkable to its path or account |
 | Phone login | scrypt hash only; the session cookie is `HttpOnly`, `SameSite=Strict`, `Secure`, HMAC-signed | 30 days |
 

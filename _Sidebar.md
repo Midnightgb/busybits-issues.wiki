@@ -3,6 +3,7 @@
 **Start**
 - [[Getting Started]]
 - [[Guided Installs]]
+  - [[Guided Install Full Setup]]
   - [[Guided Install Basic]]
   - [[Guided Install Claude Code]]
   - [[Guided Install More Agents]]
@@ -19,6 +20,7 @@
 - [[Agents and Sources]]
 - [[Terminal and Chat View]]
 - [[Task Board]]
+- [[Pull Requests]]
 - [[Floor Editor and My Office]]
 
 **Together and away**

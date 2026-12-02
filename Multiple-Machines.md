@@ -42,7 +42,8 @@ at logon that runs `wsl.exe -d <distro> --exec sleep infinity`) or set `vmIdleTi
 
 ## Windows
 
-`busybits setup`, `update` and `uninstall` refuse to run natively on Windows. Use the satellite installer, from a clone of
+On Windows `busybits update` does not run natively, and `busybits setup`, `status` and `uninstall` only handle the agent
+extensions (see below), not a service. To run the satellite as a Task Scheduler task, use the satellite installer, from a clone of
 the repository (the `.ps1` scripts are not in the npm package). In PowerShell, in the checkout, with Node 24:
 
 ```powershell
@@ -55,19 +56,48 @@ restart to `%USERPROFILE%\.habblaud\satellite-restarts.log`. Start it with `Star
 satellite'`. `-DryRun` prints every step and changes nothing; `scripts\windows\uninstall-satellite.ps1` removes the task.
 Options: `-Label`, `-Port`, `-DryRun` (and `-Pairing` for CI only).
 
-A **tray launcher with autostart** for Windows is **coming soon** (in development, not released yet).
+**A custom port on Windows.** If the server listens on a port other than `4747` (for example `HABBLAUD_PORT=4750` in
+`%USERPROFILE%\.config\habblaud\env`, the file the server and the tray read), the plugins and hooks installed by `busybits
+setup` find it on their own: the server writes the port it is on to `%USERPROFILE%\.habblaud\server.json`, and they fall back to
+the env file. Nothing has to be exported in the Claude Code environment. Sessions already open keep the port they started
+with until Busybits stops answering. Plugins from an older version only look at `HABBLAUD_PORT` in the environment and at
+`4747`: run `busybits setup` and `/reload-plugins` in the open sessions, and `busybits status` tells you when that applies. See "Which port the
+plugins and the CLI use" in [[Settings Reference]].
+
+**Messages and permissions on Windows agents.** A paired Windows machine shows its Claude Code sessions in the central office,
+but you can only message them and answer their permission requests once the Claude Code plugins are installed on that
+machine. With an npm install (`npm i -g busybits`, no clone) run, in PowerShell on the Windows machine:
+
+```powershell
+busybits setup        # Claude Code plugins, Codex hooks and Pi extension (--no-claude, --no-codex, --no-pi to skip one)
+busybits status       # confirms which are installed
+```
+
+Then open new Claude Code sessions. `busybits setup --windows-tray` does the same and also adds the tray launcher
+([[Guided Install Windows Tray]]), which can start the server with Windows (`--autostart`).
 
 ## What works on a remote machine
 
 - Live agents in their rooms, messages (with images), permission requests, agent details, terminal and transcript view,
   session history, deliveries, day stats, the timelapse and usage meters.
 - **Taking over a terminal and ending a session** work on a satellite that runs with `HABBLAUD_PTY=1` (a paired machine does
-  not get the local default).
+  not get the local default). Pairing asks about this: it offers to let the central open terminals and start agents on the
+  machine, with **yes** as the suggested answer (Enter = yes), and a yes writes `HABBLAUD_PTY=1` for you; a non-interactive
+  pairing uses `--pty` / `--no-pty` (`-Pty` / `-NoPty` on Windows) and otherwise stays off. When a satellite reports the
+  terminal off, the agent's terminal header in the office says so and names the fix (*Terminal is off on <machine>: run
+  `busybits setup` there, or set HABBLAUD_PTY=1*) instead of just hiding the **End** and **Take over** buttons. Ending a
+  session that the satellite opened in herdr (New agent or Resume) also closes the herdr pane the satellite created for it,
+  and the tab with it when it was the only pane: the central relays only the agent id and the satellite closes its own pane,
+  with the same guards as on the central (only panes Busybits created, never one opened by hand, never on a natural finish or
+  offline; a herdr that cannot be reached only logs a warning and the end still succeeds).
 - **New agent on another machine:** once a machine is paired, the New agent dialog starts with a **Machine** selector (hidden
   when nothing is paired). The dialog then shows **that machine's** projects, installed tools, models and destinations. The
   satellite checks everything again and runs its **own** New agent code. It needs `HABBLAUD_PTY=1` on the satellite and New
   agent on at the central. **Attach** works too (images and allowed documents, up to 8 files, 15 MB each, 32 MB in total).
-  Not yet: the folder picker has no browse button for another machine; type the path.
+  You can also **browse that machine's folders** instead of only typing the path: the central asks the satellite for one
+  folder's subdirectories over the same authenticated read channel (`GET /api/spawn/folders/browse`, in `READ_ALLOW`), with
+  the same limits as the local browser (directories only, no file contents, bounded, hidden folders marked) and the same
+  owner-only gate. The central validates and bounds the satellite's answer before showing it; a malformed answer is dropped.
 
 ## Limits and behavior
 

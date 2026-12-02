@@ -6,8 +6,8 @@ about its own tasks; you see the whole board in the office.
 
 ![The task board: Backlog, To do, Doing, To validate and Done columns, with a card conversation open](images/task-board.png)
 
-**Columns:** Backlog, To do, Doing, **To validate** and Done. A card has a title, a goal (a short label up to 60
-characters), an owner, an optional repository, a reference (PR or ticket), a note and its history. **To validate** is the
+**Columns:** Backlog, To do, Doing, **To validate** and Done. A card has a title, a goal (the topic: a short label up to 60
+characters), an owner, a project (the repository), a reference (PR or ticket), a note and its history. **To validate** is the
 column that waits for you: the agent says it finished and writes **how to validate** (the exact steps for you to check). A
 card without them shows an **Ask for status** button.
 
@@ -57,11 +57,16 @@ itself; elsewhere pass `--session <id> --account <name>`.
 
 ## Comments, unanswered comments and sorting
 
-Open a card to see its **Conversation**. Write in the box and press **Send**; the owner reads your comment at its next turn
-and answers with `busybits task comment`. The toolbar button and each card count the **agent comments you have not answered**
+Open a card to see its **Conversation**. Write in the box and press **Send**; your comment goes to whoever holds the card
+now (its agent owner, or the agent that requested it when you hold the card; cards show **Requested by X**) as a message
+in its session, or in its next digest when it is offline, and it answers with `busybits task comment`. The toolbar button and each card count the **agent comments you have not answered**
 yet (those after your last comment; Done cards are not counted). When something waits for you, the top-bar board button
 opens the board already filtered to those cards (**Unanswered**). **Sort** the cards by recent activity (the default),
-newest, oldest first or id; the choice is remembered in this browser. Drag cards between columns, or focus one and use
+newest, oldest first or id; the choice is remembered in this browser. The **Project** filter next to the owner lists the
+repositories on the open cards (with counts, plus **No project**) and combines with the other filters; repos that differ
+only by case, trailing slash or path are grouped under one name, and the choice is remembered in this browser. The agent
+does not have to set it: `task add` fills `--repo` from the folder it runs in (git top-level, else folder name; nothing in
+your home folder). Drag cards between columns, or focus one and use
 `Alt` plus the arrow keys.
 
 ## Ask and reply
@@ -75,6 +80,22 @@ busybits task reply T-12 "Postgres"      # the owner answers (--to c-7 picks ano
 
 You see every question on the card, the owner reads it in its next digest, and it **never wakes an idle agent**. Limits: 3
 open questions per card and 1 per minute per asker. The MCP tools `task_ask` and `task_reply` do the same.
+
+## Timers
+
+Give a card a timer, "in 30 minutes move it to Doing and tell its agent to start", without confirming anything yourself:
+open the card, **Details**, **Timer**, and set the time (`30m`, `2h`, `1h30m` or `at 15:00`), the column (default Doing) and
+a mini-prompt of up to 2000 characters. From a terminal or an agent: `busybits task timer T-12 30m --to doing --prompt "..."`
+(`--cancel` removes it; the MCP tool is `task_timer`).
+
+The card shows a countdown chip. When it ends, the card moves the same way a manual move does and the mini-prompt reaches the
+owner's open session as a message, with the task id and title, and the agent starts without asking. If the owner has no open
+session, the card still moves and shows **prompt pending: agent offline**; the prompt is delivered when the session opens (for
+up to 24 hours, or cancel the timer). **A card you own** has no session, so its timer instead sends **you** a phone and browser
+reminder (`Reminder: T-12 <title>`) through [[Notifications]] and finishes at once; the **Reminders** switch in the ntfy
+settings turns it off, and on a card you own the **Move to** column defaults to the current one (a reminder that does not move
+it). A prompt is never delivered twice, and a timer that ran out while Busybits was off fires once on start. The history
+records when the timer was set, fired, delivered or cancelled.
 
 ## Import from GitHub
 
@@ -104,6 +125,7 @@ server that needs `busybits` on the PATH, as after `npm i -g busybits`):
 | `task_done` | `busybits task done` |
 | `task_ask` | `busybits task ask` |
 | `task_reply` | `busybits task reply` |
+| `task_timer` | `busybits task timer` |
 
 ## How agents are told
 

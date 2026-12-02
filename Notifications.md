@@ -38,9 +38,11 @@ service answers 404 or 410 the subscription leaves the list.
 (the alerts are about permission requests). A view-only phone (`none`) and any other client get 403.
 
 **What is sent:** a fixed title (`Busybits`) and the same short text as ntfy, such as `Ana needs you · shop`: agent name,
-room and kind of event, never prompts, commands, permission details or file paths. It comes from the same notices as the
-toasts: one alert per agent and event every 2 minutes, at most 6 per minute. The server only posts to the browsers' push
-services (Apple, Google, Mozilla, Windows), never follows a redirect and gives up after 10 seconds.
+room and kind of event, never prompts, commands, permission details or file paths. It also carries a **main agent finishing
+its turn** and a **card reminder** for a card you own (see below). It comes from the same notices as the toasts: one alert
+per agent and event every 2 minutes, at most 6 per minute. The push notification opens the home page (never a deep link, so
+no agent id leaves the machine). The server only posts to the browsers' push services (Apple, Google, Mozilla, Windows),
+never follows a redirect and gives up after 10 seconds.
 
 **Where it is kept:** `push.json` in the data folder (mode 0600): a VAPID key pair made the first time push is used and one
 entry per device. Nothing in the API ever returns a device's endpoint or keys. Deleting the file resets the keys; devices
@@ -49,7 +51,12 @@ then turn push on again.
 ## Phone alerts through ntfy
 
 Without opening the office on your phone, Busybits can push a short alert to [ntfy](https://ntfy.sh) when an agent **needs
-you** (permission, question, dialog) or **stopped with an error** (a failed job). It is **off by default**.
+you** (permission, question, dialog), **stopped with an error** (a failed job), a **main agent finished its turn**, or a
+**card reminder** fires for a card you own. It is **off by default**.
+
+Each event has its own switch (all **on** once you enable alerts). **Finished** alerts use priority 3 and a check tag;
+**needs you** and **error** stay at priority 4. **Reminders** are the card timers that fire on a card you own (see the
+[Task board](Task-Board.md) timers) — priority 4 with an alarm tag, text `Reminder: T-12 <title>`.
 
 ![Settings › Phone alerts (ntfy): server, topic, access token and which events to send](images/ntfy.png)
 
@@ -63,8 +70,14 @@ you** (permission, question, dialog) or **stopped with an error** (a failed job)
 
 Only the owner on this computer can read or change these settings (the phone port gets 403, login or not).
 
-**What is sent:** one `POST <server>/<topic>` with a short text such as `Ana needs you · shop`: agent name, room and kind of
-event, never prompts, commands, permission details or file paths. **Include the project name** adds the project folder.
+**What is sent:** one `POST <server>/<topic>` with a short text such as `Ana needs you · shop · Pop!_OS`: agent name, the
+event phrase, room, and the machine label (the label the office shows for the agent, or `HABBLAUD_MACHINE_LABEL`; omitted
+for the local machine when it has none). Never prompts, commands, permission details or file paths. **Include the project
+name** adds the project folder.
+
+**Open link (optional):** set a base URL (such as `https://box.ts.net`) and each alert gains a ntfy **Click** button that
+opens Busybits focused on the agent (`?agent=…`) or, for a card reminder, on the card (`?card=…`). Empty: no button. The
+base is validated as `http`/`https` like the server address.
 
 **Behavior:** the alerts come from the same notices that drive toasts and sounds. One alert per agent and event every 2
 minutes, at most 6 per minute in total. A failed send is logged once and never affects the office. There is no "stuck"

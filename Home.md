@@ -12,11 +12,13 @@ coffee. Everything runs on your computer.
 | I want to... | Go to |
 | --- | --- |
 | Install it and see the office | [[Getting Started]] |
+| Set up everything, in order, like the maintainer's own office | [[Guided Install Full Setup]] |
 | Let an AI agent install and set things up for me (copy and paste) | [[Guided Installs]] |
 | Understand what the characters, marks and colors mean | [[The Office]] |
 | Connect Codex, Grok, Cursor, OpenCode and the others | [[Agents and Sources]] |
 | Read the conversation, take over a session, send messages | [[Terminal and Chat View]] |
 | Hand work to my agents on a kanban board | [[Task Board]] |
+| See my open pull requests and the ones waiting for my review | [[Pull Requests]] |
 | Rearrange my rooms and furniture | [[Floor Editor and My Office]] |
 | Share my floor with a team, or see the city | [[Buildings and Teammates]] |
 | See agents from several computers in one office | [[Multiple Machines]] |

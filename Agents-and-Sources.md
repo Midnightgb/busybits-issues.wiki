@@ -10,7 +10,7 @@ characters. All sources are on by default; each has an environment variable that
 | Claude Code | Account chip (letter) | Yes | Yes (mod) | Yes (mod) | Yes |
 | Codex | **CODEX** tag | Yes with hooks | Yes with hooks | Yes | Yes |
 | Gentle Shell (Pi) | Gentle Shell | Yes | No (shows "needs you") | Yes (extension) | Yes |
-| Antigravity (`agy`) | **Antigravity** | Yes | No | No | Yes |
+| Antigravity (`agy`) | **Antigravity** | Yes | No | Yes | Yes |
 | Grok | **Grok** | Yes | No | No | No |
 | Cursor | **Cursor** | Approximate | No | No | No |
 | OpenCode | **OpenCode** | Yes | No | No | No |
@@ -82,8 +82,11 @@ Sessions of the Antigravity CLI show up read-only with an account chip (letter *
   in a private folder of Busybits' data dir (`agy-mirror`, mode 0700, refused if it is not ours) and is deleted after each
   read. Needs Node 22.13+ (built-in `node:sqlite`). A conversation in an unknown format, or over 128 MB, keeps the terminal off
   and the drawer says so.
-- **Messages are not sent yet:** `agy -p --conversation` would write a turn into a database the open `agy` window also writes,
-  and that window would not show it until reopened.
+- **Messages:** The office composer can send messages to Antigravity sessions based on where the session lives:
+  - **In herdr:** Delivered directly to the pane via `herdr pane send-text` and `herdr pane send-keys <pane> enter` when the pane is idle (kept queued while busy, with a bounded wait of up to 10 minutes before failing).
+  - **In Busybits' interactive terminal (PTY):** Written directly to the session's PTY.
+  - **Not open anywhere:** Executed headlessly via `agy -p --conversation <id> <text>` (or `agys run <profile> -- ...`), with the session folder as cwd.
+  - **Open in an unknown external terminal:** Remains read-only; the composer indicates to open the session from Busybits (New agent) or in herdr.
 
 - **Accounts:** the default folder `~/.gemini/antigravity-cli` and one account per `agys` profile
   (`~/.agys/profiles/<name>`). Usage comes from each profile's offline `quota_cache.json`; only Claude and GPT models are

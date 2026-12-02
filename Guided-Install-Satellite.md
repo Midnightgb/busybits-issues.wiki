@@ -55,7 +55,11 @@ STEPS
      in the central office with the <LABEL> chip.
 7. Remind me of the limits that matter: a machine shows offline after about 30 seconds without news, a WSL that Windows put to
    sleep shows offline until I open a WSL terminal, and New agent and takeover on a satellite need HABBLAUD_PTY=1 in this
-   machine's env file (do not set it unless I ask).
+   machine's env file. Pairing asks about this: `busybits pair` (and `install-satellite.ps1`) now ask *allow the central to
+   open terminals and start agents on this machine?* with **yes** suggested (Enter = yes), which writes `HABBLAUD_PTY=1` for
+   you; answering no leaves it off. A piped, non-interactive pairing does not ask — pass `--pty` / `--no-pty` (`-Pty` /
+   `-NoPty` on Windows) to decide, and without a flag it stays off. If HABBLAUD_PTY is already set, pairing leaves it alone.
+   Do not turn it on unless I ask.
 ```
 
 ## Windows without WSL

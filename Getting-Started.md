@@ -9,7 +9,7 @@ Nothing leaves your machine.
 
 - **Linux** (Ubuntu and WSL 2 are used daily) or **macOS** (supported, less tested). On Windows, Busybits runs inside WSL,
   or as a satellite of a central office: see [[Multiple Machines]].
-- **Node.js 22.12 or newer** and npm (Node 24 is what Busybits is developed with).
+- **Node.js 24 or newer** and npm (Node 24 is what Busybits is developed with).
 - At least one agent tool, such as [Claude Code](https://code.claude.com). Busybits works without one (use the demo), but
   the office is empty until a session opens.
 
@@ -39,6 +39,7 @@ Open <http://localhost:4747>, then open Claude Code (or any supported tool) in a
 
 | Command | What it does |
 | --- | --- |
+| `busybits doctor` | Guided diagnosis: checks Node, server, accounts, plugins, hooks, pty, pairing and clock |
 | `busybits status` | Shows the install, the extensions and the service state |
 | `busybits start` | Runs the server in the foreground |
 | `busybits update` | Updates to the latest version (see [Updating](#updating)) |
@@ -99,8 +100,7 @@ starts with demo mode on. Parameters: `&speed=3` speeds time up and `&sessions=6
 - **Linux terminal takeover:** `node-pty` compiles only when build tools (a C/C++ compiler, `make` and Python) exist. Without
   them everything still works, takeover stays off (the app says why in one line) and **New agent** keeps working.
 - **Node and the service:** the packaged service looks up Node at each start, so switching Node versions is safe.
-- **Windows:** `busybits setup --windows-tray` installs a tray launcher ([[Guided Install Windows Tray]]); plain `busybits setup` and `update` refuse to run natively on Windows and point to the satellite
-  installer; see [[Multiple Machines]].
+- **Windows:** `busybits setup` installs the agent extensions (Claude Code plugins, Codex hooks, Pi extension; no service) and `busybits setup --windows-tray` adds a tray launcher ([[Guided Install Windows Tray]]); `busybits update` does not run natively on Windows (use `npm i -g busybits`, then `busybits setup`); see [[Multiple Machines]].
 - **Keep it running with nobody logged in (Linux):** `busybits setup --service --linger`.
 
 ## Updating
@@ -161,6 +161,7 @@ Coming from **CodeTown** (before 0.3.2)? An npm install is not affected. From a 
 
 ## Next steps
 
+- Turn on everything in one ordered path (the maintainer's own setup): [[Guided Install Full Setup]].
 - Let an agent do the setup for you: [[Guided Installs]].
 - Learn what you are looking at: [[The Office]].
 - Connect more tools: [[Agents and Sources]].

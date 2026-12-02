@@ -27,6 +27,19 @@ sed -i '/^HABBLAUD_PORT=/d' ~/.config/habblaud/env                    # back to 
 
 (On macOS use `sed -i ''` instead of `sed -i`.)
 
+### Which port the plugins and the CLI use
+
+The server records the port it **really** listens on (and its pid) in `server.json` inside the data folder
+(`~/.habblaud/server.json`, owner only, removed when it stops; not written in Docker or by a dev server). Everything that is not
+the server finds it in the same order: `HABBLAUD_PORT` in the process environment, then `server.json` (while that server is
+running), then `HABBLAUD_PORT` in the env file above, then `4747`. So a port set only in the env file (for example by the
+Windows tray or `busybits setup --port 4750`) reaches the Claude Code plugins, the Codex, Grok and Pi hooks and the
+`busybits` commands with nothing exported in your shell. They look once at the start, and again when Busybits stops answering. No
+network scan. `busybits status` shows which Busybits answers there (`/api/health` says `app: busybits` and the id of the data
+folder), so another program, or another user's Busybits, on the port is reported instead of taken for yours. The Codex and
+Grok hook files (`codex-hook.json`, `grok-hook.json`) only pin a port when you pass `--port` (or have `HABBLAUD_PORT` in the
+environment) at install; run `busybits setup` again to drop an old pin.
+
 ## Core
 
 | Variable | Default | What for |
@@ -54,10 +67,11 @@ sed -i '/^HABBLAUD_PORT=/d' ~/.config/habblaud/env                    # back to 
 | Variable | Default | What for |
 | --- | --- | --- |
 | `HABBLAUD_TERMINAL` | on (local access only) | `0` turns off the terminal, answering, sending messages and the character editor |
-| `HABBLAUD_PTY` | on locally; off in Docker and on satellites | The interactive terminal and **New agent**. `0` turns both off. `1` turns them on in Docker (New agent through `npm run codex:bridge`) and on a satellite |
+| `HABBLAUD_PTY` | on locally; off in Docker and on satellites | The interactive terminal and **New agent**. `0` turns both off. `1` turns them on in Docker (New agent through `npm run codex:bridge`) and on a satellite. Pairing a satellite asks whether to allow the central to open terminals and start agents there, with **yes** suggested (Enter = yes); a yes writes `HABBLAUD_PTY=1`, a non-interactive pairing uses `--pty`/`--no-pty` (`-Pty`/`-NoPty` on Windows), and an already-set value is left alone |
 | `HABBLAUD_MENSAGENS` | on (with the terminal) | `0` turns off only messages from the office |
 | `HABBLAUD_CLAUDE_BIN` | `claude` from PATH, then login shell and usual folders | Claude Code executable for the interactive terminal and New agent |
 | `HABBLAUD_HERDR_BIN` | `herdr` from PATH | herdr executable for New agent tabs and splits |
+| `HABBLAUD_GH_BIN` | `gh` from PATH, then login shell and usual folders | GitHub CLI executable that reads your pull requests |
 | `HABBLAUD_PERMISSION_TIMEOUT` | `300` | In Claude Code's environment (the hook): seconds to wait for an office answer, 5 to 86400 |
 | `HABBLAUD_HOOK_DEBUG` | off | `1` makes the permission hook report on stderr what it did |
 | `HABBLAUD_WHISPER_BIN` | `whisper-cli` | whisper.cpp binary for voice dictation |
@@ -125,8 +139,9 @@ sed -i '/^HABBLAUD_PORT=/d' ~/.config/habblaud/env                    # back to 
 | Push notifications (browser) | [[Notifications]] |
 | Phone alerts (ntfy) | [[Notifications]] |
 | Language | Pin the interface language for this browser |
+| Agents and sources › Team | The agents you pinned to a fixed name and role: edit or delete them (pin an agent from its details card; [[Floor Editor and My Office]]) |
 | Characters › Default style, My avatar | Appearance for new agents, your own character and traits |
-| My avatar › Pet | A cat in your office (off by default): coat, name and name tag; teammates see it on your floor |
+| My avatar › Pet | A cat or a dog (a miniature pinscher) in your office (off by default): kind, coat, name and name tag; teammates see it on your floor |
 | Machines | Pairing codes, revoke, last seen ([[Multiple Machines]]) |
 | Phone access | Sign out ([[Phone and Remote Access]]) |
 | Buildings | Linked buildings ([[Buildings and Teammates]]) |
@@ -146,13 +161,14 @@ inside the attachments or history folder and never follow symbolic links. Retent
 | Command | What it does |
 | --- | --- |
 | `busybits setup [--service] [--port <n>] [--linger \| --no-linger] [--no-claude] [--no-pi] [--no-codex] [--grok] [--dry-run] [--ignore-node]` | Installs or updates the extensions and (with `--service`) the user service |
+| `busybits doctor [--json]` | Guided diagnosis: checks Node, server, accounts, plugins, hooks, pty, pairing and clock |
 | `busybits start` | Runs the server in the foreground |
 | `busybits status` | Shows the install and service state |
 | `busybits update [--check] [--rollback] [--to <version>] [--global]` | Updates, with verification |
 | `busybits uninstall [--purge] [--dry-run]` | Removes extensions and services |
 | `busybits pair [--pairing <text>] [--label <name>] [--codex-wait]` | Pairs this machine as a satellite |
 | `busybits post --title <text> [--body] [--link] [--key] [--source]` | Leaves an item on your desk |
-| `busybits task <add\|list\|show\|move\|done\|assign\|note\|edit\|comment\|ask\|reply\|nudge\|import\|export>` | The [[Task Board]] |
+| `busybits task <add\|list\|show\|move\|done\|assign\|note\|edit\|comment\|ask\|reply\|nudge\|timer\|import\|export>` | The [[Task Board]] |
 | `busybits mcp` | Serves the board as MCP tools (stdio) |
 | `busybits building <add\|list\|remove>` | Links to a building server |
 | `busybits audit [--since <period>] [--json]` | Shows actions by anyone but you |
@@ -161,7 +177,7 @@ inside the attachments or history folder and never follow symbolic links. Retent
 ## Files Busybits keeps (data folder, `~/.habblaud`)
 
 `names.json` (pinned characters), `rooms.json` (room names), `favorites.json` (custom rooms), `floor-layout.json` (arranged
-rooms), `team.json` (your roster, if you made one), `finished.json` (marks you have seen), `timeline/`, `stats/`,
+rooms), `team.json` (your roster, if you made one), `finished.json` (marks you have seen), `pending.json` (sessions you marked as pending), `timeline/`, `stats/`,
 `attachments/`, `usage/`, `audit/audit.log`, `ntfy.json`, `push.json`, `look-salt` (a random secret that never leaves the machine),
 `buildings/`, `satellite/link.json`, `remote-tls/`, `central-tls/`, `world.json`, `updates.json`. Secrets are stored with
 owner-only permissions (files `0600`, folders `0700`).

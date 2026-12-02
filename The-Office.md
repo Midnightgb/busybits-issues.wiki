@@ -48,6 +48,21 @@ click it. The time you saw it is saved, so a dismissed mark does not come back a
 it: a phone looking at the agent does not. A finished job or failed subagent also stays in the office for up to 12 hours
 until you see it.
 
+### Pending sessions
+
+Mark a session as pending when you still owe something on it, for example it wrote up a request for the infra team and you
+will send it by hand. In the agent's details click **Mark as pending**, add a short note if you like (up to 120 characters,
+such as "waiting on infra") and save; **Done** clears it. In the sidebar, the clock button that shows when you point at a row
+marks or unmarks without a note. A pending session wears a small clock over the character and on its sidebar row, and the note
+shows on hover. **Pending (N)** in the sidebar (or **Pending sessions** in the command palette) lists every marked session,
+closed or offline ones included, with the last title and folder and when it was marked; clicking opens the agent or, for a
+closed session of this computer, its conversation in the terminal. A pending session stays in the office when it finishes or
+closes, until you clear the mark.
+
+The marks are yours alone: they are kept in `pending.json` (private, mode 0600) and survive restarts, are never published to
+your building, teammates or a remote viewer, and only this computer can read or change them. A session on a paired machine is
+marked on the central, with nothing to do on the satellite.
+
 ### Office party
 
 The confetti button in the top bar (or `Ctrl+K` then *Office party*) calls every present character to one room to celebrate
@@ -103,15 +118,15 @@ In **Settings** you choose how busy the screen looks:
 
 ![Wallpaper mode: only the office, the usage panel and the zoom buttons](images/wallpaper.png)
 
-## Your pet cat
+## Your pet
 
-A cat can live in **My office**. It is off by default: turn it on in **Settings › My avatar › Pet**, where you also pick the coat (six, each with a live preview), give it a name (up to 20 characters) and choose whether the name tag shows over it.
+A cat or a dog can live in **My office**. It is off by default: turn it on in **Settings › My avatar › Pet**, where you pick the kind, the coat (six for the cat, four for the dog, a miniature pinscher: black and tan, stag red, chocolate and tan, blue and tan; each with a live preview), give it a name (up to 20 characters) and choose whether the name tag shows over it. Pets you already had stay as they were: a saved cat is still a cat.
 
-The cat does what a cat does, slowly: it strolls on the free tiles of your office (the one Busybits generates or the one you arranged in the floor editor), sits, grooms itself and sleeps for long stretches, and sleeps much more when the office is dark. Now and then it comes a few tiles after your avatar. **Click it** and it purrs, with small hearts.
+The pet does what its kind does, slowly: it strolls on the free tiles of your office (the one Busybits generates or the one you arranged in the floor editor), sits and sleeps for long stretches, and sleeps much more when the office is dark. The cat grooms itself; the dog scratches behind its ear and wags its tail. Now and then it comes a few tiles after your avatar (the dog a little more eagerly). **Click it** and it is happy, with small hearts.
 
 It never gets in the way: it does not take part in the agents' life, never stands on the tiles between your chair and the door, and it keeps still more with the battery saver on (less walking, no following) and does not walk at all if your system asks for reduced motion. It is drawn only on your screens, by the page itself, so it costs the server nothing.
 
-Teammates in a building see the cat walking in your office on your floor. What is published is only its coat and, while the name tag is on, its name; turn the tag off and the name stays on your computer. Demo mode shows an example calico cat called Miso.
+Teammates in a building see the pet walking in your office on your floor. What is published is only its kind, its coat and, while the name tag is on, its name; turn the tag off and the name stays on your computer. Demo mode shows an example calico cat called Miso, and the demo building has a black-and-tan pinscher called Pepper.
 
 ## GitHub in the office
 

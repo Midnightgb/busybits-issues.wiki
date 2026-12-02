@@ -1,6 +1,7 @@
 # Guided install: set up a team roster
 
-Gives your agents fixed names and roles instead of generated ones, by writing `team.json` in the Busybits data folder. The
+Gives your agents fixed names and roles instead of generated ones, by writing `team.json` in the Busybits data folder. (You can
+also do this from the app: **Pin to the team** in an agent's details card, or Settings › Agents and sources › Team.) The
 prompt interviews you, writes and validates the file, and checks it in the office.
 
 ## The prompt

@@ -31,7 +31,7 @@ STEPS
 6. Verify and report what you saw:
    - `npx busybits status`: for each Claude Code account it lists the marketplace and the plugins as installed and enabled.
    - `curl -s http://127.0.0.1:4747/api/health` shows `"ok":true` and, under `accounts`, each account with a usage status.
-7. Tell me what to do next: in any Claude Code session that was open before the install, run /reload-plugins (or reopen it).
+7. Tell me what to do next: in any Claude Code session that was open before the install, run /reload-plugins.
    The usage numbers appear in the Busybits top bar after that account's next reply. In a session, `/plugin` shows the
    loaded mods.
 8. Summarize what is installed and how to undo it: `busybits uninstall`.

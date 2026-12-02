@@ -27,6 +27,7 @@ Each prompt carries the same safety rules, so a pasted prompt is safe on its own
 
 | I want to... | Prompt page |
 | --- | --- |
+| Set up everything, in order, like the maintainer's own office | [[Guided Install Full Setup]] |
 | Install Busybits on this machine with npm and start it | [[Guided Install Basic]] |
 | Add the Claude Code mod (live usage, answering from the office) | [[Guided Install Claude Code]] |
 | Turn on Grok, Cursor or OpenCode | [[Guided Install More Agents]] |
@@ -35,13 +36,14 @@ Each prompt carries the same safety rules, so a pasted prompt is safe on its own
 | Get phone alerts with ntfy | [[Guided Install Phone Alerts]] |
 | Set up a team roster (fixed names and roles) | [[Guided Install Team Roster]] |
 | Join a shared building | [[Guided Install Join a Building]] |
-| Windows tray launcher with autostart | [[Guided Install Windows Tray]] |
+| Windows tray launcher with autostart, and messages and permissions for Windows agents | [[Guided Install Windows Tray]] |
 
-New here? Start with [[Guided Install Basic]], then add what you need.
+New here? Start with [[Guided Install Basic]], then add what you need — or follow [[Guided Install Full Setup]] to turn on
+everything in one ordered path.
 
 ## Before you begin
 
-- You need **Node.js 22.12 or newer** (Node 24 recommended). The agent checks it for you.
+- You need **Node.js 24 or newer**. The agent checks it for you.
 - Some features are not in the npm package yet and need a clone of the repository (the phone login setup, the Windows
   satellite scripts). The prompt says so and asks you for the clone's path.
 - Looking for what a feature does rather than how to install it? Go to [[Home]].

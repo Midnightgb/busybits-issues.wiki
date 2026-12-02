@@ -60,7 +60,20 @@ then **Save**: the project's next session arrives as this character. **Back to r
 Default style** pins appearance parts for new agents. Choices are stored in `names.json` and expire after 60 days without
 use. The pencil needs local access (same safeguard as the terminal).
 
-**Declared team (optional):** want fixed names and roles? Create `team.json` in the data folder (`~/.habblaud`):
+**Declared team (optional):** give your regular agents a fixed name and role, so you always know who is who. Open an
+agent's details and click **Pin to the team**: the name (prefilled with the current one), a role (up to 32 characters) and who
+it applies to: sessions in this folder, sessions with this title (once it has one) or this subagent type. The agent's current
+look is saved too, and a pinned agent shows **Remove from the team**. **Settings › Agents and sources › Team** lists every
+entry with edit and delete. Only this computer can do it (same safeguard as the terminal).
+
+On a central, the same card works for agents of paired machines (satellites): the roster lives on the central and names every
+agent the central's office shows. The pin form fills the machine in for you and says so in "Applies to" ("Sessions in this
+folder: /work/shop · Machine WSL"; the folder, title or type is read on that machine), and Settings › Team shows the machine
+of each entry. A satellite's own `team.json` keeps working for what its own screen shows; on the central, an entry for that
+machine wins.
+
+*Advanced:* it is all stored in `team.json` in the data folder (`~/.habblaud`). You can write it by hand instead; the file is
+the source of truth, so hand edits and the interface coexist (entries the app ignores stay in the file untouched):
 
 ```json
 {"members": [
@@ -73,6 +86,10 @@ use. The pencil needs local access (same safeguard as the terminal).
 - **Matching** (at least one key per entry, every key given must match): `folder` is an absolute folder (main sessions in or
   inside it), `title` is the session title (ignoring case), `agent` is the subagent type (an entry with `agent` matches only
   subagents). The most specific entry wins (title 4, agent 2, folder 1); a tie goes to the first listed.
+- **Machine** (optional, central only): `machine` is the id of a paired satellite. The entry then names the agents of that
+  machine (the `folder`, `title` or `agent` are read there) and never a local agent; an entry without `machine` only names
+  agents of this computer, as before. It must be a machine id (12 characters), otherwise the interface refuses it. Same rules as
+  for local agents: the most specific entry wins, one agent per entry, and a character you chose in the editor wins.
 - **Look** (optional): `look` (`"f"` or `"m"`), `seed` (32-bit integer) and `parts` (as in the editor).
 - It shows on the character, the sidebar badge, the details card, the terminal header and the hover card. A character you pick
   in the editor beats the roster; **Back to random** gives the declared name back.

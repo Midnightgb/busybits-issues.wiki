@@ -20,7 +20,7 @@ RULES
 - If a command fails, show me the one error line and stop. Do not try workarounds.
 
 STEPS
-1. Check the platform and Node: run `uname -s` and `node --version`. Node must be 22.12 or newer (24 is best). If it is
+1. Check the platform and Node: run `uname -s` and `node --version`. Node must be 24 or newer. If it is
    older or missing, stop and tell me how to get it with nvm (`nvm install 24 && nvm use 24`); do not install it yourself.
 2. Show me what would happen, changing nothing: `npx busybits setup --dry-run`. Summarize it in three lines.
 3. Ask me: "Install Busybits as an always-on user service (it restarts with your login), or only run it by hand?" Wait.

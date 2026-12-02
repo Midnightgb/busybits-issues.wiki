@@ -25,7 +25,7 @@ npm run dev        # server + Vite at http://localhost:4747 with hot reload
 | `npm run audit` | `npm audit` of production dependencies |
 | `npm run mod:status` | Per account: marketplace, plugins and versions |
 | `npm run wiki:publish` | Syncs `docs/wiki/` to the GitHub wiki (dry run by default; see below) |
-| `npm run release` | Publishes the `package.json` version on GitHub |
+| `npm run release` | Publishes the `package.json` version on GitHub (`-- --local` when Actions cannot run: checks here, then npm publish from this machine) |
 
 **Git hooks** (Husky, dev-only): `commit-msg` runs commitlint (Conventional Commits), `pre-commit` runs typecheck, `i18n:check`
 and `version:check`, `pre-push` runs the tests, the build and `pack:check`. Skip with `HUSKY=0` in an emergency; CI runs the
@@ -70,6 +70,17 @@ Every version has its own section in `CHANGELOG.md`. While working, note changes
    `-- --dry-run` only prints the notes; `-- --notes-only` republishes the public notes). It refuses to run until the `ci.yml`
    workflow succeeded for that exact commit. It creates the `vX.Y.Z` tag and release and the same notes in the public notes
    repository. Pushing the tag runs `.github/workflows/release.yml`, which publishes to npm (needs the `NPM_TOKEN` secret).
+
+**When GitHub Actions cannot run** (billing, outage), release from your machine: `npm run release -- --local`. It does not read
+the `ci.yml` result. Instead it first requires a clean `main` equal to `origin/main`, an authenticated `gh` and a working
+`npm whoami` (otherwise it says to run `npm login` and stops), then runs what the `verificar` job runs (lockfile check,
+typecheck, tests, build, i18n, version, protocol and pack checks, audit) on your current Node and on CI's Node 24 (fetched with
+`npx` into npm's cache; nothing global changes), printing one pass or fail line per step. Any failure aborts before git,
+GitHub or npm are touched. Only then does it tag, create the GitHub release and the public notes, and run `npm publish
+--access public` from your machine. That tarball has **no provenance attestation** and the Windows CI job was **not run**
+(the command says so). `release.yml` skips its own publish when the version is already on npm, so the tag push cannot publish
+twice if Actions comes back. `-- --local --dry-run` runs the checks and prints the plan, changing nothing (it reports, and
+exits 1, when a real run would refuse, for example from a branch other than `main`).
 
 ## Screenshots and timelapse (made-up data only)
 
