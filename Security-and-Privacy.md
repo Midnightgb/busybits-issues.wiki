@@ -18,7 +18,8 @@ that says so. This page lists what is read, what is protected, and what is opt-i
 
 ## The local gate
 
-Everything that acts on your sessions (terminal, answering permissions, messages, New agent, pairing, the audit log, the
+The private pending marks on sessions and arranging rooms (floor editor, `POST /api/rooms/layout` and `/reset`) follow the attention trust instead: this computer, or a logged-in remote session with a control feature
+(never a view-only viewer); they need no `terminal` feature. Everything else that acts on your sessions (terminal, answering permissions, messages, New agent, pairing, the audit log, the
 character editor) is **owner-only** and applies one strict local-request gate:
 
 - The `Host` must be exactly `localhost`, `127.x` or `[::1]` (`*.localhost` does not count).

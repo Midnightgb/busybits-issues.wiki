@@ -97,6 +97,13 @@ settings turns it off, and on a card you own the **Move to** column defaults to 
 it). A prompt is never delivered twice, and a timer that ran out while Busybits was off fires once on start. The history
 records when the timer was set, fired, delivered or cancelled.
 
+**A session can set a reminder on your cards.** An agent session may arm a timer on a card you own, so a session can ask
+Busybits to remind you about one of your own cards. That timer is reminder-only: it never moves the card (the **Move to**
+column is forced to the card's current one, and a different target is refused) and its prompt is the note that reaches your
+phone, which reads `Reminder from <leader>: T-12 <title> — <note>` so you know which session set it. The note never reaches
+any agent session. A session can cancel or replace a reminder a session set, but a timer **you** set stays yours — a session
+cannot touch it. On its own leader's cards an agent's timer rules are unchanged, and it still cannot touch another leader's card.
+
 ## Import from GitHub
 
 ```bash

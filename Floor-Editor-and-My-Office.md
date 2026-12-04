@@ -9,8 +9,7 @@ character, declaring a team roster and custom rooms.
 ## Turn it on
 
 Right-click a room (or use the gear next to its name) and choose **Edit room**. For your own room choose **Edit my office**.
-Editing is for the computer that runs Busybits: on a phone, a touch-only device or with remote access the floor shows as
-arranged but has no edit button.
+Editing works on the computer that runs Busybits, or from another computer over the remote port with a login and any control feature (`permissions`, `messages` or `terminal` in `HABBLAUD_REMOTE_ALLOW`): on a phone, a touch-only device or a view-only remote session the floor shows as arranged but has no edit button.
 
 ## Arranging
 
@@ -104,7 +103,7 @@ and stats. Stored in `favorites.json`.
 ## Limits
 
 - Teammates in a building cannot see your arrangement ([[Buildings and Teammates]]).
-- Editing needs the local computer; remote access and phones see the result only.
+- Editing needs a desktop browser (either on the local computer or over the remote port with login and a control feature); phones, touch-only devices and view-only remote sessions see the result only.
 - Rotation applies only to pieces with more than one drawing.
 
 Back to [[The Office]].

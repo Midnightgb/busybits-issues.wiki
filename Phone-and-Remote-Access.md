@@ -81,9 +81,16 @@ The interface adapts to small screens: usage at the top, rooms in a drawer, deta
 the top bar, the chat view by default and a soft-key bar for the terminal. Phones cannot edit rooms.
 **Dictation** (New agent and the message box) needs `whisper-cli` and `ffmpeg` on the computer and never sends your voice off it.
 
+## What works from the remote port
+
+- **Per `HABBLAUD_REMOTE_ALLOW`:** `permissions` (approve or deny requests and answer questions), `messages` (send messages and images, manage custom rooms and favorites), `spawn` (New agent), `terminal` (read-only live terminal view and deliveries), `demo` (Demo mode toggle).
+- **With login and any control feature (`permissions`, `messages` or `terminal`):** marking and clearing pending sessions, marking rooms and agents as seen, editing rooms and My office from a computer (phones and touch-only devices still see the arranged floor only), presentation marks and toggle, and checking for updates.
+- **View-only (`HABBLAUD_REMOTE_ALLOW=none`):** shows the live office only; every write above is refused.
+- **Stays local-only:** the interactive terminal, room renaming, opening/closing office doors, sharing a room with a building, office party, the character/pet/default-look editors, the team roster, the audit log, pairing and building linking, storage and history retention settings, applying updates, and dictation/host file pickers.
+
 ## Limits
 
-- The phone can never use the interactive terminal, the character editor or room renaming.
+- The remote port can never use the interactive terminal, the character editor or room renaming, and phones/touch-only devices cannot edit rooms.
 - Everything it does is recorded in the audit log ([[Security and Privacy]]).
 - Whoever has the password gets what you allowed with `HABBLAUD_REMOTE_ALLOW`: choose a strong one and allow only what you need.
 - If the computer's IP changes, `docker:up` re-issues the server certificate with the same CA when needed.

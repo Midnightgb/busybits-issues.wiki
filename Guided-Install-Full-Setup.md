@@ -98,7 +98,7 @@ HABBLAUD_REMOTE_ALLOW=permissions,messages,spawn,terminal
 - `terminal` — the live terminal view and deliveries. **Risk:** this exposes what the agents are doing (commands, output) to
   anyone who has the password, so add it only if you want it. (The *interactive* terminal still never runs from the phone.)
 
-Other values: `demo`, or `none` for view-only. See [[Phone and Remote Access]].
+Other values: `demo`, or `none` for view-only. With a login and any control feature (`permissions`, `messages` or `terminal`), you can also arrange rooms and mark sessions pending from another computer through the remote address. See [What works from the remote port](Phone-and-Remote-Access#what-works-from-the-remote-port) and [[Phone and Remote Access]].
 
 **Away from home (Tailscale).** With Tailscale on the computer and the phone, publish the remote (login) port to your own
 devices only, with a valid certificate at `https://<computer>.<tailnet>.ts.net`:

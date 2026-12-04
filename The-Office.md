@@ -60,7 +60,8 @@ closed session of this computer, its conversation in the terminal. A pending ses
 closes, until you clear the mark.
 
 The marks are yours alone: they are kept in `pending.json` (private, mode 0600) and survive restarts, are never published to
-your building, teammates or a remote viewer, and only this computer can read or change them. A session on a paired machine is
+your building, teammates or a view-only remote viewer, and only this computer or a logged-in remote session (the phone port,
+with at least one control feature in `HABBLAUD_REMOTE_ALLOW`) can read or change them. A session on a paired machine is
 marked on the central, with nothing to do on the satellite.
 
 ### Office party
