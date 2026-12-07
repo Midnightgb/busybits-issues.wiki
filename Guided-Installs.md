@@ -38,8 +38,7 @@ Each prompt carries the same safety rules, so a pasted prompt is safe on its own
 | Join a shared building | [[Guided Install Join a Building]] |
 | Windows tray launcher with autostart, and messages and permissions for Windows agents | [[Guided Install Windows Tray]] |
 
-New here? Start with [[Guided Install Basic]], then add what you need — or follow [[Guided Install Full Setup]] to turn on
-everything in one ordered path.
+New here? Start with [[Guided Install Basic]], then add what you need — or use the single end-to-end prompt in [[Guided Install Full Setup]] to turn on everything in one ordered path.
 
 ## Before you begin
 

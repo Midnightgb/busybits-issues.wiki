@@ -21,6 +21,92 @@ The end state: the office at <http://localhost:4747> on the central, running on 
 your phone approving requests and buzzing when you are needed; a satellite feeding its agents into the same office; and the
 board holding the work you hand out.
 
+## The prompt
+
+Paste this into your AI coding agent to walk through the entire setup in order. The step-by-step sections below explain
+what each step does and why.
+
+```text
+Set up Busybits in full on this machine (always-on service, Claude Code mod, other agent tools, browser terminal, phone access, phone alerts, optional satellite, and task board). Follow these rules strictly:
+
+RULES
+- Use only the commands below. Do not invent flags or environment variables.
+- Never print or paste secrets (passwords, hashes, tokens, pairing or link codes, API keys, ntfy topics, or the contents of ~/.config/habblaud/env, ~/.habblaud/satellite/link.json, or any settings.json, auth.json, or config.toml). Never ask me to paste a password, token, pairing code, or ntfy topic into this chat.
+- Ask me before creating or changing any service (systemd user unit or macOS LaunchAgent), before editing ~/.config/habblaud/env or any file outside ~/.busybits, ~/.habblaud and ~/.config/habblaud, before starting a long-running process, and before anything that opens a network port. Wait for my yes each time.
+- Never run `sudo`, `npm run remote:setup`, or `busybits pair` yourself: hand me the exact command to run in my own interactive terminal and wait for me to say it finished.
+- If a command fails, show me the one error line and stop. Do not try workarounds.
+
+STEPS
+1. Platform and Node check: run `uname -s` and `node --version`.
+   - If Windows is the platform, stop: Windows is not supported natively. Tell me to use WSL or the satellite install (https://github.com/Midnightgb/busybits-issues/wiki/Multiple-Machines).
+   - Node must be 24 or newer. If it is older or missing, stop and tell me how to get it with nvm (`nvm install 24 && nvm use 24`); do not install it yourself.
+2. Busybits as an always-on service:
+   - Run `npx busybits setup --dry-run` and summarize what it would do in three lines.
+   - Ask me: "Install Busybits as an always-on user service (starts with your login, and `--linger` on Linux keeps it running with nobody logged in), or only run it by hand?" Wait.
+   - If I said service: on Linux run `npx busybits setup --service --linger`; on macOS run `npx busybits setup --service`.
+   - If I said by hand: run `npx busybits setup`, then ask before starting it in the background with `nohup npx busybits start > /tmp/busybits.log 2>&1 &` and tell me it will stop when this terminal's session ends.
+   - Verify: `curl -s http://127.0.0.1:4747/api/health` returns `"ok":true` and a `version`, `npx busybits status` shows the install/service state, and on Linux with the service `systemctl --user is-active busybits` prints `active`.
+3. Claude Code mod and plugins (optional):
+   - Ask me: "Do you use Claude Code?" If no, skip to step 4.
+   - Run `claude --version`. It needs 2.1.287 or newer. If it is older, stop and explain: either update Claude Code (`claude update` or my usual way) and rerun, or use the legacy statusline tap in a clone (`npm run usage:install`, asking me for the clone path first).
+   - `npx busybits setup` already installs the Claude Code mod and plugins (usage, permissions, messages, tasks) when `claude` is on PATH. Verify `npx busybits status` lists each account's marketplace and plugins as installed and enabled, and `curl -s http://127.0.0.1:4747/api/health` shows `accounts` with a usage status. Tell me to run `/reload-plugins` in any Claude Code session that was already open.
+4. More agent tools (optional):
+   - Note that `busybits setup` already installed Codex hooks and the Gentle Shell / Pi extension for tools that are present (and Antigravity/`agy` is read by file stats).
+   - Ask me which of Grok, Cursor and OpenCode I use. Only run the sub-steps for those I choose:
+     - Grok: run `ls -d ~/.grok* "$GROK_HOME" 2>/dev/null`. Ask: "Also install the optional live hook so status changes are instant?" If yes, run `npx busybits setup --grok`.
+     - Cursor: check `ls -d ~/.cursor/projects`. If elsewhere, ask me for the folder and (after asking) set `HABBLAUD_CURSOR_DIRS=<folder>` in ~/.config/habblaud/env, replacing any existing line.
+     - OpenCode: ask if `opencode serve --port 4096` is already running or if I want you to start `opencode serve --port 4096` in the background. After asking, set `HABBLAUD_OPENCODE_URL=http://127.0.0.1:4096` in ~/.config/habblaud/env (replacing any existing line). If password-protected, tell me to add HABBLAUD_OPENCODE_PASSWORD myself; never ask for it.
+   - If you changed ~/.config/habblaud/env, ask before restarting (`systemctl --user restart busybits` on Linux, `launchctl kickstart -k gui/$UID/com.busybits.server` on macOS). Check `curl -s http://127.0.0.1:4747/api/health` and show only the `sources` part.
+5. Browser terminal and herdr:
+   - Explain that on a local desktop the interactive terminal and New agent are on by default (`HABBLAUD_PTY` controls both; `HABBLAUD_PTY=0` turns them off) and need `node-pty` and `claude` on PATH.
+   - Check if `herdr` is on PATH; if it lives somewhere else and I want to use it, note I can set `HABBLAUD_HERDR_BIN` in ~/.config/habblaud/env.
+6. Phone access (optional):
+   - Ask me: "Set up phone access with login and HTTPS?" If no, skip to step 7.
+   - Ask me for the path of a clone of the Busybits repository (the setup script is not in the npm package). If I have none, tell me to clone it first and skip this step.
+   - Tell me to run this in MY OWN interactive terminal inside the clone (because it asks for a password) and wait for me to say it finished:
+       npm run remote:setup
+     (optional flags: `--user <name>`, `--name <name>`, `--no-service`; `--off` turns it off). Do not run it yourself and do not ask for the password.
+   - Ask which features the phone may use (`permissions` is default; others: `messages`, `spawn`, `terminal` — warn that `terminal` exposes agent commands and output to anyone with the password). If I want more than `permissions`, ask before editing ~/.config/habblaud/env and set `HABBLAUD_REMOTE_ALLOW=<comma-separated list>`, replacing any existing line.
+   - Ask me: "Also publish the remote port over Tailscale for access away from home?" If yes:
+     - Run `tailscale status` to check Tailscale is up.
+     - Remind me to point it at the remote port (443 when free, or the port `remote:setup` chose — never at 4747), and ask before adding `<computer>.<tailnet>.ts.net` to `HABBLAUD_ALLOWED_HOSTS` in ~/.config/habblaud/env (replacing any existing line).
+     - Hand me the exact command to run in MY OWN terminal (because `tailscale serve` needs root the first time) and wait for me to say it finished:
+         sudo tailscale serve --bg --https=443 https+insecure://127.0.0.1:443
+       (or first `sudo tailscale set --operator=$USER` and then `tailscale serve --bg --https=443 https+insecure://127.0.0.1:443`). Never run `sudo` yourself.
+   - Ask before restarting (`systemctl --user restart busybits` on Linux, `launchctl kickstart -k gui/$UID/com.busybits.server` on macOS).
+   - Verify `ss -ltn | grep -E ':(4748|443)[[:space:]]'` shows the remote port listening, and tell me to open https://<name>.local (or https://<computer>.<tailnet>.ts.net) on my phone and confirm the login loads.
+7. Phone alerts via ntfy (optional):
+   - Ask me: "Set up phone push alerts via ntfy?" If no, skip to step 8.
+   - Do not use any API or file to configure ntfy, and never ask me to paste a topic or token here. Tell me to do this myself in the Busybits UI and wait for me to confirm:
+     a. Install the ntfy app on my phone.
+     b. Open http://localhost:4747 and go to Settings > Phone alerts (ntfy).
+     c. Set the server (default https://ntfy.sh), press "Suggest" for a long random topic, choose the events (needs you, error, finished, reminders), and optionally set "Open link" to my base URL (e.g. https://<computer>.<tailnet>.ts.net).
+     d. Subscribe to that exact same topic in the ntfy app (copy it from Settings, never into this chat).
+     e. Press "Send test" in Settings and tell me when the phone buzzed.
+8. Second machine as a satellite (optional):
+   - Ask me: "Do you have a second machine to add as a satellite?" If no, skip to step 9.
+   - Ask before editing ~/.config/habblaud/env on this central machine, add `HABBLAUD_SATELLITES=1` (replacing any existing line), and ask before restarting (`systemctl --user restart busybits` on Linux, `launchctl kickstart -k gui/$UID/com.busybits.server` on macOS).
+   - Tell me to open Settings > Machines > Generate pairing code on the central, and on the satellite (with Node 24, Tailscale up and Busybits installed) run in MY OWN terminal (never paste the pairing code into any chat):
+       busybits pair --label <LABEL>
+     and follow https://github.com/Midnightgb/busybits-issues/wiki/Guided-Install-Satellite to set HABBLAUD_CENTRAL_URL and HABBLAUD_MACHINE_LABEL and restart the satellite.
+9. Task board check:
+   - Run `busybits task list` to confirm the task board works.
+   - Remind me that `/rename <name>` in an agent session makes it a leader for cards with `--owner "<name>"`, and `busybits task add "..." --owner "<name>" --status todo` adds a card.
+10. Final verification and next steps:
+   - Run and report a compact table with what you observed for each:
+     - Health: `curl -s http://127.0.0.1:4747/api/health` (`"ok":true` and `sources`)
+     - Status: `npx busybits status`
+     - Service active (Linux + service): `systemctl --user is-active busybits`
+     - Remote port (if enabled): `ss -ltn | grep -E ':(4748|443)[[:space:]]'` and my confirmation that the remote URL answers
+     - ntfy test (if enabled): my confirmation that "Send test" buzzed
+     - Task board: `busybits task list`
+   - End with a short "next steps for you" summary: open http://localhost:4747, name leaders with `/rename <name>`, try sending a message or approving a permission from the phone, set a reminder on a card you own, and update later with `busybits update`.
+```
+
+## What the agent will do
+
+Checks Node and your platform, asks before each optional part, installs Busybits as an always-on user service, verifies Claude Code and any extra agent tools, hands you the interactive commands (`npm run remote:setup`, `sudo tailscale serve ...`, `busybits pair ...`) to run in your own terminal so passwords and pairing codes stay out of the chat, guides you through ntfy in Settings, and finishes with a verification table.
+
 ## 1. Busybits on the central, always on
 
 Install it as a **user** service (no sudo) so it starts with your login, and keep it running even with nobody logged in on
