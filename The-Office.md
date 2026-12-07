@@ -76,7 +76,7 @@ bar's **More** menu.
 
 - **Top bar:** counters (rooms, agents, working, subagents, shells running, need you), per-account usage, the connection and
   the version (which turns into a **New version** badge when one is out).
-- **Side panel:** search, account filter, and the rooms with their agents.
+- **Side panel:** search (multi-word queries match as a full phrase in an agent's title or name first, falling back to every word across agent, room, path and account when none matches), account filter, and the rooms with their agents.
 - **Details drawer:** click a character to see its activity, tasks, subagents, timeline and stats (tools, tokens, cost, lines
   changed, model, branch).
 - **Feed:** the latest activity across the whole office.
