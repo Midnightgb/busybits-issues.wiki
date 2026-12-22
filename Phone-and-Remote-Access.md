@@ -55,8 +55,8 @@ the fingerprint the setup showed.
 - **Restricted CA:** it only signs `localhost`, `.local` names, your own address and private-network IPs; even if its key
   leaked, a certificate for any other site would be rejected. The CA key never goes into the container.
 - **What the phone can do** is set by `HABBLAUD_REMOTE_ALLOW`: `permissions` (the default: approve or deny requests and answer
-  questions), `messages`, `terminal` (live terminal and deliveries; the interactive terminal never works from the phone),
-  `spawn` (New agent), `demo`, comma-separated, or `none` (view only).
+  questions), `messages`, `terminal` (live terminal, deliveries, **End**, and **Stop the response**; typing into the interactive terminal and **Take over here** never work from the phone),
+  `spawn` (New agent, **End**, and **Stop the response**), `demo`, comma-separated, or `none` (view only).
 - **Deliveries:** with `terminal` allowed, the box button lists what each agent finished, with a summary and attachments.
 - **Session:** 30 days; changing the password ends all sessions; **Settings › Phone access › Sign out** ends one. After 5
   wrong passwords in a row, each new attempt waits from 1 second up to 5 minutes.
@@ -79,18 +79,23 @@ at 4747** (which has no login).
 
 The interface adapts to small screens: usage at the top, rooms in a drawer, details opening from the bottom, a **More** menu in
 the top bar, the chat view by default and a soft-key bar for the terminal. Phones cannot edit rooms.
+
+- **Gestures:** one-finger drag with fling, pinch to zoom, double tap and long press on a room.
+- **Settings is a list of sections** on a phone (You, Office and agents, Notifications, System), each row with an icon, the section name and a one-line hint. Tap a row to open that section full-screen; the **back** button, Escape and the phone's back gesture return to the list. Opening Settings straight on a section (Avatar, Getting started, What's new) skips the list. The desktop keeps its tabs.
+- **The chat follows the keyboard.** On an iPhone, opening the keyboard in the terminal window no longer hides the message box: the header and the Chat/Terminal/Changes switch stay put while only the message list shrinks, and the header clears the status bar in a home-screen app.
+- **Leaders' notes and the weekly report** reach the phone as push alerts ([[Notifications]], [[Weekly Report]]).
 **Dictation** (New agent and the message box) needs `whisper-cli` and `ffmpeg` on the computer and never sends your voice off it.
 
 ## What works from the remote port
 
-- **Per `HABBLAUD_REMOTE_ALLOW`:** `permissions` (approve or deny requests and answer questions), `messages` (send messages and images, manage custom rooms and favorites), `spawn` (New agent), `terminal` (read-only live terminal view and deliveries), `demo` (Demo mode toggle).
-- **With login and any control feature (`permissions`, `messages` or `terminal`):** marking and clearing pending sessions, marking rooms and agents as seen, editing rooms and My office from a computer (phones and touch-only devices still see the arranged floor only), presentation marks and toggle, and checking for updates.
+- **Per `HABBLAUD_REMOTE_ALLOW`:** `permissions` (approve or deny requests and answer questions), `messages` (send messages and images, manage custom rooms and favorites), `spawn` (New agent, **End** a session, and **Stop the response**), `terminal` (read-only live terminal view, deliveries, **End** a session, and **Stop the response**), `demo` (Demo mode toggle).
+- **With login and any control feature (`permissions`, `messages` or `terminal`):** marking and clearing pending sessions, opening and closing office doors (the owner signed in with a control feature; a view-only login is refused), marking rooms and agents as seen, editing rooms and My office from a computer (phones and touch-only devices still see the arranged floor only), presentation marks and toggle, and checking for updates.
 - **View-only (`HABBLAUD_REMOTE_ALLOW=none`):** shows the live office only; every write above is refused.
-- **Stays local-only:** the interactive terminal, room renaming, opening/closing office doors, sharing a room with a building, office party, the character/pet/default-look editors, the team roster, the audit log, pairing and building linking, storage and history retention settings, applying updates, and dictation/host file pickers.
+- **Stays local-only:** the interactive terminal (**Take over here** and typing into a session), room renaming, sharing a room with a building, office party, the character/pet/default-look editors, the team roster, the audit log, pairing and building linking, storage and history retention settings, applying updates, and dictation/host file pickers.
 
 ## Limits
 
-- The remote port can never use the interactive terminal, the character editor or room renaming, and phones/touch-only devices cannot edit rooms.
+- The remote port can never use the interactive terminal (**Take over here** or typing into a session), the character editor or room renaming, and phones/touch-only devices cannot edit rooms.
 - Everything it does is recorded in the audit log ([[Security and Privacy]]).
 - Whoever has the password gets what you allowed with `HABBLAUD_REMOTE_ALLOW`: choose a strong one and allow only what you need.
 - If the computer's IP changes, `docker:up` re-issues the server certificate with the same CA when needed.

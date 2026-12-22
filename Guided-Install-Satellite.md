@@ -51,7 +51,7 @@ STEPS
 6. Verify and report what you saw:
    - `curl -s http://127.0.0.1:4747/api/health` returns "ok":true.
    - `grep -c '^HABBLAUD_CENTRAL_URL=' ~/.config/habblaud/env` prints 1 (count only, do not print the line).
-   - Tell me to look at the central: Settings > Machines should list <LABEL> as online, and this machine's agents should appear
+   - Tell me to look at the central: Settings > Machines should list <LABEL> as online with a last-seen time (it says "never connected" if it never reached the central), and this machine's agents should appear
      in the central office with the <LABEL> chip.
 7. Remind me of the limits that matter: a machine shows offline after about 30 seconds without news, a WSL that Windows put to
    sleep shows offline until I open a WSL terminal, and New agent and takeover on a satellite need HABBLAUD_PTY=1 in this
@@ -60,7 +60,13 @@ STEPS
    you; answering no leaves it off. A piped, non-interactive pairing does not ask — pass `--pty` / `--no-pty` (`-Pty` /
    `-NoPty` on Windows) to decide, and without a flag it stays off. If HABBLAUD_PTY is already set, pairing leaves it alone.
    Do not turn it on unless I ask.
+8. Tell me how to undo it later, from the central only: Settings > Machines > Unpair on that machine's row (confirm the question on the row). Its token stops working at once, it disappears from the office, and it must be paired again to come back; nothing is changed on this machine. Do not do it for me.
 ```
+
+## Undoing it
+
+On the central, **Settings › Machines › Unpair** (Desvincular) on the machine's row removes it at once; pair it again to bring it back.
+See [[Multiple Machines]].
 
 ## Windows without WSL
 

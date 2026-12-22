@@ -32,6 +32,11 @@ and fun, Gadgets, Wall, Rugs, among others) and every piece drawn as it will loo
 as a ghost; click the room to drop it (`Esc` puts it back). From the keyboard, `Enter` on an entry places it in the free spot
 nearest the middle. A room takes up to **80 pieces, 16 wall items and 8 rugs**; at a limit the bar says so.
 
+**Paid items.** Desk, office and common items and each room theme appear in the same list, locked with a price. Picking one opens a
+**Buy** button on its card (a locked theme shows its banner with Buy at the top); you pay with your own coins ([[Achievements and Economy]]). Objects the agents bought for the shared zones show **Move ...** buttons that put them in another free slot of their zone;
+they cannot be sold or deleted. A room layout with a furniture kind this version does not know loads without those items instead of
+being rejected whole.
+
 **Wall items** (whiteboard, window, clock, posters, painting, TV, mirror, shelf) slide along the back wall in half tiles; a
 wall item cannot be dropped where the room's side would hide it. **Rugs** lie under the furniture: click to select, drag to
 move, pull the bottom-right corner to resize.

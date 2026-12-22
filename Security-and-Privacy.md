@@ -108,8 +108,7 @@ the page itself, so list only sites you trust. The phone port never takes this l
   [[Buildings and Teammates]]). The link token is stored `0600` and never shown or put in a URL.
 - **Browser push:** the same minimal text, encrypted for each device (RFC 8291); the subscriptions and the VAPID private key stay in `push.json` (mode 0600); only the owner (or a phone with `permissions`) manages them ([[Notifications]]).
 - **ntfy alerts:** agent name, room and kind of event only; topics on ntfy.sh are public by name ([[Notifications]]).
-- **Habblaud World:** off by default; nothing leaves until you create an account; only the fields listed in
-  [Buildings and Teammates](Buildings-and-Teammates#city-status-in-progress) are sent.
+- **Habblaud World:** removed; nothing is sent to a world server any more.
 - **Codex, Grok, Cursor, OpenCode, Antigravity:** read-only access to the specific files listed on [[Agents and Sources]];
   Busybits never opens their credentials, settings or databases.
 

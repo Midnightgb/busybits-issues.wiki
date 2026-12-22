@@ -55,6 +55,9 @@ environment) at install; run `busybits setup` again to drop an old pin.
 | `HABBLAUD_TIMELINE` | on | `0` turns off timelapse recording (days already recorded stay) |
 | `HABBLAUD_REST` | on | `0` turns off **rest**: with no live agents and nobody looking for 1 minute, the pollers back off (see [[The Office]]) |
 | `HABBLAUD_DEMO` | off | `1` starts with demo mode on |
+| `HABBLAUD_ECONOMY_BACKEND` | `auto` | `local` keeps the coin wallet on this computer and never touches a building-server account ([[Achievements and Economy]]) |
+| `HABBLAUD_V8_TUNING` | on | `0` gives back V8's default memory settings (the server uses about 90 MB less with the tuning) |
+| `HABBLAUD_WEEKLY_TZ` | server time zone | IANA zone (e.g. `America/Bogota`) that sets the weekly report's Monday-to-Monday week; invalid values are ignored |
 | `HABBLAUD_LANG` | system language, else `en` | Language of server-built texts: `pt-BR`, `en`, `es`, `fr` |
 | `HABBLAUD_UPDATE_CHECK` | packaged on; clone and Docker off | `1` checks the npm registry every 6 hours, `0` turns it off |
 | `HABBLAUD_ACCOUNTS` | none | JSON to customize account name, letter or color by folder name, for example `[{"id":".claude-conta2","name":"Work","short":"W","color":"#5cc97b"}]` |
@@ -120,13 +123,9 @@ environment) at install; run `busybits setup` again to drop an old pin.
 | `HABBLAUD_CENTRAL_URL` | none | `https://<central>:4749`: turns **satellite** mode on (printed by `busybits pair`) |
 | `HABBLAUD_MACHINE_LABEL` | `Windows`, `WSL`, `macOS` or `Linux` | How this machine appears in the central office |
 
-## Habblaud World
+## Habblaud World (removed)
 
-| Variable | Default | What for |
-| --- | --- | --- |
-| `HABBLAUD_WORLD` | off | `1` turns the city on (routes and interface) |
-| `HABBLAUD_WORLD_URL` | `https://server.habblaud.com` | World server, `https://` or `wss://` only |
-| `HABBLAUD_WORLD_DEV` | off | `1` accepts a local world server without TLS (development) |
+`HABBLAUD_WORLD`, `BUSYBITS_WORLD`, `HABBLAUD_WORLD_URL` and `HABBLAUD_WORLD_DEV` are ignored: the server logs one warning at startup if any is set. The old `world.json` and `world-last-uplink.json` in the data folder are no longer read and can be deleted by hand.
 
 ## Settings panel (the gear)
 
@@ -142,7 +141,8 @@ environment) at install; run `busybits setup` again to drop an old pin.
 | Agents and sources › Team | The agents you pinned to a fixed name and role: edit or delete them (pin an agent from its details card; [[Floor Editor and My Office]]) |
 | Characters › Default style, My avatar | Appearance for new agents, your own character and traits |
 | My avatar › Pet | A cat or a dog (a miniature pinscher) in your office (off by default): kind, coat, name and name tag; teammates see it on your floor |
-| Machines | Pairing codes, revoke, last seen ([[Multiple Machines]]) |
+| Machines | Pairing codes, last seen, **Unpair** (Desvincular) ([[Multiple Machines]]) |
+| Top bar › Economy, trophy, bell | Economy window, achievements, leaders' notes ([[Achievements and Economy]], [[Notifications]]) |
 | Phone access | Sign out ([[Phone and Remote Access]]) |
 | Buildings | Linked buildings ([[Buildings and Teammates]]) |
 | Activity log | What others did on your office; filters and download ([[Security and Privacy]]) |
@@ -166,9 +166,10 @@ inside the attachments or history folder and never follow symbolic links. Retent
 | `busybits status` | Shows the install and service state |
 | `busybits update [--check] [--rollback] [--to <version>] [--global]` | Updates, with verification |
 | `busybits uninstall [--purge] [--dry-run]` | Removes extensions and services |
-| `busybits pair [--pairing <text>] [--label <name>] [--codex-wait]` | Pairs this machine as a satellite |
+| `busybits pair [--pairing <text>] [--label <name>] [--pty \| --no-pty] [--codex-wait]` | Pairs this machine as a satellite |
 | `busybits post --title <text> [--body] [--link] [--key] [--source]` | Leaves an item on your desk |
 | `busybits task <add\|list\|show\|move\|done\|assign\|note\|edit\|comment\|ask\|reply\|nudge\|timer\|import\|export>` | The [[Task Board]] |
+| `busybits notify "<text>" --kind <fyi\|review\|decision> [--task <id>] [--choice <text>]` | Leaves you a note in the bell ([[Notifications]]) |
 | `busybits mcp` | Serves the board as MCP tools (stdio) |
 | `busybits building <add\|list\|remove>` | Links to a building server |
 | `busybits audit [--since <period>] [--json]` | Shows actions by anyone but you |
@@ -179,5 +180,5 @@ inside the attachments or history folder and never follow symbolic links. Retent
 `names.json` (pinned characters), `rooms.json` (room names), `favorites.json` (custom rooms), `floor-layout.json` (arranged
 rooms), `team.json` (your roster, if you made one), `finished.json` (marks you have seen), `pending.json` (sessions you marked as pending), `timeline/`, `stats/`,
 `attachments/`, `usage/`, `audit/audit.log`, `ntfy.json`, `push.json`, `look-salt` (a random secret that never leaves the machine),
-`buildings/`, `satellite/link.json`, `remote-tls/`, `central-tls/`, `world.json`, `updates.json`. Secrets are stored with
+`economy.json` and `economy-wallets.json` (coins), `personas.json` (agents' traits), `weekly/` (weekly reports), `leader-notes.json`, `buildings/`, `satellite/link.json`, `remote-tls/`, `central-tls/`, `world.json`, `updates.json`. Secrets are stored with
 owner-only permissions (files `0600`, folders `0700`).

@@ -17,6 +17,8 @@
 **Using the office**
 - [[The Office]]
 - [[Social Life]]
+- [[Achievements and Economy]]
+- [[Weekly Report]]
 - [[Agents and Sources]]
 - [[Terminal and Chat View]]
 - [[Task Board]]

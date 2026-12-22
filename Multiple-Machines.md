@@ -28,6 +28,16 @@ CA to `~/.habblaud/satellite/link.json` (owner only) and prints two variables: `
 `HABBLAUD_MACHINE_LABEL`. Put them in `~/.config/habblaud/env` and **restart the satellite's Busybits**. With `--codex-wait`
 the Codex hooks wait 120 seconds for your answer instead of 25 (changing this asks you to approve the hooks again in `/hooks`).
 
+**From the desktop app.** The tray menu of the [[desktop app|Getting Started]] has **Pair with another machine...**: paste the pairing text, name the machine and press **Pair**. It runs the same pairing (the central's CA is checked against the fingerprint before the code is sent) and adds `HABBLAUD_CENTRAL_URL` and `HABBLAUD_MACHINE_LABEL` to your user env file unless they are already there. Quit the app from the tray and open it again for the link to start.
+
+## Unpair a machine
+
+**Settings › Machines** lists every paired machine with its state and **when it was last seen** ("never connected" if it never reached
+the central). The **Unpair** button on a row (**Desvincular** in Portuguese) asks "Unpair <name>? It will stop showing in the office and
+must be paired again to come back." on the row; once you confirm, the machine disappears from the list and the office and **its token
+stops working at once**. To bring it back, generate a new pairing code and pair it again. Nothing is touched on the machine itself: its
+data stays there. Like pairing, it only works on the computer running the central, never through the phone's remote port.
+
 ## WSL
 
 Pair as above, then add `HABBLAUD_CENTRAL_URL=<printed url>` and `HABBLAUD_MACHINE_LABEL=WSL` to
@@ -107,15 +117,21 @@ Then open new Claude Code sessions. `busybits setup --windows-tray` does the sam
 - At most 4 buffered reads and 4 remote terminals run per machine at a time. Merged lists can be **partial** for a moment when
   a machine is slow; the page says so.
 - The timelapse records remote agents only while the central is up.
+- The [[Weekly Report]] is built by the central and adds up its own days and every linked machine's; its **By machine** section shows
+  each machine's hours, tokens and cost.
+- A satellite running in **demo mode** keeps its demo agents, rooms, accounts and feed to itself: they never show on the central and
+  never unlock achievements.
+- With a building-server account that supports the wallet, your coins follow the account, so the same coins show on every machine you
+  link ([[Achievements and Economy]]).
 - Error messages from a satellite arrive in that satellite's language.
 
 ## Security
 
 - The central listens only on its Tailscale address, over TLS with its own CA (never the phone's CA). The satellite **pins**
   that CA at pairing.
-- Tokens are stored **hashed** on the central. **Settings › Machines › Revoke** takes effect at once; re-pair to bring a
+- Tokens are stored **hashed** on the central. **Settings › Machines › Unpair** takes effect at once; re-pair to bring a
   machine back.
-- Generating codes and revoking are local-only: they never work through the phone's remote port.
+- Generating codes and unpairing are local-only: they never work through the phone's remote port.
 - Pairing attempts share **one** lockout across the whole tailnet (5 wrong codes, then a wait of up to 300 s), so anyone on
   your tailnet can delay a pairing but cannot pair without a valid code.
 - Whoever can use New agent on the central can start an agent on every machine that opted in: pair only machines you control.

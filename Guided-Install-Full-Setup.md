@@ -80,19 +80,25 @@ STEPS
    - Do not use any API or file to configure ntfy, and never ask me to paste a topic or token here. Tell me to do this myself in the Busybits UI and wait for me to confirm:
      a. Install the ntfy app on my phone.
      b. Open http://localhost:4747 and go to Settings > Phone alerts (ntfy).
-     c. Set the server (default https://ntfy.sh), press "Suggest" for a long random topic, choose the events (needs you, error, finished, reminders), and optionally set "Open link" to my base URL (e.g. https://<computer>.<tailnet>.ts.net).
+     c. Set the server (default https://ntfy.sh), press "Suggest" for a long random topic, choose the events (needs you, error, finished, reminders, leader, weekly), and optionally set "Open link" to my base URL (e.g. https://<computer>.<tailnet>.ts.net).
      d. Subscribe to that exact same topic in the ntfy app (copy it from Settings, never into this chat).
      e. Press "Send test" in Settings and tell me when the phone buzzed.
 8. Second machine as a satellite (optional):
    - Ask me: "Do you have a second machine to add as a satellite?" If no, skip to step 9.
    - Ask before editing ~/.config/habblaud/env on this central machine, add `HABBLAUD_SATELLITES=1` (replacing any existing line), and ask before restarting (`systemctl --user restart busybits` on Linux, `launchctl kickstart -k gui/$UID/com.busybits.server` on macOS).
+   - Tell me (once) that Settings > Machines on the central also shows each machine's last-seen time and an Unpair button (it removes the machine at once; it must be paired again to come back). Do not press it for me.
    - Tell me to open Settings > Machines > Generate pairing code on the central, and on the satellite (with Node 24, Tailscale up and Busybits installed) run in MY OWN terminal (never paste the pairing code into any chat):
        busybits pair --label <LABEL>
      and follow https://github.com/Midnightgb/busybits-issues/wiki/Guided-Install-Satellite to set HABBLAUD_CENTRAL_URL and HABBLAUD_MACHINE_LABEL and restart the satellite.
 9. Task board check:
    - Run `busybits task list` to confirm the task board works.
    - Remind me that `/rename <name>` in an agent session makes it a leader for cards with `--owner "<name>"`, and `busybits task add "..." --owner "<name>" --status todo` adds a card.
-10. Final verification and next steps:
+10. Newer features worth knowing (no commands; tell me where to look and do not change anything):
+   - Coins, achievements and the shop: the trophy button in the top bar opens Achievements; the coin button opens Economy (Summary and Spending); paid clothes, masks, pets, desk items and themes are bought where I pick them, with a Buy button.
+   - The agents have their own wallets and personalities; in an agent's details there are Purchases and Reset personality (owner only).
+   - Every Monday the weekly report freezes last week (hours, MVP agent, coins, one section per linked machine) and notifies me through the bell, ntfy and browser push.
+   - The bell next to the trophy holds short notes from my leaders (`busybits notify`), and the What's new window shows what changed after an update.
+11. Final verification and next steps:
    - Run and report a compact table with what you observed for each:
      - Health: `curl -s http://127.0.0.1:4747/api/health` (`"ok":true` and `sources`)
      - Status: `npx busybits status`
@@ -100,7 +106,7 @@ STEPS
      - Remote port (if enabled): `ss -ltn | grep -E ':(4748|443)[[:space:]]'` and my confirmation that the remote URL answers
      - ntfy test (if enabled): my confirmation that "Send test" buzzed
      - Task board: `busybits task list`
-   - End with a short "next steps for you" summary: open http://localhost:4747, name leaders with `/rename <name>`, try sending a message or approving a permission from the phone, set a reminder on a card you own, and update later with `busybits update`.
+   - End with a short "next steps for you" summary: open http://localhost:4747, name leaders with `/rename <name>`, try sending a message or approving a permission from the phone, set a reminder on a card you own, look at the trophy and coin buttons, and update later with `busybits update`.
 ```
 
 ## What the agent will do
@@ -204,7 +210,7 @@ Phone alerts (ntfy)** (there is no command), so follow the prompt and it checks 
 
 In Settings: set the server (default `https://ntfy.sh`), press **Suggest** for a long random topic, subscribe to that same
 topic in the ntfy app, and choose the events — **needs you**, **error**, **finished** (a main agent finished its turn) and
-**reminders** (a timer on a card you own, text `Reminder: T-12 <title>`). Each has its own switch. Set **Open link** to a base
+**reminders** (a timer on a card you own, text `Reminder: T-12 <title>`), **leader** (notes from your leaders) and **weekly** (the weekly report). Each has its own switch. Set **Open link** to a base
 URL (for example your `https://<computer>.<tailnet>.ts.net`) so every alert gains a **Click** button that opens Busybits
 focused on the agent (`?agent=…`) or, for a reminder, on the card (`?card=…`). Press **Send test** and confirm the phone
 buzzed. What is and is not sent, and the limits: [[Notifications]].
@@ -215,6 +221,8 @@ Make a second box send its agents into the central's office. On the **central**,
 **Settings › Machines › Generate pairing code**; on the **satellite**, with Node 24, Tailscale up and Busybits installed, pair
 it in your own terminal (never paste the code into a chat). Full prompt: **[[Guided Install Satellite]]** (central side in
 [[Multiple Machines]]).
+
+Once paired, **Settings › Machines** shows each machine's last-seen time and an **Unpair** button that removes it at once.
 
 Gotchas worth knowing up front:
 
@@ -242,6 +250,9 @@ busybits task add "Wire the checkout webhook" --goal Payments --owner "projects 
 A **reminder** you set on a card you own fires through [[Notifications]] — so, with step 6 done, it reaches your phone.
 
 ## 9. The extras
+
+- **Coins, achievements and the weekly report** need nothing to install: see [[Achievements and Economy]] and [[Weekly Report]]. With
+  step 6 done, the weekly report and your leaders' notes also reach your phone (the **weekly** and **leader** switches).
 
 - **Windows tray launcher with autostart**, and messages/permissions for Windows agents: **[[Guided Install Windows Tray]]**.
 - **Team roster** — fixed names and roles instead of generated ones: **[[Guided Install Team Roster]]**.

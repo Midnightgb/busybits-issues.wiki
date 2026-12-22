@@ -123,11 +123,24 @@ In **Settings** you choose how busy the screen looks:
 
 A cat or a dog can live in **My office**. It is off by default: turn it on in **Settings › My avatar › Pet**, where you pick the kind, the coat (six for the cat, four for the dog, a miniature pinscher: black and tan, stag red, chocolate and tan, blue and tan; each with a live preview), give it a name (up to 20 characters) and choose whether the name tag shows over it. Pets you already had stay as they were: a saved cat is still a cat.
 
+The cat and the dog are free. Five more species and **Clawd** (the Claude Code pet, a small blocky creature that wiggles and hops when you click it) are bought with coins: bunny (300), hamster (350), turtle (400), fox (500), Clawd (500) and parrot (600); a species you have not bought shows locked with its price in the picker ([[Achievements and Economy]]). If the wallet cannot be read, a bought species answers "wallet unavailable, try again" while the cat and the dog keep working.
+
 The pet does what its kind does, slowly: it strolls on the free tiles of your office (the one Busybits generates or the one you arranged in the floor editor), sits and sleeps for long stretches, and sleeps much more when the office is dark. The cat grooms itself; the dog scratches behind its ear and wags its tail. Now and then it comes a few tiles after your avatar (the dog a little more eagerly). **Click it** and it is happy, with small hearts.
 
 It never gets in the way: it does not take part in the agents' life, never stands on the tiles between your chair and the door, and it keeps still more with the battery saver on (less walking, no following) and does not walk at all if your system asks for reduced motion. It is drawn only on your screens, by the page itself, so it costs the server nothing.
 
 Teammates in a building see the pet walking in your office on your floor. What is published is only its kind, its coat and, while the name tag is on, its name; turn the tag off and the name stays on your computer. Demo mode shows an example calico cat called Miso, and the demo building has a black-and-tan pinscher called Pepper.
+
+## Shared zones, bought objects and bought rooms
+
+The office reacts to the agents' economy ([[Achievements and Economy]]):
+
+- In the **kitchen** and the **lounge** the agents pool coins for an object (pro coffee machine, arcade, big TV, sofa). When a goal is funded the object appears in a free spot, the agents that chipped in hold a party of about 5 minutes around it, and you get a notice. In the office editor, the **Move ...** buttons move each bought object to another free slot of its zone.
+- When the agents pool coins for a whole **room** (a second lounge or restroom, a nap room, a gym, a game room or a library), it appears empty after the kitchenette and the lounge, with a door onto the corridor and a sign with its name. A cell nobody bought yet stays a garden; your office and the project rooms slide east by whole columns without changing slot.
+- Agents wear and use what they bought: coffee and snacks animate at the desk, desk items and accessories are drawn on them, and agents with a style trait restyle now and then (a sparkle bubble).
+- **Room door:** click the door of an office to close or open it. With the door closed, the agents inside stay inside and anyone arriving waits for it to open. From the phone this works for the owner signed in on the remote port with a control feature.
+
+The in-app guide **How to read the office** covers these, the phone gestures and how a room from another paired machine shows as "<machine> · <room>" and fades with an "offline" tag before it disappears.
 
 ## GitHub in the office
 
@@ -200,7 +213,7 @@ once an agent is there everything runs at full speed again. The **Performance** 
 
 - Busybits shows only **open** sessions and only what the tools write to disk; formats are not a documented contract and
   can change between tool versions.
-- The simulation of social life, coins and personalities lives in the browser and has no effect on real agents.
+- Social life, coins and personalities are a show: they have no effect on real agents. The hangouts are simulated by the page; the agents' wallets, purchases and traits live on the central ([[Achievements and Economy]]).
 - Timelapse and stats only cover the time Busybits was running.
 
 Next: [[Social Life]], [[Agents and Sources]], [[Settings Reference]].

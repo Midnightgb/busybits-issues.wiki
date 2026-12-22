@@ -34,6 +34,10 @@ server again replaces the old link. Invitations and members stay on the building
 3. **Send a request.** On a teammate's card choose **Send a request** and write up to 2000 characters. They see it in their
    **Requests** tab and can **Forward to the agent** (they edit the text first, and the agent is told who it came from),
    **Reply** or **Dismiss**. **A request never enters an agent's session by itself.**
+4. **Rename a building you own.** In the Buildings window, **Rename** (Renomear) next to the name of a building you own opens an inline
+   field (up to 60 characters; spaces at the ends are trimmed, tabs and invisible characters are refused with a message) with Save and
+   Cancel. The new name shows at once and your teammates get it on their next sync. You can do it from the phone or any browser signed
+   in on the remote port. A building server that does not have the rename route yet answers "not available" and the field goes away.
 
 ## What teammates see
 
@@ -79,27 +83,6 @@ Full reference: `docs/buildings.md` in the source repository.
 
 ## City status: in progress
 
-**Habblaud World** is an online pixel-art city where every Busybits office becomes a building, lit up live while the agents
-work. It is **in progress and off by default**: `HABBLAUD_WORLD=1` turns it on; even then **nothing leaves your computer until
-you create an account and sign in**, and access is granted from a waiting list. When it is on, a city button in the top bar
-opens the World window (local computer only, never through the phone port).
-
-- **What is sent:** the theme, one floor per open room (with a random code that changes every day) and, for each agent, the
-  tool, the status, the appearance, a made-up name and the band of tasks completed that day. Paths, project names, titles,
-  commands, messages, code, cost, model, branch and your Claude account **never leave**. **See what was sent** shows the exact
-  JSON of the last upload.
-- **Account:** e-mail, a player name (3 to 20 characters), a password of 12 or more characters, a 6-digit e-mail code and
-  acceptance of the Terms. Up to 3 computers per account.
-- **You control it:** visibility (live or discreet), closed to visits, hide your country, tokens only in bands, leaderboards
-  and knock-on-the-door only if you turn them on. **Pause**, **Leave the world** and **Delete account** are one click away, and
-  **Download my data** exports what the world keeps.
-- **In the city:** walk with arrows or WASD, enter a building's door to visit its owner's live office read-only, like a
-  building, greet with ready-made phrases, knock, leave a stamp. There is no free text anywhere besides your name.
-- The World only works if buildings are truthful: sending invented or inflated data breaks the Terms and gets the account
-  banned.
-
-Variables: `HABBLAUD_WORLD`, `HABBLAUD_WORLD_URL` (default `https://server.habblaud.com`), `HABBLAUD_WORLD_DEV` (local world
-server without TLS, for development). Full privacy list: `docs/world/privacidade.md` in the source repository
-(in Portuguese).
+The original upstream **Habblaud World** (accounts on `server.habblaud.com`) was removed from Busybits. `HABBLAUD_WORLD`, `HABBLAUD_WORLD_URL` and `HABBLAUD_WORLD_DEV` are ignored (with one warning at startup). The city that remains is the one of your linked building servers: see [[Buildings and Teammates]] and `docs/buildings.md`; nothing is sent to a world server any more.
 
 Next: [[Guided Install Join a Building]], [[Multiple Machines]].

@@ -12,6 +12,37 @@ the tab closed, and (optionally) as a push to your phone through ntfy.
   master volume and per-category switches; with the tab hidden only the bell rings.
 - **Browser notifications** (**Settings**, asks the browser for permission) show the same alerts while the tab is in the
   background.
+- **The bell** next to the trophy holds short notes from your leaders and the weekly report notice (see below).
+- **Achievement toasts:** earning a tier shows a gold-bordered toast once, with the badge and the coins ([[Achievements and Economy]]).
+- **What's new:** after an update, the **What's new** window shows what changed since you last looked, each item with a line on how
+  to try it. Which items you have seen is remembered on the server, so the computer and the phone agree and nothing repeats.
+
+## Notes from the leaders (the bell)
+
+A leader (a session you named with `/rename`, see [[Task Board]]) can leave you a short plain-text note under its session title:
+
+```bash
+busybits notify "<text>" --kind fyi|review|decision [--task T-12] [--choice "A" --choice "B"]
+```
+
+The `notify_owner` tool of the busybits-tasks plugin does the same. The kinds:
+
+- `fyi` stays in the bell (past 20 a day from one leader, the older ones collapse into "N more").
+- `review` also sends one ntfy digest at most every 2 hours.
+- `decision` reaches your phone at once (ntfy at high priority and web push) with up to 4 one-tap choices; your answer comes back to
+  the leader as a reply on the card.
+
+Phone alerts for notes never carry the note text and wait through the **quiet hours** (22:00 to 08:00 by default). Notes live on the
+central machine (`leader-notes.json`, owner only, 500 notes), so run `busybits notify` on the central machine.
+
+## Weekly report notice
+
+When a weekly report is ready you get one notice: the bell, ntfy (the **weekly** switch) and browser push. See [[Weekly Report]].
+
+## Desktop app notifications
+
+The desktop app shows one OS notification when an agent needs you or a job failed (the same events ntfy sends, not "finished"), only
+while its window is not focused. Clicking it opens the window ([[Getting Started]]).
 
 ## Browser push (no app needed)
 
@@ -52,9 +83,9 @@ then turn push on again.
 
 Without opening the office on your phone, Busybits can push a short alert to [ntfy](https://ntfy.sh) when an agent **needs
 you** (permission, question, dialog), **stopped with an error** (a failed job), a **main agent finished its turn**, or a
-**card reminder** fires for a card you own. It is **off by default**.
+**card reminder** fires for a card you own, plus a leader's note and the weekly report. It is **off by default**.
 
-Each event has its own switch (all **on** once you enable alerts). **Finished** alerts use priority 3 and a check tag;
+Each event has its own switch (all **on** once you enable alerts): needs you, error, finished, reminders, **leader** (notes from the leaders) and **weekly** (the weekly report). **Finished** alerts use priority 3 and a check tag;
 **needs you** and **error** stay at priority 4. **Reminders** are the card timers that fire on a card you own (see the
 [Task board](Task-Board.md) timers) — priority 4 with an alarm tag, text `Reminder: T-12 <title>`.
 

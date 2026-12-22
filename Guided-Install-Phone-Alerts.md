@@ -1,6 +1,6 @@
 # Guided install: phone alerts with ntfy
 
-Gets a push on your phone when an agent **needs you** or **stopped with an error**. ntfy is configured in the Busybits settings
+Gets a push on your phone when an agent **needs you** or **stopped with an error** (and, if you keep them on, when a leader leaves you a note or your weekly report is ready). ntfy is configured in the Busybits settings
 panel (there is no command for it), so this prompt guides you through it and checks the pieces it can check.
 
 ## The prompt
@@ -23,12 +23,12 @@ STEPS
    a. Install the ntfy app on my phone.
    b. Open http://localhost:4747 on this computer, then Settings > Phone alerts (ntfy).
    c. Set the server (the default is https://ntfy.sh), press "Suggest" to fill a long random topic (do not type a short or
-      guessable topic), and choose which events to send (needs you, failed). Leave "Include the project name" off unless I want
+      guessable topic), and choose which events to send (needs you, error, finished, reminders, leader for notes from my leaders, weekly for the weekly report; all are on once alerts are enabled). Leave "Include the project name" off unless I want
       project names in the alerts. If my server needs a token, paste it into the access token field there myself.
    d. In the ntfy app, subscribe to the exact same topic (tell me to copy it from Settings, not from this chat).
    e. Press "Send test" in Settings and confirm the phone buzzed.
 4. Explain what is and is not sent: one short message per event like "Ana needs you · shop" with the agent name, room and kind of
-   event; never prompts, commands, permission details or file paths. At most one alert per agent and event every 2 minutes.
+   event; never prompts, commands, permission details or file paths. At most one alert per agent and event every 2 minutes. Leader notes and the weekly report never carry their text or names and wait through the quiet hours (22:00 to 08:00 by default).
 5. Warn me: on ntfy.sh anyone who knows or guesses the topic can read the alerts, so keep the topic secret, or set an access
    token, or self-host. The token is stored write-only in ntfy.json in the Busybits data folder.
 6. Verify what you can without touching secrets: Busybits answers `/api/health`. Ask me to confirm the test notification arrived.

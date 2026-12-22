@@ -40,6 +40,10 @@ Claude Code, a statusline tap does the same (clone only: `npm run usage:install`
 details show **Approve**, **Approve and don't ask again**, **Deny** (with a reason) or **Answer in terminal**; agent
 questions work too. Whichever answer comes first wins. See [[Terminal and Chat View]].
 
+**Sending messages:** the office queue keeps each Claude Code message ordered and acknowledges delivery after it enters the
+session queue. If Claude Code later drops that queued prompt because the session stopped, Busybits changes it from delivered
+to failed and offers **Resend** or **Type in session** as usual.
+
 **Claude Desktop questions:** a session running in the Claude Desktop app asks through its next-steps box. Busybits keeps
 that agent **waiting** with the question and one button per option; a button sends the option's message like any message
 (an app action such as opening a PR sends only its label; the action itself runs in Claude Desktop). It needs the plugin in

@@ -127,6 +127,24 @@ busybits update --rollback   # back to the previous version
 **From a clone or Docker:** `git pull`, `npm install`, then `npm run docker:up` (or `npm run build && npm start`, and
 `npm run mod:install`).
 
+## What's new after an update
+
+After an update, the **What's new** window shows what changed since you last looked, each item with a line on how to try it (the top
+of the changelog: Unreleased and the latest 3 versions). Which ones you have seen is remembered on the server, so the computer and the
+phone agree and nothing repeats. **Settings › About › See what changed** opens the notes of the version you are running ([[Changelog]]).
+
+## Desktop app (early)
+
+There is also an installable desktop app (Electron) for Linux, Windows and macOS. It is **separate from the npm package**: it
+attaches to the Busybits already running on the machine (it reads `server.json` and `/api/health`) or starts its own, and opens the
+office in its own window. Closing the window leaves it in the tray, whose menu has **Open office**, a status line, **Settings...** (the
+office's own Settings in the app window), **Pair with another machine...** ([[Multiple Machines]]), **Start at login** (off by
+default) and **Quit**. It shows an OS notification when an agent needs you or a job failed ([[Notifications]]). Only a server the app
+started is stopped when it quits, and a second launch focuses the window.
+
+The builds are **unsigned**: Windows SmartScreen says "Windows protected your PC" (More info, then Run anyway) and macOS Gatekeeper
+says the app cannot be opened (right-click, Open). Installers and how to build them: the Desktop app section of the repository README.
+
 ## Uninstalling
 
 ```bash
@@ -165,3 +183,4 @@ Coming from **CodeTown** (before 0.3.2)? An npm install is not affected. From a 
 - Let an agent do the setup for you: [[Guided Installs]].
 - Learn what you are looking at: [[The Office]].
 - Connect more tools: [[Agents and Sources]].
+- Coins, the shop, achievements and the agents' economy: [[Achievements and Economy]].

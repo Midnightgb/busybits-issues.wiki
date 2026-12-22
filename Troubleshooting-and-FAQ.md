@@ -109,7 +109,21 @@ the session stopped asking Busybits (it closed, or the plugin was turned off).
 ## A machine shows offline
 
 Windows shuts an idle WSL down: open a WSL terminal, or see the keep-awake tips in [[Multiple Machines]]. Otherwise check
-`busybits status` on that machine and that Tailscale is up on both.
+`busybits status` on that machine and that Tailscale is up on both. **Settings › Machines** shows when each machine was last seen
+("never connected" if it never reached the central). A machine you no longer want: press **Unpair** on its row; it must be paired again
+to come back ([[Multiple Machines]]).
+
+## My coins or achievements look wrong
+
+- **Coins differ between machines:** with a building-server account that supports the wallet, the account is the wallet; otherwise each
+  computer has its own (`economy.json`). `HABBLAUD_ECONOMY_BACKEND=local` forces the local one ([[Achievements and Economy]]).
+- **The "New" dot on a badge keeps showing or is gone:** which badges you have seen is remembered in this browser only.
+- **I cannot buy a room or its furniture:** those are the agents' collections; the shop refuses them with a message ([[Achievements and Economy]]).
+
+## The weekly report is missing a machine
+
+The central waits up to 5 minutes after a start for every linked machine, and holds a week up to 24 hours for an offline one; after
+that the page names the missing machine ([[Weekly Report]]).
 
 ## In Docker
 
@@ -128,7 +142,7 @@ Windows shuts an idle WSL down: open a WSL terminal, or see the keep-awake tips 
 
 **Can I use it on Windows?** Through WSL, or as a satellite of a central office ([[Multiple Machines]]).
 
-**Do the agents change because of the social life?** No; it is only a show ([[Social Life]]).
+**Do the agents change because of the social life or the coins?** No; it is only a show ([[Social Life]], [[Achievements and Economy]]).
 
 **How do I update or go back?** `busybits update` and `busybits update --rollback` ([[Getting Started]]).
 
