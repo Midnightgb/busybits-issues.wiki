@@ -103,7 +103,7 @@ browser). Opening it again just brings it to the front. On a phone it fills the 
 Every agent has its own wallet, kept on the central (the file `economy-wallets.json` in the data folder), not in the browser. An agent
 arrives with 100 coins (a subagent with 50). It earns coins from its work: a task done, a turn handled, a subagent's delivery and a
 **salary** at the end of the day (2 coins per 10 active minutes, up to 120 a day). An agent always keeps a **cushion** of 50 coins that it will not spend on a pool or wager. You get 20% of what it earns by working. A **fix bounty** is one more way: when a red CI turns green after at least 2 minutes, up to 3 agents that worked in the room during the incident each receive 12 coins (a 15-coin delivery, 3 of them to you), at most once an hour per room and 4 times a day; it is paid from the agents' own wallets, never from yours, and the **Firefighter** achievement counts those incidents. When an agent
-leaves, its prorated salary is paid and its balance goes to you once.
+leaves, its prorated salary is paid and what it **earned by working** goes to you once. The central keeps, per agent, how much it earned by work (tasks, turns, deliveries, awards and salary, after your cut) and has not spent since; with a **building account** a leave sends you at most that much, and never more than the balance above its start coins. Casino cash-outs, bets won from another agent and anything else that did not come from work never reach your account this way. Every spend or lost bet takes from the work coins first, but chips bought with work coins give that much work back when cashed out, so a break-even casino visit costs nothing (only winnings beyond it stay non-work). With the **local wallet** the earlier rule stands: everything above the start coins goes to you. A wallet from before this was tracked starts from the lowest of its balance and its "earned by working" counter, both above the start coins; a brand new agent starts at 0.
 
 **Standup board.** A cleared daily standup board (see [[The Office]]) pays each agent that completed a note the same 10 coins as a task
 (8 to the agent, 2 to you, through the usual cut: no new credit reason) and puts 50 coins of house money into the open room
@@ -150,7 +150,7 @@ In the shared zones the agents pool coins, each according to its personality (ge
 
 - **Objects:** the pro coffee machine (kitchen) and the arcade, big TV and sofa (lounge). When a goal is funded the object appears in a
   free spot of its zone, stays when agents leave and joins the idle activities (a new "watch TV" outing and extra seats). An agent that
-  leaves gets its share of an unfinished goal sent to you.
+  leaves gets its share of an unfinished goal sent to you (within what it earned by work, as above). A goal that ever was a building pool never refunds a share this way, even if its pool marker was lost from the file. Each share is debited under its own reference, so a second chip of the same amount is always charged.
 - **Party.** The agents that chipped in gather around the new object for about 5 minutes (cheers, laughs and confetti) and you get the
   notice "The office bought {object}! 🎉 {n} agents". It happens once per goal.
 - **Build sites and donors.** While a collection is open, a plywood hoarding stands on the south edge of the lounge (the
@@ -185,7 +185,8 @@ In the shared zones the agents pool coins, each according to its personality (ge
   says it takes spending (`spend: 1` in its health and sync answers): the central then takes the coins from the account with
   `POST /building/v1/economy/spend` (reason `common_chip`, ref `room:<id>` or `object:<id>`), asking for exactly the amount you typed (more than your
   building balance is refused with nothing sent), and writes the opId down first. That entry also reserves the amount on the goal, so the
-  agents cannot take its room while the building answers, and a lost answer is settled on the next try or after a restart. **A chip-in with the building account is final**: there is no refund. The building's daily limit (20,000 coins and 100 chip-ins per
+  agents cannot take its room while the building answers. A chip-in whose answer was lost is **never sent again by the central itself** (not at startup, not on a timer, not when the link
+  comes back) and is **never dropped by the clock** either, because the building may have taken the coins: it stays **pending** (its room stays reserved, for up to a day) with **Verificar** and **Descartar** buttons in the Rooms and Spending tabs. **Verificar** sends the same op id and body again, which the building answers idempotently: an applied one is recorded, a refused one (not enough balance, daily limit) is dropped, and no answer keeps it. **Descartar** tries that single replay first; if the building cannot be reached it warns that the chip-in may already have been debited and drops it only if you press it again. **A chip-in with the building account is final**: there is no refund. The building's daily limit (20,000 coins and 100 chip-ins per
   UTC day) answers 429 with the time it opens again. A building that does not take spending yet, a merge in progress or an archived
   wallet still answer 503, the common view carries `chipUnavailable` and the card shows "Chip in does not work with the building
   account yet" instead of the form. Swapping a collection (below) moves no wallet coins and works in every mode.
@@ -210,8 +211,14 @@ In the shared zones the agents pool coins, each according to its personality (ge
     progress stays in the pool under the agent's name and is never also credited to you as a `pool:` leave credit.
   - **Your chip-in** goes through `POST …/pools/:id/chip` with the exact amount you typed, with the same texts as before (400 over what
     is missing, 402 over your balance, 429 with Retry-After for the daily limits). The op id is written down before the call; a lost
-    answer is settled by sending the same op id on the next chip-in, on a later read of the goals or after a restart (never by itself at
-    boot), and the building answers `replayed` instead of debiting twice.
+    answer is settled by your own retry (the same op id sent again, and the building answers `replayed` instead of debiting twice) or by a
+    read of the building: the central never sends your chip or cancel again by itself. While it waits it shows as **pending** with a
+    **Descartar** button (`POST /api/economy/common/discard`, which first reads the building's pools once: a chip that was applied is
+    recorded, otherwise it is dropped as not sent). If a successful read of the building's pools does not show the chip applied within 2 minutes it is dropped
+    as not sent and listed for a day. A chip that was written down while the account or the pools flag changed under it, and so never sent,
+    is deleted at once and cannot go out later. The agents' own posts may still be sent again, since they are progress, not your coins.
+    A pool that is missing from both of the building's lists is asked about once more; if it is still missing the goal is frozen (it takes
+    no coins) and kept, with a line in the log, instead of being dropped.
   - **Buying it outright.** The building's direct purchase stays available: the central accepts `POST /api/economy/purchase` for a goal
     that has an open pool (no shop button offers it yet), and an item that reaches the account any other way (another machine, a merge)
     counts the same. The building closes the pool as `owned` and returns your chip-ins on its next pools request; the goal then shows as
@@ -288,7 +295,10 @@ returns what you had chipped in.
 - **Without an answer.** If the building does not answer a purchase, cash-out, spin or deal, the panel says it is confirming and keeps the operation:
   press **Verify** or play again and the same operation is confirmed with the building (never charged twice). A cashier operation is confirmed for up to
   a day; a spin or a deal for 15 minutes; a blackjack action for one minute, after which the building has already stood the hand. A new play never runs
-  on top of an unanswered one: it confirms the old one first and asks you to play again.
+  on top of an unanswered one: it confirms the old one first and asks you to play again. A chip purchase with no answer for over 15 minutes is
+  not sent again by a new play: the panel says so and asks you to press **Verify** (which sends it again, still safe inside a day) or **Descartar**.
+  **Descartar** reads the casino once and drops the unanswered operation; a blackjack deal that the building did apply is recognised by its hand, and
+  for a purchase, cash-out, spin or bet the panel tells you to check your chips, because the building shows no record of that one operation.
 - **Blackjack.** The hand you see is the one the building reports, with the time left before it stands by itself after 60 idle seconds; when that time
   is over the buttons stop and the panel reads the result.
 - **Going back to the local wallet.** If chips or an open hand are still on the building, the panel says so. Nothing is moved automatically.
