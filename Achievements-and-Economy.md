@@ -132,10 +132,34 @@ In the shared zones the agents pool coins, each according to its personality (ge
   and a sign with its name; the contributors throw a short party inside it. A cell nobody bought yet stays a garden, your office and
   the project rooms slide east by whole columns without changing slot (people move with them), and on a phone the first frame includes
   the bought rooms even while empty. The "How to read the office" guide in the app explains it.
-- **You cannot buy these with your own coins.** Buying a room or its furniture straight from the shop is refused with a message
+- **You cannot buy these straight from the shop, but you can chip in.** Buying a room or its furniture from the shop is refused with a message
   ("this item is bought through the agents' collection"), because those are the agents' collections. The owner starts a room collection
   with **Start collection** on the **Rooms** tab of the Economy window (it calls `POST /api/economy/common/start`); the agents then chip
-  in.
+  in on their own.
+- **Chip in your own coins.** Every running collection on the **Rooms** tab has a
+  **Chip in** form under its progress bar: type a whole number of coins or tap **10%**, **25%** or **All** (what is still missing), and
+  press **Chip in**. Your balance is shown above the list and your share appears as **You** next to the agents' total. An amount over
+  what is missing is refused (nothing is clamped), as is one you cannot afford. The coins are taken from your wallet first and only then
+  counted in the collection; if yours is the last chip, the collection is funded exactly as when an agent completes it (the room or the
+  object is placed and the agents that gave have their party, you are not one of them). The call is `POST /api/economy/common/chip` with
+  `{collectionId, amount, opId}`: it answers 400 for a bad amount, 402 when you cannot afford it, 404 for an unknown or already funded
+  collection and 503 when your wallet cannot be debited right now; repeating a request with the same `opId` takes nothing twice. It uses
+  the same debit as the casino chips, which only the wallet on this computer has, so with a **building account** (or while a merge is
+  running or after it was archived) chipping in is not available yet: the building accepts only plain shop purchases, so there is
+  nothing honest to debit. The route answers 503, the common view carries `chipUnavailable` and the card shows "Chip in does not work
+  with the building account yet" instead of the form. Swapping a collection (below) moves no wallet coins and works in every mode.
+- **Swap a collection.** A running collection also has **Swap for...**: pick another room that is not bought yet (or one that already has
+  a running collection), read how many coins will carry over, and confirm in the page. The coins already raised move across keeping who
+  gave how much, so nobody loses anything and **no wallet changes at all** (it is a transfer between collections, nothing is debited or
+  credited). When they reach the new price the room is bought as with a final chip; when the new price takes less than was raised, the
+  difference stays in the old collection (split pro rata among the givers) and it stays open. The call is
+  `POST /api/economy/common/move-goal` with `{fromId, toItemId, opId}`: 404 for an unknown or already funded `fromId`, 409 when the new item
+  cannot start (no space, already owned, wrong zone), 503 when the economy is not writable (archived wallet or merge in progress); the same
+  `opId` answers the first result. Starting a collection for a room the office already owns is refused with 409 as well: there is one room
+  per room item, so those coins would build nothing.
+- **Why nothing happens.** When most agents are below their coin cushion nobody chips in; the running card says so
+  ("the agents don't have spare coins yet; you can chip in"), and **Start collection** now switches the card to its running state at once
+  with the progress bar at 0 coins and keeps a status line.
 
 ## The casino
 
@@ -157,6 +181,23 @@ Chips live only on the central, outside the wallet. Everything is decided on the
 Agents that are idle go to the casino as a visit (the ones with the betting trait much more often); a jackpot sets off a siren and a
 short party in the room, an agent that stops at its loss limit walks out sad and a big winner offers a round of coffee (only a picture,
 no coins move).
+
+**Perks.** Four one-time items, owned forever and only by the owner (agents always play at the base edge, with none of them):
+
+| Perk | Price | Effect |
+|---|---|---|
+| Lucky charm | 3,000 | The house edge on slots drops from 5% to 2% (never lower, and no other game changes). |
+| Daily free chips | 1,500 | 50 free chips every day, once per day. |
+| Loss insurance | 2,000 | The next day you get back 10% of the previous day's net casino loss, at most 100 chips; nothing after a net win. It never refunds a loss from before you owned it. |
+| VIP pass | 4,000 | Opens the VIP table: limits times five, same odds. |
+
+Buy them in the **Perks** block of the casino cashier (click the cashier cage): each perk shows its icon, effect and price, and once bought it shows as owned (the free chips and the insurance also say how they are doing, such as "today: received"). With a building account the Buy button is replaced by a note, because the perks only help casino play, which is not there yet.
+
+The free chips and the refund arrive in your chips (a "club perk" line in the casino history) while the casino room is yours.
+
+**Casino achievements.** *First chip* (buy chips), *First jackpot* (hidden), *Poker night* (win a hand at a table you opened), *High roller*
+(bet 1,000 chips in one day, counted by your local day), *Knows when to quit* (hidden: ten agent sessions that end at the win goal) and
+*Lucky streak* (hidden: win 3 bets against the house in a row in the casino; a loss starts the count again, a push changes nothing).
 
 **Building accounts:** casino play with a building account is coming. Until then the panels open and show everything, with a note at the
 top, and buying or cashing out chips is not possible; use the office without an account to play.
