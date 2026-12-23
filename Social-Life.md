@@ -45,7 +45,7 @@ the pooled goals described in [[Achievements and Economy]].
 | Task done (item on the task list) | +10 |
 | Request handled (end of turn) | +5 |
 | Subagent delivered the result | +15 |
-| End-of-day salary | 1 per 10 active minutes, up to 60 a day |
+| End-of-day salary | 2 per 10 active minutes, up to 120 a day |
 | Bets (rock-paper-scissors, matches between rivals or with betting lovers) | what the loser loses goes to the winner |
 
 You get **20%** of what agents earn by working (never of bet winnings). Each gain floats over the head ("+10"); matches and bets go

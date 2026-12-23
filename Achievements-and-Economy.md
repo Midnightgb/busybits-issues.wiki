@@ -57,8 +57,12 @@ Teammates in a building see you **without** the mask for now.
 The **trophy button** in the top bar (and **Achievements** in My avatar) opens the window: how many you have earned and the coins they
 paid, then your **showcase**, then the grid.
 
-- **Tiers.** Most achievements have bronze, silver and gold steps, each paying coins. The catalog has 75 achievements; 30 of them are
-  **hidden** and show as `???` until you earn them.
+- **Tiers.** The 25 achievements you can climb have five steps: bronze, silver, gold, **ruby** and **diamond**, each paying coins (ruby
+  pays about twice the gold step, diamond about four times, never more than 2,000). The others are single-step. The catalog has 75
+  achievements; 30 of them are **hidden** and show as `???` until you earn them. A step you already earned never goes away: if a threshold
+  is ever raised, you keep the tier and are not paid for it again, and the progress bar simply points at the next step. Examples of a
+  climb: "tool calls in a single turn" is 1,000 / 3,000 / 10,000 / 30,000 / 100,000; "tasks closed" is 10 / 100 / 1,000 / 5,000 / 20,000.
+  Ruby badges have a deep red frame and diamond badges an icy white-blue one, both with faceted stones.
 - **Tabs:** All, Earned, To earn and Hidden, with progress bars.
 - **Showcase.** Three slots shown as a profile-card preview: click a slot, then an earned badge; click two filled slots or drag to swap;
   **x** clears one. Profile cards in a city show the badges their owner published.
@@ -76,7 +80,7 @@ paid, then your **showcase**, then the grid.
 
 Every agent has its own wallet, kept on the central (the file `economy-wallets.json` in the data folder), not in the browser. An agent
 arrives with 100 coins (a subagent with 30). It earns coins from its work: a task done, a turn handled, a subagent's delivery and a
-**salary** at the end of the day (1 coin per 10 active minutes, up to 60 a day). You get 20% of what it earns by working. When an agent
+**salary** at the end of the day (2 coins per 10 active minutes, up to 120 a day). An agent always keeps a **cushion** of 50 coins that it will not spend on a pool or wager. You get 20% of what it earns by working. When an agent
 leaves, its prorated salary is paid and its balance goes to you once.
 
 **What agents buy.** At moments such as finishing a task, after 45 minutes of work, becoming idle, starting to wait or a new day, an
@@ -101,7 +105,12 @@ The **coin button** in the top bar, next to the trophy, opens **Economy** (read-
 - **Summary:** four big numbers (coins held by all agents, your balance, your cut today and this week, coins sitting in open shared
   goals), a headline such as "2 agents broke", every agent as a bar sorted by balance (broke ones in amber with a "broke" tag, the top
   3 marked; tap one to open its details) and today's flows (earned by agents, spent in the shop, spent on shared goals, moved in bets,
-  paid to you).
+  paid to you). Once the office has a casino, a **Casino** line adds what the house made today and the biggest winner and loser.
+- **Rooms:** every room item of the shop (a second lounge and restroom, a gym, a library, a game room, a nap room and the casino) with its
+  price. **Start collection** opens the goal for that room so the agents can pool the coins, and shows the coins gathered so far and
+  the progress while it runs. The button is greyed out, with the reason written under it, when a collection for that room is already
+  running, when the office already owns the room or when there is no free cell (the casino needs two free cells side by side). The
+  reason is also read by screen readers, and the tab works at phone width.
 - **Spending:** the open pooled goals with their progress and the latest purchases of every agent. Above "Recent purchases" you can
   filter by category (chips, several at once), by agent and by period (Today, 7 days, 30 days, All); a line shows how many purchases and
   how many coins match, and **Clear filters** resets it. The choice is remembered on this device.
@@ -125,7 +134,32 @@ In the shared zones the agents pool coins, each according to its personality (ge
   the bought rooms even while empty. The "How to read the office" guide in the app explains it.
 - **You cannot buy these with your own coins.** Buying a room or its furniture straight from the shop is refused with a message
   ("this item is bought through the agents' collection"), because those are the agents' collections. The owner starts a room collection
-  through the central (`POST /api/economy/common/start`); the agents then chip in.
+  with **Start collection** on the **Rooms** tab of the Economy window (it calls `POST /api/economy/common/start`); the agents then chip
+  in.
+
+## The casino
+
+The casino is a room of the office like the others, bought through a room collection (5,000 coins), but it takes **two room cells side
+by side** and is drawn as one wide room with no wall between them: slot machines, a roulette table, a blackjack table, a poker table,
+a craps table (decoration), a bar, the cashier cage, a red carpet, a velvet rope to the VIP corner, the dealer, the cashier, a VIP
+guard, a waiter and the cat mascot at their posts. The slot lights and the roulette are animated (still when the system asks for
+reduced motion). There is no button and no window for it: **click a piece** (tap it on a phone) and your avatar walks there and opens
+that piece's small panel next to it (a bottom sheet on a phone), which closes when you leave:
+
+- **Slot machine, roulette, blackjack:** bet controls inside the table limits (slots 1-50 chips, roulette 5-200, blackjack 10-300), the
+  result of the round and your chips. The VIP table (limits times five) shows locked until the VIP pass exists.
+- **Poker table:** open a table (at least 100 chips), see the seats, only your own cards, the pot, the actions and the 60-second timer
+  of your turn (you fold on time-out). Idle agents with chips and the wish to play sit down by themselves.
+- **Cashier cage:** buy chips (1 coin = 1 chip, no limit), cash them out (a daily limit of 2,000 coins; the rest waits and is paid on
+  the following days), the installments of a big jackpot and the history of the casino.
+
+Chips live only on the central, outside the wallet. Everything is decided on the central: the panels only show what it answered.
+Agents that are idle go to the casino as a visit (the ones with the betting trait much more often); a jackpot sets off a siren and a
+short party in the room, an agent that stops at its loss limit walks out sad and a big winner offers a round of coffee (only a picture,
+no coins move).
+
+**Building accounts:** casino play with a building account is coming. Until then the panels open and show everything, with a note at the
+top, and buying or cashing out chips is not possible; use the office without an account to play.
 
 ## Related
 
