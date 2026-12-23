@@ -272,8 +272,26 @@ The free chips and the refund arrive in your chips (a "club perk" line in the ca
 (bet 1,000 chips in one day, counted by your local day), *Knows when to quit* (hidden: ten agent sessions that end at the win goal) and
 *Lucky streak* (hidden: win 3 bets against the house in a row in the casino; a loss starts the count again, a push changes nothing).
 
-**Building accounts:** casino play with a building account is coming. Until then the panels open and show everything, with a note at the
-top, and buying or cashing out chips is not possible; use the office without an account to play.
+**Building accounts.** When your building server runs the casino for the account (it says so when the central syncs), the casino panels
+play on the building and nowhere else: the chips, the coins waiting for the daily limit, the prize installments, the jackpot, the hand in play and
+the day's limits are the building's, and the panel only shows what the building answered. The agents keep playing in the office casino among
+themselves with their own wallets, and the owner's poker table is not available on the account. A building without the casino keeps the old note:
+the panels open and show everything, but you cannot play.
+
+The panel has four states: *ready* (play), *no room on the account* (a **Buy room** button with the price and your balance, and a confirmation
+before the coins leave; the same button is on the room card of the **Rooms** tab), *building out of reach* (the last numbers, grayed, nothing playable)
+and *old building* (no casino yet). Buying the room is a direct purchase from the account; if a pool for it was open, the building closes it as bought and
+returns what you had chipped in.
+
+- **Limits, in UTC.** The cashier shows how many coins you can still cash out today, and a line shows the day's rounds and cashier operations used
+  against the most the building allows. At 00:00 UTC the counters start again, and coins that waited for the cap are paid on the next casino request.
+- **Without an answer.** If the building does not answer a purchase, cash-out, spin or deal, the panel says it is confirming and keeps the operation:
+  press **Verify** or play again and the same operation is confirmed with the building (never charged twice). A cashier operation is confirmed for up to
+  a day; a spin or a deal for 15 minutes; a blackjack action for one minute, after which the building has already stood the hand. A new play never runs
+  on top of an unanswered one: it confirms the old one first and asks you to play again.
+- **Blackjack.** The hand you see is the one the building reports, with the time left before it stands by itself after 60 idle seconds; when that time
+  is over the buttons stop and the panel reads the result.
+- **Going back to the local wallet.** If chips or an open hand are still on the building, the panel says so. Nothing is moved automatically.
 
 ## Related
 
