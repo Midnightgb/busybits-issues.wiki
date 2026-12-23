@@ -81,6 +81,10 @@ look. Details: [[Security and Privacy]].
 
 Full reference: `docs/buildings.md` in the source repository.
 
+## Light social in the city
+
+If your building server says it supports it, the city also has: a heart on any building that is not yours (the count shows on its sign), a wheel of ten greetings (key **G**), a stamp at a door (key **C**, within 2 steps or inside, one per building per day, never showing who), profile cards, **Report** and **Block** on a player's card (report first: after a block the server cannot take a report any more), and a "While you were away" card with visits, hearts and stamps when you connect. Blocked players are listed, with **Unblock**, in Settings › Buildings. Without that support none of it appears. See `docs/buildings.md`.
+
 ## City status: in progress
 
 The original upstream **Habblaud World** (accounts on `server.habblaud.com`) was removed from Busybits. `HABBLAUD_WORLD`, `HABBLAUD_WORLD_URL` and `HABBLAUD_WORLD_DEV` are ignored (with one warning at startup). The city that remains is the one of your linked building servers: see [[Buildings and Teammates]] and `docs/buildings.md`; nothing is sent to a world server any more.

@@ -72,6 +72,31 @@ bar's **More** menu.
 
 ![The office party: every character gathered in one room with confetti](images/party.png)
 
+### Daily standup board
+
+The whiteboard on the reception wall shows today's standup: three sticky notes, drawn once a day at the first real activity after
+5:00 (your time zone is `HABBLAUD_WEEKLY_TZ`, else the server's). A day with no activity draws nothing, so the board stays blank.
+
+- **The goals.** Three of: close N tasks, get N subagent results, handle N requests, merge a PR, turn a red CI green, answer N requests
+  within a minute, work with two different agent tools. The numbers come from your own office's last 14 days (about 70% of the daily
+  average) and never drop below a floor (2 tasks, 2 results, 5 requests, 2 quick answers), so a quiet office does not get a trivial
+  board; with fewer than three active days of history the floor is used. A goal whose signal you never produced (no merged PR, no
+  second tool) is not drawn. The draw is the same all day, even across restarts.
+- **Ticking a note.** The agent whose work completes a note walks to the whiteboard, uses it for two seconds and the note flips to
+  done. A busy agent (or one that left) flips it in place with a small chalk tick; under reduced motion it just flips. The agent earns
+  10 coins like for a task (8 for the agent, 2 for you through the usual cut), once per note per day, and a restart never pays it
+  again. Demo and Agent Hub scratch agents never count.
+- **Clearing all three.** A "Standup cleared!" notice, a one-minute party in reception for the agents that were idle, and 50 coins of
+  house money into the open room collection with the least left to raise. Those 50 coins come out of nobody's wallet and are not a
+  wallet event: they only count toward funding, like a chip, and show as "Office" among the givers. The house gives at most 50 a day.
+  With no open collection nothing is paid and the board says "Start a room collection to bank tomorrow's grant".
+- **Streak.** Consecutive days with a cleared board build the **Standup streak** achievement (3, 7, 30, 100 and 365 days). A day with
+  no board neither breaks nor extends the streak; a board that was drawn and not cleared resets it.
+- **Details.** Click the whiteboard, or the 📋 chip in the top bar (quiet until the first tick or noon), for the list: who ticked each
+  note and when, the progress of the open ones, the streak and the collection the 50 coins would go to.
+
+On a paired central the board counts what this computer's own stats see; agents on a satellite do not tick it yet.
+
 ## What you can do on the screen
 
 - **Top bar:** counters (rooms, agents, working, subagents, shells running, need you), per-account usage, the connection and
@@ -107,6 +132,12 @@ In **Settings** you choose how busy the screen looks:
   and keeps all paths and animations. More themes are in development.
 - **Day and night** follows local time: dusk and dawn take a warm tone, streetlights and lit rooms glow at night. In
   **Settings › Day/night cycle** choose automatic, always day or always night. `?hora=21:30` in the address tests a time.
+- **Office weather** (no setting; it follows the real office). The windows and the corridor light change with the state of
+  the office: a warm dusk glow when any account is above 80% of its quota (it fades only once every account is back under 75%), a slow rain on the window panes while a CI
+  incident is open (the same red CI that raises the alarm and the incident pin), and a clear sky when there is no open
+  incident. Rain beats dusk when both apply. Only the light changes: nothing falls on the floor, and with reduced motion
+  the rain does not move and only the tint stays. The demo shows it too, because its second account is out of quota and its
+  rooms get red CI now and then.
 - **Sounds** come off. Turned on in **Settings › Sounds** they are synthesized in the browser and quiet: typing, the elevator
   ding, the bell when someone needs you, the click of a finished task. A master volume and per-category switches exist; with
   the tab hidden only the bell rings.
@@ -127,6 +158,8 @@ The cat and the dog are free. Five more species and **Clawd** (the Claude Code p
 
 The pet does what its kind does, slowly: it strolls on the free tiles of your office (the one Busybits generates or the one you arranged in the floor editor), sits and sleeps for long stretches, and sleeps much more when the office is dark. The cat grooms itself; the dog scratches behind its ear and wags its tail. Now and then it comes a few tiles after your avatar (the dog a little more eagerly). **Click it** and it is happy, with small hearts.
 
+**On call.** When an agent has been waiting on you for 2 minutes, your pet walks out of the office and sits beside it, tail wagging; with several agents waiting it goes to the one that has waited longest, and moves to the next when that one is answered. **Click the pet** while it is out and the camera jumps to that agent. When nobody is waiting any more it walks home and goes back to its routine. It never leaves the building, uses the poses it already has, and stays home if your system asks for reduced motion.
+
 It never gets in the way: it does not take part in the agents' life, never stands on the tiles between your chair and the door, and it keeps still more with the battery saver on (less walking, no following) and does not walk at all if your system asks for reduced motion. It is drawn only on your screens, by the page itself, so it costs the server nothing.
 
 Teammates in a building see the pet walking in your office on your floor. What is published is only its kind, its coat and, while the name tag is on, its name; turn the tag off and the name stays on your computer. Demo mode shows an example calico cat called Miso, and the demo building has a black-and-tan pinscher called Pepper.
@@ -137,6 +170,13 @@ The office reacts to the agents' economy ([[Achievements and Economy]]):
 
 - In the **kitchen** and the **lounge** the agents pool coins for an object (pro coffee machine, arcade, big TV, sofa). When a goal is funded the object appears in a free spot, the agents that chipped in hold a party of about 5 minutes around it, and you get a notice. In the office editor, the **Move ...** buttons move each bought object to another free slot of its zone.
 - When the agents pool coins for a whole **room** (a second lounge or restroom, a nap room, a gym, a game room or a library), it appears empty after the kitchenette and the lounge, with a door onto the corridor and a sign with its name. A cell nobody bought yet stays a garden; your office and the project rooms slide east by whole columns without changing slot.
+- The **furniture** funded for a bought room is placed inside that room (a second room of the same type has its own), keeps the room connected, and the agents use it. What does not fit is left out and the Rooms tab says so, instead of dropping it silently. What the agents do there:
+  - **Gym:** agents with the Sports trait work out on the treadmill, bench, rack, bag or mat for a minute or two (about three times as often as the others).
+  - **Library:** readers sit in the armchair, read at the study desk or browse the shelves for a minute and a half to three (Reading about three times, Calm one and a half).
+  - **Game room:** two idle agents play a ping-pong match at a table, one at each end, with the usual score and bubbles (Games trait twice as often, Competition one and a half).
+  - **Nap room:** a tired agent (context at 75% or more) that is idle, or has waited for a shell for 40 seconds, goes to a free bed with a 60% chance and sleeps (Zz) until its context falls (for example after `/compact`), the work calls, or ten minutes pass. After at least 30 seconds it wakes with a sparkle and says "Fresh!". Agents with the Naps trait can also nap there when they are not tired.
+  - A bought room's door sign adds today's visits, such as "Gym · 12". It is visual only and starts over at local midnight.
+  - After a nap of 3 minutes an agent is **rested** for an hour and skips its next coffee or energy drink.
 - Agents wear and use what they bought: coffee and snacks animate at the desk, desk items and accessories are drawn on them, and agents with a style trait restyle now and then (a sparkle bubble).
 - **Room door:** click the door of an office to close or open it. With the door closed, the agents inside stay inside and anyone arriving waits for it to open. From the phone this works for the owner signed in on the remote port with a control feature.
 
@@ -151,7 +191,15 @@ No token and no internet: Busybits reads the calls in the transcripts (`gh pr cr
 | --- | --- |
 | PR opened or merged, release published | Confetti, everyone celebrates and a banner says why ("PR #12 merged!") for about 12 seconds |
 | Red CI | A rotating beacon in the room corners, a reddish floor and a "!" bubble, until a green CI or for 10 minutes |
+| Incident (the CI is still red after the 10 minutes) | The beacon ends, but a red pin with the elapsed time ("12m", "3h") stays beside the room sign until a green CI, or 24 hours |
+| Green CI that closes an incident | A celebration, and up to 3 agents that were working in the room during the incident get a fix bounty (12 coins each, plus your usual 20% cut). Only if the incident lasted at least 2 minutes, at most 4 paid incidents per room a day and one an hour. A fix bounty comes out of the agents' work income, never from your wallet |
 | Push | Just the notice and the feed |
+
+Every project room that has seen a CI event also hangs a **"N days since red CI" plaque** on its wall, with the best streak
+underneath. The flame lights up from 7 days. Days are whole local calendar days and the record lives in `incidents.json` in the data
+folder, keyed by the project folder, so it survives the room closing. The plaque and the pin are only drawn for this computer's own
+rooms; a satellite's rooms show neither yet. The **Firefighter** achievement counts incidents closed by green with a bounty paid
+([[Achievements and Economy]]).
 
 Only what happens live livens up the room; whatever was already in the transcripts goes only to the history. With "reduce
 motion" on in the system, nothing flashes or spins.
@@ -164,7 +212,12 @@ motion" on in the system, nothing flashes or spins.
   also has **This week**, **Last week**, **Last 7 days**, **Last 30 days** and earlier weeks (weeks start on your language's
   first day of the week): the title becomes "My week", **By hour** becomes **By day**, and tiles, projects, waits and accounts
   add up the whole range, with an average per active day. API: `GET /api/stats?day=YYYY-MM-DD[&to=YYYY-MM-DD]` (up to 31 days).
-- **Timelapse** (`L`): replays the day at 60x, 180x or 600x, with a draggable timeline, peak markers and **Back to live**.
+- **Timelapse** (`L`): replays the day at 60x, 180x or 600x, with a draggable timeline and **Back to live**. Under the bar, up to 8 **chapter** marks (peak of agents working, first
+  agent in, an agent that failed, the server coming back, last agent out, plus a CI turning red, the CI going green again, a
+  party and a cleared standup) jump straight to that moment; each has a pixel icon and a tooltip, and the marks come from what
+  the recording holds. The last four come from small **events** the recorder now appends to the day file (only the kind, the
+  time and the room's display name, at most 200 a day, never a path or branch); a day recorded before that has no such events,
+  so it shows no chapters of those kinds, and older clients simply ignore the new lines.
   The server records the timeline **from the moment it is on** (the past cannot be rebuilt): one-line summaries, no
   conversations, kept for 7 days by default. `HABBLAUD_TIMELINE=0` turns recording off.
 - **Session history** (the clock in the top bar): sessions of the last 7 days across all accounts, searchable; an ended

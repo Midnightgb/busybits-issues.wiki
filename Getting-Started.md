@@ -84,7 +84,7 @@ It needs **Claude Code 2.1.287 or newer** (`claude --version`). Sessions that we
 
 Add `?mock=1` to the address (<http://localhost:4747/?mock=1>) to simulate everything in the browser, or use **View demo**
 (when the office is empty) or **Settings › Demo mode** to add made-up agents next to the real ones. `HABBLAUD_DEMO=1`
-starts with demo mode on. Parameters: `&speed=3` speeds time up and `&sessions=6` changes the number of simulated sessions.
+starts with demo mode on. Demo mode also shows a made-up game layer (coins, achievements, a gym and a casino, a standup board and a CI plaque) that you can look at but not spend: it is never written to your wallet or reported to your account, and your own wallet returns when demo mode ends. Parameters: `&speed=3` speeds time up and `&sessions=6` changes the number of simulated sessions.
 
 ## Where things live
 

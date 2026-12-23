@@ -57,15 +57,34 @@ Teammates in a building see you **without** the mask for now.
 The **trophy button** in the top bar (and **Achievements** in My avatar) opens the window: how many you have earned and the coins they
 paid, then your **showcase**, then the grid.
 
-- **Tiers.** The 25 achievements you can climb have five steps: bronze, silver, gold, **ruby** and **diamond**, each paying coins (ruby
-  pays about twice the gold step, diamond about four times, never more than 2,000). The others are single-step. The catalog has 75
-  achievements; 30 of them are **hidden** and show as `???` until you earn them. A step you already earned never goes away: if a threshold
+- **Tiers.** The 29 achievements you can climb have five steps: bronze, silver, gold, **ruby** and **diamond**, each paying coins (ruby
+  pays about twice the gold step, diamond about four times, never more than 2,000). The others are single-step. The catalog has 85
+  achievements; 33 of them are **hidden** and show as `???` until you earn them. A step you already earned never goes away: if a threshold
   is ever raised, you keep the tier and are not paid for it again, and the progress bar simply points at the next step. Examples of a
-  climb: "tool calls in a single turn" is 1,000 / 3,000 / 10,000 / 30,000 / 100,000; "tasks closed" is 10 / 100 / 1,000 / 5,000 / 20,000.
+  climb: "tool calls" is 5,000 / 25,000 / 250,000 / 1,500,000 / 6,000,000 (the three top steps were raised so they stay a long goal; a step you
+  already earned is kept); "tool calls in a single turn" is 1,000 / 3,000 / 10,000 / 30,000 / 100,000; "tasks closed" is 10 / 100 / 1,000 / 5,000 / 20,000.
   Ruby badges have a deep red frame and diamond badges an icy white-blue one, both with faceted stones.
+- **Rooms that work.** Three achievements come from the rooms the agents bought, counted on the central from the agents' real state (never from the browser, so several tabs cannot farm them) and paid by the same engine and the same daily limit as the rest. **Power nap** counts the times a tired agent (context at 75% or more) stays idle for 3 minutes while the office owns a bed, once per tired episode (1 / 10 / 50 / 200 / 1,000). **Second wind** (hidden) is a tired agent recovering within 15 minutes of such a nap. **Fully furnished** counts the bought rooms whose every piece of furniture is funded (1 / 2 / 3 / 5 / 6). Demo agents never count.
+- **Everyday and hidden ones.** Sixteen more, nine hidden, come from daily use. Everyday: **Closed door** (close a room door), **Name on the door** (rename a
+  room, favorites and custom rooms included), **Masked** (wear a mask), **Wardrobe** (own 5 / 15 / 30 / 50 / 100 clothes, haircuts or masks),
+  **Week in review** (open 1 / 4 / 12 / 26 / 52 different weekly reports), **Regular** (open the office 7 / 30 / 100 / 200 / 365 days in a row)
+  and **Note read** (read 1 / 10 / 50 / 250 / 1,000 leader notes). Hidden: **Left on read** (an agent waiting for you over an hour),
+  **Peaceful office** (three or more agents idle on a weekday between 10:00 and 17:00), **Door slam** (close the door on a room with three or
+  more agents), **Marathon** (one agent working 6 / 12 / 24 / 36 / 48 hours in a row; pauses under 10 minutes do not break it), **Tool storm**
+  (1,000 / 3,000 / 10,000 / 30,000 / 100,000 tool calls in one turn), **Two computers, deep in the night** (agents working on two machines
+  between 2:00 and 4:00), **Big spender** (buy the most expensive item you can buy yourself), **All-nighter** (an agent starts before midnight and
+  goes on past 6:00) and **Insomniac** (answer an agent between 2:00 and 5:00). The whole batch pays 9,070 coins once every step is reached.
+  Night and weekday rules use the clock of the computer that runs the central. Doors and names changed on a paired computer count on the
+  central too. Demo and scratch agents never count.
 - **Tabs:** All, Earned, To earn and Hidden, with progress bars.
 - **Showcase.** Three slots shown as a profile-card preview: click a slot, then an earned badge; click two filled slots or drag to swap;
   **x** clears one. Profile cards in a city show the badges their owner published.
+- **Trophy case.** In the reception, a glass-front wooden case stands against the wall under the sign (the reception wall has no free
+  2-tile stretch left, so it stands on the floor instead of hanging). It shows the badges of your showcase as tiny 8x8 icons whose plaque
+  is framed in the tier colour (bronze, silver, gold, ruby, diamond). Only badges the wallet confirms as earned are drawn, with no
+  counters, dates or names; an empty place is a dark felt rectangle. When you open the office with a ruby or diamond tier this browser
+  has not seen before, the case glints once for 400 ms (it stays still with reduced motion). It is read-only and pays nothing; it shows
+  your own showcase, not a visitor's.
 - **Unlock toast.** The first time a tier is reached you get a gold-bordered toast with the badge and the coins, with a short sound. A
   tier that was already earned in the wallet this page had does not toast again; the first sync of a page stays quiet.
 - **"New" dot.** After the toast, the badge you just earned is marked with a dot and a **New** tag and listed first in its tab, and the
@@ -73,15 +92,21 @@ paid, then your **showcase**, then the grid.
   only** (the first time, everything already earned counts as seen).
 - **Retroactive unlocks.** When Busybits first sees a counter that already has progress (for example the agents it had seen before this
   version), the tiers that progress already reached are paid once, with a lifetime cap of 300 coins. Reaching a first tier as it happens
-  pays in full. At most 1,000 coins a day come from achievements; the rest is owed to later days.
+  pays in full. At most 1,000 coins a day come from achievements; the rest is owed to later days. The Achievements window header shows how many coins were really paid next to what your earned steps are worth ("800 paid of 3820"), so the gap is what is still owed.
 - **Demo agents never count.** Demo agents, local or from a satellite in demo mode, never move a counter, a wallet or an achievement.
 
 ## The agents' economy
 
 Every agent has its own wallet, kept on the central (the file `economy-wallets.json` in the data folder), not in the browser. An agent
-arrives with 100 coins (a subagent with 30). It earns coins from its work: a task done, a turn handled, a subagent's delivery and a
-**salary** at the end of the day (2 coins per 10 active minutes, up to 120 a day). An agent always keeps a **cushion** of 50 coins that it will not spend on a pool or wager. You get 20% of what it earns by working. When an agent
+arrives with 100 coins (a subagent with 50). It earns coins from its work: a task done, a turn handled, a subagent's delivery and a
+**salary** at the end of the day (2 coins per 10 active minutes, up to 120 a day). An agent always keeps a **cushion** of 50 coins that it will not spend on a pool or wager. You get 20% of what it earns by working. A **fix bounty** is one more way: when a red CI turns green after at least 2 minutes, up to 3 agents that worked in the room during the incident each receive 12 coins (a 15-coin delivery, 3 of them to you), at most once an hour per room and 4 times a day; it is paid from the agents' own wallets, never from yours, and the **Firefighter** achievement counts those incidents. When an agent
 leaves, its prorated salary is paid and its balance goes to you once.
+
+**Standup board.** A cleared daily standup board (see [[The Office]]) pays each agent that completed a note the same 10 coins as a task
+(8 to the agent, 2 to you, through the usual cut: no new credit reason) and puts 50 coins of house money into the open room
+collection with the least left to raise. Those 50 are not minted for anyone and not a wallet event; the house gives at most 50 a day,
+which is under half of one agent's daily salary cap (120) and well under the 500 coins a day the economy lets reach your wallet
+from credits. Consecutive cleared days build the **Standup streak** achievement.
 
 **What agents buy.** At moments such as finishing a task, after 45 minutes of work, becoming idle, starting to wait or a new day, an
 agent decides whether to buy: a coffee, a cookie or an energy drink (a short animation at the desk), desk items (4 slots, no duplicates)
@@ -90,8 +115,8 @@ it leaves, the desk items go to your storage. Agents with a style trait (Vanity,
 when they go idle: clothes they own (free), a haircut (15 coins) or a dye (20 coins), at most once every 3 hours, shown as a sparkle
 bubble. Skin and eyes never change.
 
-**Personalities.** Each agent has traits drawn once: the ones in [[Social Life]] plus **Anxiety, Collector, Minimalism, Generosity and
-Fashion**. Agents that already existed keep the traits they had (the central stores the first draw in `personas.json`), so adding traits
+**Personalities.** Each agent has traits drawn once: the ones in [[Social Life]] plus **Anxiety, Collector, Minimalism, Generosity,
+Fashion and Superstition** (it touches the machine, wears a lucky item and has favorite numbers; it never changes anybody's odds). Agents that already existed keep the traits they had (the central stores the first draw in `personas.json`), so adding traits
 never re-rolls anyone. In the agent's details, **Reset personality** (owner only, with a confirmation) draws new traits and keeps coins,
 items and look.
 
@@ -104,7 +129,8 @@ The **coin button** in the top bar, next to the trophy, opens **Economy** (read-
 
 - **Summary:** four big numbers (coins held by all agents, your balance, your cut today and this week, coins sitting in open shared
   goals), a headline such as "2 agents broke", every agent as a bar sorted by balance (broke ones in amber with a "broke" tag, the top
-  3 marked; tap one to open its details) and today's flows (earned by agents, spent in the shop, spent on shared goals, moved in bets,
+  3 marked; tap one to open its details; only agents that are in the office now are counted, and the wallets of agents that already left
+  are noted apart under the first number) and today's flows (earned by agents, spent in the shop, spent on shared goals, moved in bets,
   paid to you). Once the office has a casino, a **Casino** line adds what the house made today and the biggest winner and loser.
 - **Rooms:** every room item of the shop (a second lounge and restroom, a gym, a library, a game room, a nap room and the casino) with its
   price. **Start collection** opens the goal for that room so the agents can pool the coins, and shows the coins gathered so far and
@@ -124,6 +150,12 @@ In the shared zones the agents pool coins, each according to its personality (ge
   leaves gets its share of an unfinished goal sent to you.
 - **Party.** The agents that chipped in gather around the new object for about 5 minutes (cheers, laughs and confetti) and you get the
   notice "The office bought {object}! 🎉 {n} agents". It happens once per goal.
+- **Build sites and donor plaques.** While a collection is open, a plywood hoarding stands on the south edge of the lounge (the
+  kitchen for the coffee machine) with an outline of the thing and a 5-step progress bar; a coin marked "+N" hops to it when an agent
+  chips in and you see it. When the goal is funded the hoarding comes down in a dust puff (skipped with reduced motion) and the
+  object appears with a brass plaque on the floor in front of it, or just inside the door for a room, reading "Funded by" up to
+  three names and "and N more". The names are the agents' display names, the plaque never shows ids or project paths, and it only
+  reads existing data: no coin moves. At most three hoardings show at once, and a zone with no free spot goes without one.
 - **Move.** In the office editor, the **Move ...** buttons (one per bought object) put each bought object in another free slot of its zone. The objects belong to
   the office: they cannot be sold or deleted.
 - **Rooms.** The shop also has six whole rooms: a second lounge and second restroom (1,500 coins each), a nap room (1,800), a gym
@@ -132,6 +164,7 @@ In the shared zones the agents pool coins, each according to its personality (ge
   and a sign with its name; the contributors throw a short party inside it. A cell nobody bought yet stays a garden, your office and
   the project rooms slide east by whole columns without changing slot (people move with them), and on a phone the first frame includes
   the bought rooms even while empty. The "How to read the office" guide in the app explains it.
+- **Room furniture works.** What the agents fund for a room is placed in that room, and they use it: the gym, the library, the game room's 2-player matches and the nap room (see [[The Office]]). A rested agent, after a nap of 3 minutes, skips its next coffee or energy drink for an hour, which saves it a few coins.
 - **You cannot buy these straight from the shop, but you can chip in.** Buying a room or its furniture from the shop is refused with a message
   ("this item is bought through the agents' collection"), because those are the agents' collections. The owner starts a room collection
   with **Start collection** on the **Rooms** tab of the Economy window (it calls `POST /api/economy/common/start`); the agents then chip

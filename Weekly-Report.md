@@ -13,6 +13,29 @@ the agents earned, what they bought and the tier of each achievement ([[Achievem
   language. The report itself is the page `/week.html`.
 - Reports are read-only and owner-only: they open on this computer or through the remote port with a login.
 
+## Monday awards and the Employee of the Week
+
+The first time you open the office after a new report, the central starts one ceremony for that report (once per report, also across
+restarts). It needs at least one real agent in the office; with nobody there it waits for the next time you open it.
+
+- The agents present gather in the **reception lobby** for about a minute. The week's **MVP** walks to a small podium and **three
+  award cards** pop up. The cards come from the week's real numbers: **Most tasks** (tasks closed), **Most patient** (the longest wait
+  of the week), **High roller** (coins in bets) and **Most hours** (hours worked, always available). The MVP's best standings come
+  first; a quiet week shows fewer cards. The cards sit over the office and let clicks through; **Close** dismisses them.
+- The MVP earns **30 coins gross** once per report, through the same income path as a task: **24 go to the agent and 6 to you** as the
+  usual cut, never a new kind of credit. It is stored (`<data folder>/economy-awards.json`), so a restart pays nothing twice. If the
+  MVP already left, nothing is paid and nobody is liquidated for it.
+- A **framed portrait** of the MVP, in the outfit it really wears (the same picture the report shows), hangs on the **left end of the
+  reception wall** until the next report. If no portrait could be made, the frame shows a plain silhouette.
+- Reports frozen before this existed celebrate their hours only, and a report older than two weeks is not celebrated.
+
+## Incidents line
+
+The **Moments of the week** card **Incidents** says how many CI incidents opened in the week, the median minutes from red to green of the
+ones fixed, and the longest stretch without a red CI that ended with the week (in days). It names a room only when the report already
+lists that room under its projects; project folders are never in the report. Weeks frozen before this existed, and weeks with no CI seen,
+have no such card.
+
 ## Several machines
 
 Only the **central** builds reports, and it adds up its own days **and every linked machine's** before it freezes the week. The **By
@@ -29,4 +52,4 @@ machine** section shows each machine's hours worked, hours waiting for you, toke
 - Missed weeks inside the 30-day stats window are built too, but never weeks before your first day of data.
 - Reports are files in `<data folder>/weekly/<year>-W<nn>.json`. `HABBLAUD_WEEKLY_TZ` sets the time zone of the week
   ([[Settings Reference]]).
-- Achievements tied to it: opening 1, 4 or 12 different weekly reports.
+- Achievements tied to it: **Week in review** (opening 1, 4, 12, 26 or 52 different weekly reports).
