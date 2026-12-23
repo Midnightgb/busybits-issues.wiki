@@ -29,6 +29,7 @@ STEPS
    e. Press "Send test" in Settings and confirm the phone buzzed.
 4. Explain what is and is not sent: one short message per event like "Ana needs you · shop" with the agent name, room and kind of
    event; never prompts, commands, permission details or file paths. At most one alert per agent and event every 2 minutes. Leader notes and the weekly report never carry their text or names and wait through the quiet hours (22:00 to 08:00 by default).
+   Mention that Settings > Notifications also has an optional, off-by-default Daily summary (one push a day with counts only, at an hour I pick); do not turn it on for me.
 5. Warn me: on ntfy.sh anyone who knows or guesses the topic can read the alerts, so keep the topic secret, or set an access
    token, or self-host. The token is stored write-only in ntfy.json in the Busybits data folder.
 6. Verify what you can without touching secrets: Busybits answers `/api/health`. Ask me to confirm the test notification arrived.

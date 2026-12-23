@@ -57,14 +57,15 @@ Teammates in a building see you **without** the mask for now.
 The **trophy button** in the top bar (and **Achievements** in My avatar) opens the window: how many you have earned and the coins they
 paid, then your **showcase**, then the grid.
 
-- **Tiers.** The 29 achievements you can climb have five steps: bronze, silver, gold, **ruby** and **diamond**, each paying coins (ruby
-  pays about twice the gold step, diamond about four times, never more than 2,000). The others are single-step. The catalog has 85
+- **Tiers.** The 31 achievements you can climb have five steps: bronze, silver, gold, **ruby** and **diamond**, each paying coins (ruby
+  pays about twice the gold step, diamond about four times, never more than 2,000). The others are single-step. The catalog has 87
   achievements; 33 of them are **hidden** and show as `???` until you earn them. A step you already earned never goes away: if a threshold
   is ever raised, you keep the tier and are not paid for it again, and the progress bar simply points at the next step. Examples of a
   climb: "tool calls" is 5,000 / 25,000 / 250,000 / 1,500,000 / 6,000,000 (the three top steps were raised so they stay a long goal; a step you
   already earned is kept); "tool calls in a single turn" is 1,000 / 3,000 / 10,000 / 30,000 / 100,000; "tasks closed" is 10 / 100 / 1,000 / 5,000 / 20,000.
   Ruby badges have a deep red frame and diamond badges an icy white-blue one, both with faceted stones.
 - **Rooms that work.** Three achievements come from the rooms the agents bought, counted on the central from the agents' real state (never from the browser, so several tabs cannot farm them) and paid by the same engine and the same daily limit as the rest. **Power nap** counts the times a tired agent (context at 75% or more) stays idle for 3 minutes while the office owns a bed, once per tired episode (1 / 10 / 50 / 200 / 1,000). **Second wind** (hidden) is a tired agent recovering within 15 minutes of such a nap. **Fully furnished** counts the bought rooms whose every piece of furniture is funded (1 / 2 / 3 / 5 / 6). Demo agents never count.
+- **Patron and Alumni wall.** **Patron** counts the collections your agents finish for a shared object or a bought room (the ones that show a donor plaque; 1 / 3 / 6 / 9 / 11, and each shared item or room counts once, so the top step means every one was funded). A goal funded only with your coins or the house money does not count, and neither do demo, Agent Hub or scratch agents. **Alumni wall** counts the agents that earned a frame on the alumni wall when they left (1 / 5 / 20 / 60 / 150): the wall keeps only the last 12, but the achievement remembers every frame, once per agent. Both are counted on the central, once per shared item or agent, so a restart or an agent returning never pays twice.
 - **Everyday and hidden ones.** Sixteen more, nine hidden, come from daily use. Everyday: **Closed door** (close a room door), **Name on the door** (rename a
   room, favorites and custom rooms included), **Masked** (wear a mask), **Wardrobe** (own 5 / 15 / 30 / 50 / 100 clothes, haircuts or masks),
   **Week in review** (open 1 / 4 / 12 / 26 / 52 different weekly reports), **Regular** (open the office 7 / 30 / 100 / 200 / 365 days in a row)
@@ -214,6 +215,7 @@ Chips live only on the central, outside the wallet. Everything is decided on the
 Agents that are idle go to the casino as a visit (the ones with the betting trait much more often); a jackpot sets off a siren and a
 short party in the room, an agent that stops at its loss limit walks out sad and a big winner offers a round of coffee (only a picture,
 no coins move).
+The jackpot board on the casino's north wall shows the live pot (12.4k for a big one, ---- when it is not known, for instance with a building account).
 
 **Perks.** Four one-time items, owned forever and only by the owner (agents always play at the base edge, with none of them):
 

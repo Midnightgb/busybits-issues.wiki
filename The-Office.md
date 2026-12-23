@@ -182,6 +182,20 @@ The office reacts to the agents' economy ([[Achievements and Economy]]):
 
 The in-app guide **How to read the office** covers these, the phone gestures and how a room from another paired machine shows as "<machine> · <room>" and fades with an "offline" tag before it disappears.
 
+## Alumni wall
+
+The corridor has a wall of its own at the south edge of its west end, in front of the restroom. When an agent that closed at least one
+task and spent 20 minutes or more in the office leaves, it gets a small frame there with its head. Only the **last 12** are kept, the
+oldest on the left, and the frames appear from the left as agents leave.
+
+- Only main agents earn a frame. Demo agents, Agent Hub jobs and subagents never do.
+- A frame keeps just the **name** you already see in the office, the **look**, the **tasks closed**, the **minutes** and the **day it left**.
+  It never keeps a folder, branch, session, prompt or task title.
+- It is stored in `<data folder>/alumni.json` (private, 0600). A file that cannot be read is set aside as `alumni.json.corrupt-<time>`
+  and the wall starts empty.
+- An agent with the same name and look that leaves again keeps one frame, updated and hung as the newest.
+- It is only for looking at: leaving already liquidates the agent's wallet, and the wall pays nothing.
+
 ## GitHub in the office
 
 No token and no internet: Busybits reads the calls in the transcripts (`gh pr create`, `gh pr merge`, `git push`,

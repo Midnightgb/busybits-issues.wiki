@@ -39,6 +39,18 @@ central machine (`leader-notes.json`, owner only, 500 notes), so run `busybits n
 
 When a weekly report is ready you get one notice: the bell, ntfy (the **weekly** switch) and browser push. See [[Weekly Report]].
 
+## Daily summary (Pocket pulse)
+
+One push a day with the day's counts, for example `Today: 14 tasks, 2 PRs merged, 0 red CI, standup 2 of 3`. In **Settings › Notifications › Daily
+summary**, turn the switch on and pick the hour (00:00 to 23:00, local time). It is **off by default** and nothing is sent until you turn it on.
+
+- **What it holds:** numbers and fixed words only: tasks closed today, PRs merged, red CI incidents that started today and the standup board's
+  done notes (left out when no board was drawn). Never a project, room, task or agent name, a path or a branch.
+- **Where it goes:** the ntfy topic and the browser push devices you already set up (an ntfy topic needs ntfy turned on; the per-event ntfy switches do not apply).
+- **When:** at most once per local day, at the hour you chose or when your quiet hours end if they cover it; the day is written to `pulse.json` before
+  the send, so a restart never repeats it. Turning it on (or moving the hour) after that hour has passed waits for the next day.
+- **Never:** in demo mode, on a satellite, on a dev or scratch server (data folder under a temp directory) or in tests.
+
 ## Desktop app notifications
 
 The desktop app shows one OS notification when an agent needs you or a job failed (the same events ntfy sends, not "finished"), only

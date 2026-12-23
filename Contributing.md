@@ -31,6 +31,10 @@ npm run dev        # server + Vite at http://localhost:4747 with hot reload
 and `version:check`, `pre-push` runs the tests, the build and `pack:check`. Skip with `HUSKY=0` in an emergency; CI runs the
 same checks.
 
+**CSS names:** every UI module's styles land in one global stylesheet, so a module owns its `ui-<block>__<element>` class names.
+`client/src/ui/css-collision.test.ts` (part of `npm test`) fails when two modules emit the same block or one module restyles
+another's block; fix it by renaming the classes of the less central module (`ui-<family>-<name>`).
+
 ## Writing and editing the wiki
 
 The wiki sources are Markdown files in `docs/wiki/`, reviewed like code in the same pull request as the feature they describe.
@@ -87,6 +91,9 @@ exits 1, when a real run would refuse, for example from a branch other than `mai
 `scripts/shot.mjs` takes screenshots with an isolated headless Chromium (Playwright):
 `node scripts/shot.mjs 'http://localhost:4747/?mock=1&speed=3' /tmp/busybits.png --size 1400x900 --wait 4000`. For a timelapse
 with made-up data run `npm run demo:timeline`. In the browser console, `habblaud.world.debug.setHour(21)` tests the night.
+
+To measure CPU and frames with many agents, run `node scripts/profile-office.mjs` against a demo server
+(`HABBLAUD_DEMO=1 HABBLAUD_DEMO_SESSIONS=230 HABBLAUD_DEMO_HOLD=1`, on a throwaway `HABBLAUD_DATA_DIR`; see [[Settings Reference]]).
 
 ## How it works (short)
 

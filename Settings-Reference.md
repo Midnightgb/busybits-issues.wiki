@@ -55,6 +55,8 @@ environment) at install; run `busybits setup` again to drop an old pin.
 | `HABBLAUD_TIMELINE` | on | `0` turns off timelapse recording (days already recorded stay) |
 | `HABBLAUD_REST` | on | `0` turns off **rest**: with no live agents and nobody looking for 1 minute, the pollers back off (see [[The Office]]) |
 | `HABBLAUD_DEMO` | off | `1` starts with demo mode on |
+| `HABBLAUD_DEMO_SESSIONS` | `4` | Developer knob for load tests: how many agents demo mode keeps open |
+| `HABBLAUD_DEMO_HOLD` | off | Developer knob for profiling, with demo mode: `1` keeps the crowd fixed (nobody leaves), so runs are comparable (`scripts/profile-office.mjs`) |
 | `HABBLAUD_ECONOMY_BACKEND` | `auto` | `local` keeps the coin wallet on this computer and never touches a building-server account ([[Achievements and Economy]]) |
 | `HABBLAUD_V8_TUNING` | on | `0` gives back V8's default memory settings (the server uses about 90 MB less with the tuning) |
 | `HABBLAUD_WEEKLY_TZ` | server time zone | IANA zone (e.g. `America/Bogota`) that sets the weekly report's Monday-to-Monday week; invalid values are ignored |
@@ -137,6 +139,7 @@ environment) at install; run `busybits setup` again to drop an old pin.
 | Sounds, browser notifications | Off by default ([[Notifications]]) |
 | Push notifications (browser) | [[Notifications]] |
 | Phone alerts (ntfy) | [[Notifications]] |
+| Daily summary (switch and hour) | One push a day with counts only, off by default ([[Notifications]]) |
 | Language | Pin the interface language for this browser |
 | Agents and sources › Team | The agents you pinned to a fixed name and role: edit or delete them (pin an agent from its details card; [[Floor Editor and My Office]]) |
 | Characters › Default style, My avatar | Appearance for new agents, your own character and traits |
@@ -179,6 +182,6 @@ inside the attachments or history folder and never follow symbolic links. Retent
 
 `names.json` (pinned characters), `rooms.json` (room names), `favorites.json` (custom rooms), `floor-layout.json` (arranged
 rooms), `team.json` (your roster, if you made one), `finished.json` (marks you have seen), `pending.json` (sessions you marked as pending), `timeline/`, `stats/`,
-`attachments/`, `usage/`, `audit/audit.log`, `ntfy.json`, `push.json`, `look-salt` (a random secret that never leaves the machine),
+`attachments/`, `usage/`, `audit/audit.log`, `ntfy.json`, `push.json`, `pulse.json` (daily summary switch, hour and last day), `look-salt` (a random secret that never leaves the machine),
 `economy.json` and `economy-wallets.json` (coins), `personas.json` (agents' traits), `weekly/` (weekly reports), `leader-notes.json`, `buildings/`, `satellite/link.json`, `remote-tls/`, `central-tls/`, `world.json`, `updates.json`. Secrets are stored with
 owner-only permissions (files `0600`, folders `0700`).
