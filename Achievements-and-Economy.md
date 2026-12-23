@@ -55,7 +55,9 @@ Teammates in a building see you **without** the mask for now.
 ## Achievements
 
 The **trophy button** in the top bar (and **Achievements** in My avatar) opens the window: how many you have earned and the coins they
-paid, then your **showcase**, then the grid.
+paid, then your **showcase**, then the grid. It is a floating window like the terminal, not a pop-up: drag it by the title bar, resize
+it, maximize it, and keep using the office behind it (Esc or the close button closes it; its place and size are remembered in this
+browser). Opening it again just brings it to the front. On a phone it fills the screen.
 
 - **Tiers.** The 31 achievements you can climb have five steps: bronze, silver, gold, **ruby** and **diamond**, each paying coins (ruby
   pays about twice the gold step, diamond about four times, never more than 2,000). The others are single-step. The catalog has 87
@@ -126,7 +128,7 @@ consumables, desk items, accessories and shares of pooled goals.
 
 ## The Economy window
 
-The **coin button** in the top bar, next to the trophy, opens **Economy** (read-only):
+The **coin button** in the top bar, next to the trophy, opens **Economy** (read-only), a floating window with the same controls as Achievements (drag, resize, maximize, the office stays usable behind it):
 
 - **Summary:** four big numbers (coins held by all agents, your balance, your cut today and this week, coins sitting in open shared
   goals), a headline such as "2 agents broke", every agent as a bar sorted by balance (broke ones in amber with a "broke" tag, the top
