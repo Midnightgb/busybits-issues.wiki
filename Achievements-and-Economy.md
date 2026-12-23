@@ -181,16 +181,21 @@ In the shared zones the agents pool coins, each according to its personality (ge
   object is placed and the agents that gave have their party, you are not one of them). The call is `POST /api/economy/common/chip` with
   `{collectionId, amount, opId}`: it answers 400 for a bad amount, 402 when you cannot afford it, 404 for an unknown or already funded
   collection and 503 when your wallet cannot be debited right now; repeating a request with the same `opId` takes nothing twice. It uses
-  the same debit as the casino chips, which only the wallet on this computer has, so with a **building account** (or while a merge is
-  running or after it was archived) chipping in is not available yet: the building accepts only plain shop purchases, so there is
-  nothing honest to debit. The route answers 503, the common view carries `chipUnavailable` and the card shows "Chip in does not work
-  with the building account yet" instead of the form. Swapping a collection (below) moves no wallet coins and works in every mode.
+  the same debit as the casino chips when the wallet is on this computer. With a **building account** it works only when the building
+  says it takes spending (`spend: 1` in its health and sync answers): the central then takes the coins from the account with
+  `POST /building/v1/economy/spend` (reason `common_chip`, ref `room:<id>` or `object:<id>`), asking for exactly the amount you typed (more than your
+  building balance is refused with nothing sent), and writes the opId down first. That entry also reserves the amount on the goal, so the
+  agents cannot take its room while the building answers, and a lost answer is settled on the next try or after a restart. **A chip-in with the building account is final**: there is no refund. The building's daily limit (20,000 coins and 100 chip-ins per
+  UTC day) answers 429 with the time it opens again. A building that does not take spending yet, a merge in progress or an archived
+  wallet still answer 503, the common view carries `chipUnavailable` and the card shows "Chip in does not work with the building
+  account yet" instead of the form. Swapping a collection (below) moves no wallet coins and works in every mode.
 - **Chip in to an object goal.** The **Goals in progress** list on the **Spending** tab does the same for objects such as the Big TV: each goal
   has the same **Chip in** form (a whole number, **10%**, **25%** or **All**), capped at what is missing and never above your balance, and your
   share shows as **You** on the goal. It calls the same `POST /api/economy/common/chip`, with the same `opId` rule (a double click or a retry
   takes the coins once) and the same line in the economy log; if your chip-in completes the price the object is bought at once, through the
-  same path as when an agent finishes a goal. Rooms keep their own form on the **Rooms** tab. With a **building account** the goal shows
-  "Chip in does not work with the building account yet" instead of the form, and in demo mode nothing can be given.
+  same path as when an agent finishes a goal. Rooms keep their own form on the **Rooms** tab. With a **building account** the form works
+  once the building takes spending (and says that a chip-in is final); until then the goal shows "Chip in does not work with the
+  building account yet" instead of the form. In demo mode nothing can be given.
 - **Swap a collection.** A running collection also has **Swap for...**: pick another room that is not bought yet (or one that already has
   a running collection), read how many coins will carry over, and confirm in the page. The coins already raised move across keeping who
   gave how much, so nobody loses anything and **no wallet changes at all** (it is a transfer between collections, nothing is debited or
