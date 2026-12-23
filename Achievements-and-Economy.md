@@ -196,6 +196,30 @@ In the shared zones the agents pool coins, each according to its personality (ge
   same path as when an agent finishes a goal. Rooms keep their own form on the **Rooms** tab. With a **building account** the form works
   once the building takes spending (and says that a chip-in is final); until then the goal shows "Chip in does not work with the
   building account yet" instead of the form. In demo mode nothing can be given.
+- **Goals as pools on the building account ("vacas").** When your building says it runs account pools (`pools: 1` in its health and sync
+  answers), every room and object goal in the shop's `poolable` list becomes a pool **on the building**: **Start collection** opens it with
+  `POST /building/v1/economy/pools`, and the building's own numbers (`GET /economy/pools`: target, agents, owner, the daily allowance) are
+  the truth for the progress bar. Without `pools: 1` nothing changes: goals stay local as described above.
+  - **The agents' share is progress, not coins.** What an agent chips in is paid once from its own wallet and then posted to the pool as
+    progress (`POST …/pools/:id/agents`). It never reaches your balance, is never refunded and can only become that one item. The building
+    does not clamp, so the central computes the exact amount: never above what is still missing and never above what is left of the
+    agents' daily allowance (the credit daily cap, 500 today, over every pool; a 5,000-coin room therefore needs several days of agent
+    progress, or your own chip-ins). The Spending and Rooms tabs show the building's numbers (**In the building: agents … · you …**,
+    the agents' coins that are still on their way) and **The agents can still give … today**.
+  - **A leaving agent's pooled share is not sent to you.** The leave refund described above is local-mode only: a share posted as
+    progress stays in the pool under the agent's name and is never also credited to you as a `pool:` leave credit.
+  - **Your chip-in** goes through `POST …/pools/:id/chip` with the exact amount you typed, with the same texts as before (400 over what
+    is missing, 402 over your balance, 429 with Retry-After for the daily limits). The op id is written down before the call; a lost
+    answer is settled by sending the same op id on the next chip-in, on a later read of the goals or after a restart (never by itself at
+    boot), and the building answers `replayed` instead of debiting twice.
+  - **Buying it outright.** The building's direct purchase stays available: the central accepts `POST /api/economy/purchase` for a goal
+    that has an open pool (no shop button offers it yet), and an item that reaches the account any other way (another machine, a merge)
+    counts the same. The building closes the pool as `owned` and returns your chip-ins on its next pools request; the goal then shows as
+    bought and the refund is listed under the goals. When a pool is completed the building grants the item in the same request and your
+    coins stay spent.
+  - **Cancelling.** A pool can be cancelled on the building (`POST …/pools/:id/cancel`): the agents' progress is discarded and your chip-ins
+    come back exactly. The central can send it, but no screen has a cancel button yet. Swapping a pooled goal and the house's board money
+    are not offered for a pooled goal, because the building owns its progress.
 - **Swap a collection.** A running collection also has **Swap for...**: pick another room that is not bought yet (or one that already has
   a running collection), read how many coins will carry over, and confirm in the page. The coins already raised move across keeping who
   gave how much, so nobody loses anything and **no wallet changes at all** (it is a transfer between collections, nothing is debited or
