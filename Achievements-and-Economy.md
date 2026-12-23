@@ -65,7 +65,7 @@ paid, then your **showcase**, then the grid.
   already earned is kept); "tool calls in a single turn" is 1,000 / 3,000 / 10,000 / 30,000 / 100,000; "tasks closed" is 10 / 100 / 1,000 / 5,000 / 20,000.
   Ruby badges have a deep red frame and diamond badges an icy white-blue one, both with faceted stones.
 - **Rooms that work.** Three achievements come from the rooms the agents bought, counted on the central from the agents' real state (never from the browser, so several tabs cannot farm them) and paid by the same engine and the same daily limit as the rest. **Power nap** counts the times a tired agent (context at 75% or more) stays idle for 3 minutes while the office owns a bed, once per tired episode (1 / 10 / 50 / 200 / 1,000). **Second wind** (hidden) is a tired agent recovering within 15 minutes of such a nap. **Fully furnished** counts the bought rooms whose every piece of furniture is funded (1 / 2 / 3 / 5 / 6). Demo agents never count.
-- **Patron and Alumni wall.** **Patron** counts the collections your agents finish for a shared object or a bought room (the ones that show a donor plaque; 1 / 3 / 6 / 9 / 11, and each shared item or room counts once, so the top step means every one was funded). A goal funded only with your coins or the house money does not count, and neither do demo, Agent Hub or scratch agents. **Alumni wall** counts the agents that earned a frame on the alumni wall when they left (1 / 5 / 20 / 60 / 150): the wall keeps only the last 12, but the achievement remembers every frame, once per agent. Both are counted on the central, once per shared item or agent, so a restart or an agent returning never pays twice.
+- **Patron and Alumni wall.** **Patron** counts the collections your agents finish for a shared object or a bought room (the ones that show their donors, on hover or tap for an object and on the plaque for a room; 1 / 3 / 6 / 9 / 11, and each shared item or room counts once, so the top step means every one was funded). A goal funded only with your coins or the house money does not count, and neither do demo, Agent Hub or scratch agents. **Alumni wall** counts the agents that earned a frame on the alumni wall when they left (1 / 5 / 20 / 60 / 150): the wall keeps only the last 12, but the achievement remembers every frame, once per agent. Both are counted on the central, once per shared item or agent, so a restart or an agent returning never pays twice.
 - **Everyday and hidden ones.** Sixteen more, nine hidden, come from daily use. Everyday: **Closed door** (close a room door), **Name on the door** (rename a
   room, favorites and custom rooms included), **Masked** (wear a mask), **Wardrobe** (own 5 / 15 / 30 / 50 / 100 clothes, haircuts or masks),
   **Week in review** (open 1 / 4 / 12 / 26 / 52 different weekly reports), **Regular** (open the office 7 / 30 / 100 / 200 / 365 days in a row)
@@ -151,12 +151,13 @@ In the shared zones the agents pool coins, each according to its personality (ge
   leaves gets its share of an unfinished goal sent to you.
 - **Party.** The agents that chipped in gather around the new object for about 5 minutes (cheers, laughs and confetti) and you get the
   notice "The office bought {object}! 🎉 {n} agents". It happens once per goal.
-- **Build sites and donor plaques.** While a collection is open, a plywood hoarding stands on the south edge of the lounge (the
+- **Build sites and donors.** While a collection is open, a plywood hoarding stands on the south edge of the lounge (the
   kitchen for the coffee machine) with an outline of the thing and a 5-step progress bar; a coin marked "+N" hops to it when an agent
   chips in and you see it. When the goal is funded the hoarding comes down in a dust puff (skipped with reduced motion) and the
-  object appears with a brass plaque on the floor in front of it, or just inside the door for a room, reading "Funded by" up to
-  three names and "and N more". The names are the agents' display names, the plaque never shows ids or project paths, and it only
-  reads existing data: no coin moves. At most three hoardings show at once, and a zone with no free spot goes without one.
+  object appears. Hover over a funded object (or tap it on a touch screen) to read "Paid for by Rebeca, Bob and 2 more": up to
+  three names and "and N more". A bought room instead gets a brass plaque on the floor just inside its door reading "Funded by"
+  the same names; there is no plaque on the floor for objects, so it never reads as if they paid for the room. The names are the
+  agents' display names, the text never shows ids or project paths, and it only reads existing data: no coin moves. At most three hoardings show at once, and a zone with no free spot goes without one.
 - **Move.** In the office editor, the **Move ...** buttons (one per bought object) put each bought object in another free slot of its zone. The objects belong to
   the office: they cannot be sold or deleted.
 - **Rooms.** The shop also has six whole rooms: a second lounge and second restroom (1,500 coins each), a nap room (1,800), a gym
