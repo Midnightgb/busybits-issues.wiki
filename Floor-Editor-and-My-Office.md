@@ -1,14 +1,14 @@
 # Floor editor, My office and the catalog
 
-Every room can be arranged: move furniture, add pieces from a catalog, hang things on the wall, lay rugs and change the room's
-look. **My office** (your own room, with your desk and the inbox) can be arranged too. This page also covers pinning a
+Every project room can be arranged: move furniture, add pieces from a catalog, hang things on the wall, lay rugs and change the room's
+look. **My office** (your own room, with your desk and the inbox), the **lounge** and the **rooms the agents bought** can be arranged too. This page also covers pinning a
 character, declaring a team roster and custom rooms.
 
 ![Editing a room: the catalog panel on the right, a ghost piece following the pointer](images/floor-editor.png)
 
 ## Turn it on
 
-Right-click a room (or use the gear next to its name) and choose **Edit room**. For your own room choose **Edit my office**.
+Right-click a room (or use the gear next to its name) and choose **Edit room**. For your own room choose **Edit my office**. The lounge and the bought rooms (gym, library, game room, nap room, second restroom, second lounge) have the same **Edit room**.
 Editing works on the computer that runs Busybits, or from another computer over the remote port with a login and any control feature (`permissions`, `messages` or `terminal` in `HABBLAUD_REMOTE_ALLOW`): on a phone, a touch-only device or a view-only remote session the floor shows as arranged but has no edit button.
 
 ## Arranging
@@ -50,7 +50,26 @@ Same tools and undo, and **Reset room** returns to the office Busybits draws. It
 rooms. Two rules keep it working: your own desk and chair stay (you can move them, with the chair following, but not remove
 or turn them) and the two tiles inside the glass door stay free with a way to your chair. The door, the sign and the waiting
 queue stay where they are. Nobody but you sits there, so extra chairs are decoration, and it has no theme (the Style tab sets
-floor, wall and colors). Reception, kitchen, restrooms and lounge cannot be edited.
+floor, wall and colors).
+
+## The lounge and the rooms the agents bought
+
+Same tools, undo and **Restore room**. The three-tile passage of the lounge (or the door of a bought room) stays free, and a
+seat, a use spot or an end of the table tennis table has to stay reachable. Things keep working where you put them: a sofa, armchair,
+beanbag, arcade, shelf or table tennis table takes its seats and use spots along, and the agents walk to the new spots after
+**Done**. These rooms have no theme to pick: the Style tab sets the floor and the wall. A bought room starts empty (the agents
+furnish it), so what you add is yours and what the agents bought is theirs:
+
+- **What the agents bought can only be moved.** The big TV, the pooled sofa and arcade, the coffee machine and the furniture of a
+  bought room (a treadmill, a bookshelf, a bed...) are not pieces of your arrangement. They keep their **Move ...** buttons in the
+  bar (the buttons of the room you are editing), and they cannot be removed or sold. While you edit, the editor keeps free the
+  tiles they stand on and the tiles they are used from, so a funded object always finds its place. The server enforces it too:
+  a saved arrangement that holds one is refused (`move-only`).
+- **The Big TV** still takes the place of the wall TV, on the spot where the TV hangs in your arrangement.
+- The arrangement is stored in the same `floor-layout.json`, by area (`core:lounge`, `room:gym:1`...). **Restore room** (and
+  Done after it) returns to the generated room.
+- Reception, the main restrooms, the kitchen and the casino cannot be edited (the casino is a double room with its own fixed
+  furniture).
 
 The arrangement is kept in `floor-layout.json` in the data folder, per project folder (or per custom room), so it survives
 restarts. A room nobody edited is generated exactly as before. Teammates in a building still see generated rooms: nothing
