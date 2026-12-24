@@ -12,7 +12,7 @@ There is no button and no window for it: **click a piece** (tap it on a phone) a
 panel next to it (a bottom sheet on a phone), which closes when you leave:
 
 - **Slot machine, roulette, blackjack:** bet controls inside the table limits (slots 1-50 chips, roulette 5-200, blackjack 10-300), the
-  result of the round and your chips. The VIP table (limits times five) shows locked until the VIP pass exists.
+  result of the round and your chips. The VIP table (limits times five) stays locked until you own the VIP pass (a small note says so).
 - **Poker table:** open a table (at least 100 chips), see the seats, only your own cards, the pot, the actions and the 60-second timer
   of your turn (you fold on time-out). Idle agents with chips and the wish to play sit down by themselves.
 - **Cashier cage:** buy chips (1 coin = 1 chip, no limit), cash them out (a daily limit of 2,000 coins; the rest waits and is paid on
@@ -21,6 +21,30 @@ panel next to it (a bottom sheet on a phone), which closes when you leave:
 Chips live only on the central, outside the wallet. Everything is decided on the central: the panels only show what it answered. Each
 poker hand and each blackjack hand is shuffled from a cryptographically secure random source, so what you see cannot be used to predict
 the next card.
+
+## Wins, wheels and the cashier
+
+Every result is decided by the central first; the panels only land on it.
+
+- **Slot machine:** three reels (a strip of the slot symbols each) inside a red and gold marquee with blinking bulbs. They spin fast and stop
+  left to right, 250 ms apart, with a small bounce, exactly on the symbols the central returned (if the answer is slow the reels keep
+  spinning until it arrives; they never show a different result).
+- **Roulette:** a pixel green-felt betting board (the 0 on top, 1-36 in three columns with red and black cells, 1st/2nd/3rd 12, Red, Black,
+  Even, Odd; European single zero, only the bets the table pays). Tap a cell to bet on it; a chip with your amount sits on it. A pixel
+  wheel spins and the ball slows down into the pocket of the number the central drew, and that cell is marked with a star.
+- **Win badge:** a win pops a pixel badge over the reels, wheel, hand or poker table for about 2 seconds ("GANHOU!" / "YOU WON!", "BIG WIN!",
+  "JACKPOT!" with coins and chasing marquee lights, "NATURAL!" for a blackjack, "YOU WON THE POT!" at poker), then settles into the status
+  line. A loss is only a quiet line. The Chips number in the header counts up (about 600 ms) and flashes gold with a floating "+N", where N is
+  what the chips really rose by. Under it a small hint says chips turn into coins at the Cashier (not shown with a building account, where
+  the coins live on the building).
+- **VIP table:** when you do not own the pass, a small closed note at the bottom of the panel says the VIP table (x5 bets) is locked.
+- **Poker:** a green-felt oval table with seats; cards slide from the dealer to the seats and your two cards flip, board cards drop in one by
+  one, bets slide to the pot and the pot slides to the winner. The poker rules are unchanged.
+- **Cashier:** buying chips sends pixel coins from the coin balance to the chips, cashing out sends chips to the coins; both numbers count
+  to the balances the central returned, only after it answered OK (an error animates nothing). Buying a perk stamps an "unlock" pop on its
+  row. A perk you cannot afford is a dimmed, disabled button with the reason under it.
+- With reduced motion: no scrolling reels or spinning wheel (the result is shown directly), no count-up, flying coins or blinking, and the
+  badge appears without a bounce. The result is also announced as text (a polite live region) and never depends on colour alone.
 
 ## Life in the room
 
