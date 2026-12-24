@@ -56,7 +56,7 @@ Every result is decided by the central first; the panels only land on it.
 
 ## Roulette with several bets
 
-In the local casino (not with a building account) the roulette takes up to **10 bets in one spin**, like the real table:
+In the local casino and with a building account whose building supports it (see below) the roulette takes up to **10 bets in one spin**, like the real table:
 
 1. Pick a chip value (5, 10, 25, 50 or 100; 25 to 500 at the VIP table).
 2. Tap cells to put chips: each tap adds one chip of that value to the cell. Hold a cell (or right-click it, or press Delete on it) to take a
@@ -72,7 +72,13 @@ debited. The house edge is the same 1/37 (2.7%) for every bet, so a mix of bets 
 once for the High roller wager (with the total stake) and once for the "Lucky streak" run (a win means the total payout beat the total stake).
 The economy log gets one bet entry and one win entry for the spin, whose text lists the bets.
 
-With a building account the building plays the roulette and takes one bet per spin, so the board holds **one chip at a time** (a tap moves it)
+**With a building account**, several bets per spin work when the account's building says it plays them (the same sync flag that says it runs the
+casino, plus `rouletteMulti`). The panel is then the same as in the local casino and the central sends the building one play with the whole list
+of bets: the building debits the total stake, draws once, pays the total and counts ONE round against the day's limit (it never touches the
+jackpot or the lucky charm). The limits are the building's: 5-200 chips per cell (VIP 25-1,000), at most 1,000 in all (VIP 5,000), at most 10 cells;
+the central checks them before sending, and if the building refuses the list anyway it says the bets are outside the table limits. If the reply is
+lost the play stays pending like any other round: "verify" sends the very same list again, in the same order, and the building answers the round it
+already played, so a lost reply never plays twice. A building that does not say it yet keeps the **one chip at a time** board (a tap moves it)
 with the note "Several bets per spin are coming to the building soon".
 
 ## Life in the room
