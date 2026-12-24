@@ -9,7 +9,9 @@ It is a layer of play: nothing here changes what your real agents do. For the bi
 ## Playing
 
 There is no button and no window for it: **click a piece** (tap it on a phone) and your avatar walks there and opens that piece's small
-panel next to it (a bottom sheet on a phone), which closes when you leave:
+panel, which closes when you leave. On a computer (a viewport of 900 px or more) the panel is a **large window** in the centre of the
+screen, about 720 px wide (860 px for the roulette and the poker table) and up to 90% of the height, over a dim veil; on a phone it is a
+full-height sheet. Esc and the X close it and the focus goes back to where it was:
 
 - **Slot machine, roulette, blackjack:** bet controls inside the table limits (slots 1-50 chips, roulette 5-200, blackjack 10-300), the
   result of the round and your chips. The VIP table (limits times five) stays locked until you own the VIP pass (a small note says so).
@@ -29,15 +31,21 @@ Every result is decided by the central first; the panels only land on it.
 - **Slot machine:** three reels (a strip of the slot symbols each) inside a red and gold marquee with blinking bulbs. They spin fast and stop
   left to right, 250 ms apart, with a small bounce, exactly on the symbols the central returned (if the answer is slow the reels keep
   spinning until it arrives; they never show a different result).
-- **Roulette:** a pixel green-felt betting board (the 0 on top, 1-36 in three columns with red and black cells, 1st/2nd/3rd 12, Red, Black,
-  Even, Odd; European single zero, only the bets the table pays). Tap a cell to bet on it; a chip with your amount sits on it. A pixel
-  wheel spins and the ball slows down into the pocket of the number the central drew, and that cell is marked with a star.
+- **Roulette:** a pixel green-felt betting board (European single zero, only the bets the table pays). On a computer it is horizontal like a
+  real table: the 0 on the left, the numbers in 3 rows by 12 columns (3, 6, 9 ... on top, 1, 4, 7 ... at the bottom), the three dozens
+  below, and Even, Red, Black and Odd under them, with a larger pixel wheel (about 240 px) beside it. On a phone the board stays vertical.
+  The ball slows down into the pocket of the number the central drew, and the winning cells are marked with a star (see below).
 - **Win badge:** a win pops a pixel badge over the reels, wheel, hand or poker table for about 2 seconds ("GANHOU!" / "YOU WON!", "BIG WIN!",
   "JACKPOT!" with coins and chasing marquee lights, "NATURAL!" for a blackjack, "YOU WON THE POT!" at poker), then settles into the status
   line. A loss is only a quiet line. The Chips number in the header counts up (about 600 ms) and flashes gold with a floating "+N", where N is
   what the chips really rose by. Under it a small hint says chips turn into coins at the Cashier (not shown with a building account, where
   the coins live on the building).
 - **VIP table:** when you do not own the pass, a small closed note at the bottom of the panel says the VIP table (x5 bets) is locked.
+- **Blackjack:** a green-felt half-table with "BLACKJACK PAYS 3 TO 2" printed on an arc, the dealer's area on top (with the shoe) and yours at
+  the bottom. Cards slide from the shoe to their place, the dealer's face-down card turns up when the hand ends, the totals sit in pixel
+  chips (the dealer shows `10 + ?` until the reveal; `BUST 25` when over 21) and a small ring shows how long is left until the hand stands
+  by itself (the building's own number with a building account). Hit, Stand and Double are big pixel buttons. The blackjack logic itself did
+  not change; the show is derived from the hand the central sent.
 - **Poker:** a green-felt oval table with seats; cards slide from the dealer to the seats and your two cards flip, board cards drop in one by
   one, bets slide to the pot and the pot slides to the winner. The poker rules are unchanged.
 - **Cashier:** buying chips sends pixel coins from the coin balance to the chips, cashing out sends chips to the coins; both numbers count
@@ -45,6 +53,27 @@ Every result is decided by the central first; the panels only land on it.
   row. A perk you cannot afford is a dimmed, disabled button with the reason under it.
 - With reduced motion: no scrolling reels or spinning wheel (the result is shown directly), no count-up, flying coins or blinking, and the
   badge appears without a bounce. The result is also announced as text (a polite live region) and never depends on colour alone.
+
+## Roulette with several bets
+
+In the local casino (not with a building account) the roulette takes up to **10 bets in one spin**, like the real table:
+
+1. Pick a chip value (5, 10, 25, 50 or 100; 25 to 500 at the VIP table).
+2. Tap cells to put chips: each tap adds one chip of that value to the cell. Hold a cell (or right-click it, or press Delete on it) to take a
+   chip off; **Clear** empties the table. The line under the wheel shows the number of bets and the total stake.
+3. **Spin the roulette.** One wheel spin settles every bet with the same payout it has alone (number 36x, dozen 3x, red/black/odd/even 2x;
+   the 0 pays only a bet on the 0), and the cells that paid are starred. The badge and the status line show the **net** (what the chips really
+   rose by); a spin that paid something but less than you staked is a quiet "partial" line, not a win.
+
+The rules, the same on the central that checks them: the table limits (5-200 chips, VIP 25-1,000) apply to **each cell**, a play may stake at
+most **5 times the table maximum in all** (1,000 chips; VIP 5,000) and at most 10 cells, and the same cell cannot appear twice (its chips are
+one bet). The total must be covered by your chips, and the play is all-or-nothing: if anything is refused or you lack the chips, nothing is
+debited. The house edge is the same 1/37 (2.7%) for every bet, so a mix of bets has the same edge as the bets one by one. One spin counts
+once for the High roller wager (with the total stake) and once for the "Lucky streak" run (a win means the total payout beat the total stake).
+The economy log gets one bet entry and one win entry for the spin, whose text lists the bets.
+
+With a building account the building plays the roulette and takes one bet per spin, so the board holds **one chip at a time** (a tap moves it)
+with the note "Several bets per spin are coming to the building soon".
 
 ## Life in the room
 
