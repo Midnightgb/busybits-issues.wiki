@@ -32,6 +32,7 @@
 **Together and away**
 - [[Buildings and Teammates]]
 - [[Multiple Machines]]
+- [[Machine Health]]
 - [[Phone and Remote Access]]
 - [[Notifications]]
 
