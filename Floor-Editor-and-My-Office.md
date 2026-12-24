@@ -33,7 +33,7 @@ as a ghost; click the room to drop it (`Esc` puts it back). From the keyboard, `
 nearest the middle. A room takes up to **80 pieces, 16 wall items and 8 rugs**; at a limit the bar says so.
 
 **Paid items.** Desk, office and common items and each room theme appear in the same list, locked with a price. Picking one opens a
-**Buy** button on its card (a locked theme shows its banner with Buy at the top); you pay with your own coins ([[Achievements and Economy]]). Objects the agents bought for the shared zones show **Move ...** buttons that put them in another free slot of their zone;
+**Buy** button on its card (a locked theme shows its banner with Buy at the top); you pay with your own coins ([[Achievements and Economy]]). Objects the agents bought for the shared zones ([[Shared Goals and Pools]]) show **Move ...** buttons that put them in another free slot of their zone;
 they cannot be sold or deleted. A room layout with a furniture kind this version does not know loads without those items instead of
 being rejected whole.
 

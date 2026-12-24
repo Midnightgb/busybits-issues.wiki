@@ -118,7 +118,9 @@ to come back ([[Multiple Machines]]).
 - **Coins differ between machines:** with a building-server account that supports the wallet, the account is the wallet; otherwise each
   computer has its own (`economy.json`). `HABBLAUD_ECONOMY_BACKEND=local` forces the local one ([[Achievements and Economy]]).
 - **The "New" dot on a badge keeps showing or is gone:** which badges you have seen is remembered in this browser only.
-- **I cannot buy a room or its furniture:** those are the agents' collections; the shop refuses them with a message ([[Achievements and Economy]]).
+- **I cannot buy a room or its furniture:** they are shared goals, not shop items. Start a collection and chip in; with a building account that runs pools there is also **Buy now** ([[Shared Goals and Pools]]).
+- **A chip-in, a pool operation or a casino play says it is confirming or pending:** the building did not answer. Nothing is sent again by itself; press **Verificar** to ask again or **Descartar** to drop it ([[Shared Goals and Pools]], [[Casino]]).
+- **Chip in says it does not work with the building account yet:** the building does not take spending yet. Nothing is wrong on your side; the local pool and Swap still work.
 
 ## The weekly report is missing a machine
 

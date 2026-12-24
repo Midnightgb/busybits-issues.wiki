@@ -183,4 +183,4 @@ Coming from **CodeTown** (before 0.3.2)? An npm install is not affected. From a 
 - Let an agent do the setup for you: [[Guided Installs]].
 - Learn what you are looking at: [[The Office]].
 - Connect more tools: [[Agents and Sources]].
-- Coins, the shop, achievements and the agents' economy: [[Achievements and Economy]].
+- Coins, the shop, shared goals, the casino and the agents' economy: [[How the Economy Works]], then [[Achievements and Economy]], [[Shared Goals and Pools]] and [[Casino]].

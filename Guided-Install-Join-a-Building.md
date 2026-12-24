@@ -42,10 +42,16 @@ STEPS
    - The "Buildings" button opens the floors of other members and lets me send short requests; a request never reaches an
      agent until its owner forwards it.
    - I can try everything first without a server with Settings > Demo mode.
+   - The coin economy: if this building's account keeps the wallet, Busybits moves this computer's coins, achievements and items into the
+     account one time, and from then on the same coins show on every machine I link. The goals the agents collect for become pools on the
+     building (when it runs pools), a "Buy now" button appears next to them, a chip-in with the account is final (no refund), and the casino
+     plays on the building when it runs one. Nothing is moved or bought by this prompt. To keep the wallet on this computer only, I put
+     HABBLAUD_ECONOMY_BACKEND=local in the env file myself (never print the env file).
+   - To see what I have: the coin button opens Economy; the Rooms tab shows "In the building: ..." and Buy now when pools are on.
 6. Summarize and tell me how to leave: `busybits building remove <id>`.
 ```
 
 ## Notes
 
 Teammates only see what you switch on, room by room ([[Buildings and Teammates]]). More on what is shared:
-[[Security and Privacy]].
+[[Security and Privacy]]. How the building account changes your coins, pools and the casino: [[How the Economy Works]].

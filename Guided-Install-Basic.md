@@ -5,7 +5,8 @@ Installs Busybits on this machine from npm, optionally as an always-on user serv
 ## What you get
 
 The office at <http://localhost:4747>, with the Claude Code mod, the Pi extension and the Codex hooks installed for the tools
-that are present (see [[Getting Started]]).
+that are present (see [[Getting Started]]). The coin economy (your wallet, the agents' wallets, shared goals and the casino) needs no
+setup: it starts with a local wallet on this computer ([[How the Economy Works]]).
 
 ## The prompt
 
@@ -34,7 +35,8 @@ STEPS
    - `npx busybits status` shows the Node check passed and, if I chose the service, the service as installed.
    - On Linux with the service: `systemctl --user is-active busybits` prints `active`.
 6. Tell me to open http://localhost:4747, and that opening Claude Code (or another supported agent) in any project will make a
-   character arrive. If an agent session was already open before the install, tell me to run /reload-plugins in it.
+   character arrive. Add one line: the coin button next to the trophy opens the Economy window;
+   my coins stay on this computer until I link a building account. If an agent session was already open before the install, tell me to run /reload-plugins in it.
 7. Finish with a short summary: what was installed, what is running, the URL, and the commands to check status
    (`busybits status`), update (`busybits update`) and remove (`busybits uninstall`).
 ```

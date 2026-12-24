@@ -17,7 +17,10 @@
 **Using the office**
 - [[The Office]]
 - [[Social Life]]
-- [[Achievements and Economy]]
+- [[How the Economy Works]]
+  - [[Achievements and Economy]]
+  - [[Shared Goals and Pools]]
+  - [[Casino]]
 - [[Weekly Report]]
 - [[Agents and Sources]]
 - [[Terminal and Chat View]]

@@ -94,7 +94,8 @@ STEPS
    - Run `busybits task list` to confirm the task board works.
    - Remind me that `/rename <name>` in an agent session makes it a leader for cards with `--owner "<name>"`, and `busybits task add "..." --owner "<name>" --status todo` adds a card.
 10. Newer features worth knowing (no commands; tell me where to look and do not change anything):
-   - Coins, achievements and the shop: the trophy button in the top bar opens Achievements; the coin button opens Economy (Summary and Spending); paid clothes, masks, pets, desk items and themes are bought where I pick them, with a Buy button.
+   - Coins, achievements and the shop: the trophy button in the top bar opens Achievements; the coin button opens Economy (Summary, Rooms and Spending); paid clothes, masks, pets, desk items and themes are bought where I pick them, with a Buy button.
+   - Rooms and objects for the whole office (a gym, a big TV, the casino) are shared goals ("vaquinhas"): the agents chip in on their own, I can chip in too, and "Complete" pays what is missing. If I later link a building server whose account keeps the wallet, my coins move into the account one time, the goals become pools on the building, "Buy now" appears, and the casino plays on the building when it runs one. Read https://github.com/Midnightgb/busybits-issues/wiki/How-the-Economy-Works for the map.
    - The agents have their own wallets and personalities; in an agent's details there are Purchases and Reset personality (owner only).
    - Every Monday the weekly report freezes last week (hours, MVP agent, coins, one section per linked machine) and notifies me through the bell, ntfy and browser push.
    - The bell next to the trophy holds short notes from my leaders (`busybits notify`), and the What's new window shows what changed after an update.
@@ -251,12 +252,12 @@ A **reminder** you set on a card you own fires through [[Notifications]] — so,
 
 ## 9. The extras
 
-- **Coins, achievements and the weekly report** need nothing to install: see [[Achievements and Economy]] and [[Weekly Report]]. With
+- **Coins, achievements and the weekly report** need nothing to install: see [[How the Economy Works]], [[Achievements and Economy]], [[Shared Goals and Pools]], [[Casino]] and [[Weekly Report]]. With
   step 6 done, the weekly report and your leaders' notes also reach your phone (the **weekly** and **leader** switches).
 
 - **Windows tray launcher with autostart**, and messages/permissions for Windows agents: **[[Guided Install Windows Tray]]**.
 - **Team roster** — fixed names and roles instead of generated ones: **[[Guided Install Team Roster]]**.
-- **Join a shared building** so teammates see that your agents are working (never what on): **[[Guided Install Join a Building]]**.
+- **Join a shared building** so teammates see that your agents are working (never what on): **[[Guided Install Join a Building]]**. If the building's account keeps the wallet, it also moves your coins and achievements into the account (see [[How the Economy Works]]).
 
 ## Next steps for you (first day)
 

@@ -15,7 +15,10 @@ coffee. Everything runs on your computer.
 | Set up everything, in order, like the maintainer's own office | [[Guided Install Full Setup]] |
 | Let an AI agent install and set things up for me (copy and paste) | [[Guided Installs]] |
 | Understand what the characters, marks and colors mean | [[The Office]] |
-| Understand coins, the shop, achievements and the agents' economy | [[Achievements and Economy]] |
+| Understand how coins, the shop, shared goals and the casino fit together | [[How the Economy Works]] |
+| Look up my wallet, shop prices, achievements and the Economy window | [[Achievements and Economy]] |
+| Pool coins for a room or an object, chip in, Buy now | [[Shared Goals and Pools]] |
+| Play the casino, buy perks | [[Casino]] |
 | Read my weekly summary | [[Weekly Report]] |
 | Connect Codex, Grok, Cursor, OpenCode and the others | [[Agents and Sources]] |
 | Read the conversation, take over a session, send messages | [[Terminal and Chat View]] |

@@ -33,7 +33,7 @@ Each agent has 2 or 3 traits, drawn once from its seed: Competition, Betting, Ga
 Sports, Shyness, Thrift, Naps, Calm, Reading, and the economy ones: **Anxiety, Collector, Minimalism, Generosity, Fashion and Superstition**.
 Some pairs clash: anxiety with thrift and calm, collector with minimalism. **Betting** also marks the casino gambler (it sits longer at the tables and stops later than the others) and never goes with thrift. **Superstition** 🍀 touches the machine, wears a lucky item and has favorite numbers, and never changes anybody's odds. Traits change what each one chooses, whom they call
 (friends look for each other, rivals challenge each other), what they say and who plays better; the economy traits also change what
-they buy and how much they chip in to shared goals ([[Achievements and Economy]]). Each one also has a catchphrase. Hover over a trait
+they buy and how much they chip in to shared goals ([[Shared Goals and Pools]]). Each one also has a catchphrase. Hover over a trait
 in the agent's details to see what it does.
 
 An agent that already existed keeps the traits it had: the central stores each agent's first draw, so new traits never re-roll anyone
@@ -43,7 +43,7 @@ look stay.
 ## Coins
 
 Made-up coins. Each agent has its own wallet, kept on the central (not in the browser), and they also fund the agents' shopping and
-the pooled goals described in [[Achievements and Economy]].
+the pooled goals described in [[Shared Goals and Pools]].
 
 | Event | Coins |
 | --- | --- |
