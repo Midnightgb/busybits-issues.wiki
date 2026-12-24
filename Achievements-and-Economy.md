@@ -174,14 +174,18 @@ ring that has a thick double outline and a step number, so it does not depend on
   three names and "and N more". A bought room instead gets a brass plaque on the floor just inside its door reading "Funded by"
   the same names; there is no plaque on the floor for objects, so it never reads as if they paid for the room. The names are the
   agents' display names, the text never shows ids or project paths, and it only reads existing data: no coin moves. At most three sites show at once, and a zone with no free spot goes without one.
-- **Construction sites.** What an open collection will build shows up where it will stand. A room goal gets a fenced plot with a
-  sign (the room's icon and a progress bar) and a few crates in the free cell of the rooms block that the room will take; the art
-  grows with the percentage (only the fence up to 33%, scaffolding from 33%, the frame of the room from 66%) and the real room
-  replaces it when it is funded. An object goal gets a small taped-off spot with a sign and a bar on the spot the object will take.
+- **Construction sites.** What an open collection will build shows up where it will stand. A room goal gets a construction site in
+  the free cell of the rooms block that the room will take (no park is drawn under it, and nobody walks in), with a sign showing the
+  room's icon, the percentage and a progress bar. The works advance with the percentage and reveal the real room, drawn from the room's
+  own floor, walls, door and furniture: survey stakes and string over bare dirt (up to 10%), a fence, the sign and crates (from 10%),
+  a concrete slab (25%), the room's floor appearing row by row (40%), the walls rising from the bottom with scaffolding (55%), the
+  doorway, the door and the lights while the scaffolding comes down (70%) and, from 85%, the furniture one piece at a time with an
+  "Almost ready" sign. It looks the same for every view of the office, and
+  the real room replaces it when it is funded. An object goal gets a small taped-off spot with a sign and a bar on the spot the object will take.
   When the block has no free cell yet, a room goal keeps a plywood hoarding on the south edge of the lounge with the outline of the
   room and a 5-step bar. Agents that put coins in and are idle nearby sometimes "work" there with a hammer in their bubble (rare;
-  none with reduced motion). Only the sign's bar changes, and only when its step does; it reads data the office already has, so no
-  coin moves.
+  none with reduced motion); they work at the edge of the cell that faces the corridor. A site's picture is built once per step of
+  the ladder (a floor row, a wall step, a piece of furniture), never every frame; it reads data the office already has, so no coin moves.
 - **Funded celebration.** When a goal is funded, a shower of pixel coins falls for about 4 seconds over the new room or object (at most 96 coins at a time,
   drawn on the existing overlay, and the page redraws only while it falls), the agents who chipped in wave and cheer around it, and you get a one-time toast
   "🎉 Big TV is funded! Donors: Rebeca, Bob and 2 more." once per goal, with display names only (never a project or task name). With reduced motion
