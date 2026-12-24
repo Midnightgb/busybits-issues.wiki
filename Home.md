@@ -24,6 +24,7 @@ coffee. Everything runs on your computer.
 | Read the conversation, take over a session, send messages | [[Terminal and Chat View]] |
 | Hand work to my agents on a kanban board | [[Task Board]] |
 | See my open pull requests and the ones waiting for my review | [[Pull Requests]] |
+| Read what an agent or a PR changed (file tree, split view, keyboard) | [[Reviewing Changes]] |
 | Rearrange my rooms and furniture | [[Floor Editor and My Office]] |
 | Share my floor with a team, or see the city | [[Buildings and Teammates]] |
 | See agents from several computers in one office | [[Multiple Machines]] |

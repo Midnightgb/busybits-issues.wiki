@@ -26,6 +26,7 @@
 - [[Terminal and Chat View]]
 - [[Task Board]]
 - [[Pull Requests]]
+- [[Reviewing Changes]]
 - [[Floor Editor and My Office]]
 
 **Together and away**
