@@ -68,8 +68,24 @@ furnish it), so what you add is yours and what the agents bought is theirs:
 - **The Big TV** still takes the place of the wall TV, on the spot where the TV hangs in your arrangement.
 - The arrangement is stored in the same `floor-layout.json`, by area (`core:lounge`, `room:gym:1`...). **Restore room** (and
   Done after it) returns to the generated room.
-- Reception, the main restrooms, the kitchen and the casino cannot be edited (the casino is a double room with its own fixed
-  furniture).
+- Reception, the main restrooms and the kitchen cannot be edited. The casino can, with its own rules (next section).
+
+## The casino
+
+The casino (the double room, 32 x 12 tiles) has **Edit room** too, but only its **decor** moves: the palms, the two VIP sofas,
+the velvet ropes, the decorative craps table, the red carpet runner and the chandeliers, always inside the hall. Drag a piece
+(or select it and use the arrow keys, `Tab` to go to the next one); the green or red square shows where it would land, and the bar
+says why a move is refused. There is no catalog, and nothing turns, is removed or is duplicated: the casino keeps its approved
+furniture and you only arrange it.
+
+- **The gaming stations stay.** The slot machines, the roulette, blackjack and poker tables, the cashier cage, the jackpot
+  board and the bar cannot move, and neither can the staff, because the dealers and the croupier work at them and the agents
+  walk to them. Clicking one tells you so. No coin, purchase or game rule changes.
+- **The walkways stay open.** A piece cannot stand on a station or a person, and a move is refused when it would cut the way
+  from the door to any station, post or the doorway itself (the same walk check the funded objects use).
+- The arrangement is stored in `floor-layout.json`, in its own `casino` section keyed by area (`room:casino:1`), as the places of
+  the pieces you moved. A casino nobody arranged (and any old file without that section) is generated as before, and
+  **Restore room** returns to it.
 
 The arrangement is kept in `floor-layout.json` in the data folder, per project folder (or per custom room), so it survives
 restarts. A room nobody edited is generated exactly as before. Teammates in a building still see generated rooms: nothing
