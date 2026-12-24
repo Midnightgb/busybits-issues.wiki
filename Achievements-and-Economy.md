@@ -353,7 +353,7 @@ All of them can be earned with a **building account** too: they count from the b
 **Building accounts.** When your building server runs the casino for the account (it says so when the central syncs), the casino panels
 play on the building and nowhere else: the chips, the coins waiting for the daily limit, the prize installments, the jackpot, the hand in play and
 the day's limits are the building's, and the panel only shows what the building answered. The agents keep playing in the office casino among
-themselves with their own wallets. The owner's poker seat on the account is a **friendly table**: you sit with 200 free table chips that are worth nothing (the panel says "Mesa amistosa: fichas sem valor (conta do prédio)"), nothing of your account moves, what you win is discarded when you get up, and the agents at the table keep their own coins untouched. A building without the casino keeps the old note:
+themselves with their own wallets. The owner's poker seat on the account is a **friendly table**: you sit with 200 free table chips that are worth nothing (the panel says "Mesa amistosa: fichas sem valor (conta do prédio)"), nothing of your account moves, what you win is discarded when you get up, and idle agents join the table with the same free chips, so their coins, chips and goals stay untouched. A building without the casino keeps the old note:
 the panels open and show everything, but you cannot play.
 
 The panel has four states: *ready* (play), *no room on the account* (a **Buy room** button with the price and your balance, and a confirmation
