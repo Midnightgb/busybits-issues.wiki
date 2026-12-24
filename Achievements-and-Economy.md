@@ -173,7 +173,7 @@ In the shared zones the agents pool coins, each according to its personality (ge
   the project rooms slide east by whole columns without changing slot (people move with them), and on a phone the first frame includes
   the bought rooms even while empty. The "How to read the office" guide in the app explains it.
 - **Room furniture works.** What the agents fund for a room is placed in that room, and they use it: the gym, the library, the game room's 2-player matches and the nap room (see [[The Office]]). A rested agent, after a nap of 3 minutes, skips its next coffee or energy drink for an hour, which saves it a few coins.
-- **You cannot buy these straight from the shop, but you can chip in.** Buying a room or its furniture from the shop is refused with a message
+- **You cannot buy these straight from the shop (except with a building account and pools), but you can chip in.** With the local wallet, buying a room or its furniture from the shop is refused with a message
   ("this item is bought through the agents' collection"), because those are the agents' collections. The owner starts a room collection
   with **Start collection** on the **Rooms** tab of the Economy window (it calls `POST /api/economy/common/start`); the agents then chip
   in on their own.
@@ -223,11 +223,32 @@ In the shared zones the agents pool coins, each according to its personality (ge
     is deleted at once and cannot go out later. The agents' own posts may still be sent again, since they are progress, not your coins.
     A pool that is missing from both of the building's lists is asked about once more; if it is still missing the goal is frozen (it takes
     no coins) and kept, with a line in the log, instead of being dropped.
-  - **Buying it outright.** The building's direct purchase stays available: the central accepts `POST /api/economy/purchase` for a goal
-    that has an open pool (no shop button offers it yet), and an item that reaches the account any other way (another machine, a merge)
-    counts the same. The building closes the pool as `owned` and returns your chip-ins on its next pools request; the goal then shows as
-    bought and the refund is listed under the goals. When a pool is completed the building grants the item in the same request and your
-    coins stay spent.
+  - **Buying it outright ("Buy now").** With pools on, every item in the `poolable` list that your account does not own (the seven
+    rooms, the furniture of the rooms you already have, and the four object goals: coffee machine pro, arcade cabinet, big TV and sofa)
+    also has a **Buy now (🪙price)** button next to its pool: under each room card on the **Rooms** tab, in a short list of objects and
+    furniture below the rooms (for the ones with no goal yet), and under each object goal of the **Spending** tab. The central lists them in
+    `directBuy` of `GET /api/economy/common`. The button shows the price, asks for a confirmation that shows your balance and what is left,
+    and is off, with the missing coins, when your balance is below the price. It sends `POST /api/economy/purchase`. On success, or when the
+    building answers `409 owned` (you already had it: another machine, a merge), the office gets the item once: a room is built, an object
+    goal is funded and placed in its zone, and a piece of furniture appears in its room (a piece of furniture is refused, and nothing is
+    charged, until its room is in the office; the same refusal applies when a room has no free cells or a zone has no free slot, checked before any coin moves). When the building answers `409 owned` the reply carries `adopted: true` and the message says nothing was charged. Any other answer (not enough coins, a busy building, a daily limit) is shown as it is and
+    nothing is adopted. If a pool for the item was open, the building closes it as `owned` on its next pools request and returns your
+    chip-ins: the message after buying says how many coins came back, and the refund is also listed under the goals. The coins the agents had paid into that pool but not yet posted to the building go back to the agents that paid them (once, by a fixed ledger ref), and so do the contributions of an old local goal that a direct purchase funds; coins already posted belong to the building, and a post whose answer was lost is logged as in flight. When a pool is
+    completed instead, the building grants the item in the same request and your coins stay spent. With the local wallet (no `pools: 1`)
+    there is no direct purchase of a pooled item: `POST /api/economy/purchase` still answers 422 for it, and the pools work as before.
+  - **Building items never start a local goal; "Complete".** In account mode (spending or pools) an item the building owns (every `poolable`
+    item plus the casino room) is never a local goal: `POST /api/economy/common/start` opens a building pool when the building has pools
+    and answers 409 `building_only` otherwise, because a local goal would spend real building coins and build the room in the office only.
+    A chip-in through the spend route to an old local goal of such an item is refused (409). An unfunded old goal is listed in
+    `GET /api/economy/common` with `legacy: true` (and `ownerBuilding`, the coins you paid the building into it, which only the building's
+    support can return; they are logged and shown as "chips paid to the building"); **Cancel goal** (`POST /api/economy/common/cancel-legacy`)
+    removes it and returns the agents' local coins to them. `directBuy` follows what the account owns (its last state), not the office's
+    local rooms, so a room drawn from an old goal still offers **Buy now** and the purchase adopts it without a second room. While a goal or
+    pool has progress, the card shows **Complete (🪙N missing)**, which chips in exactly what is missing; the full-price **Buy now** only
+    shows while nothing has been gathered, and "Collection running" is plain text.
+    An item you already paid the building for through an old local goal (the goal's `ownerOps` sum above 0) while the account does not own it
+    is listed in `paidPending` (item -> coins), left out of `directBuy`, and `POST /api/economy/purchase` answers 409 `paid_pending`
+    (only `force: true` goes ahead, no screen sends it): the grant is the support's, and buying again would charge twice.
   - **Cancelling.** A pool can be cancelled on the building (`POST …/pools/:id/cancel`): the agents' progress is discarded and your chip-ins
     come back exactly. The central can send it, but no screen has a cancel button yet. Swapping a pooled goal and the house's board money
     are not offered for a pooled goal, because the building owns its progress.
