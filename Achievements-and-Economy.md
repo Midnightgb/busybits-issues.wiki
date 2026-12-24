@@ -260,7 +260,7 @@ Chips live only on the central, outside the wallet. Everything is decided on the
 Agents that are idle go to the casino as a visit (the ones with the betting trait much more often); a jackpot sets off a siren and a
 short party in the room, an agent that stops at its loss limit walks out sad and a big winner offers a round of coffee (only a picture,
 no coins move).
-The jackpot board on the casino's north wall shows the live pot (12.4k for a big one, ---- when it is not known, for instance with a building account).
+The jackpot board on the casino's north wall shows the live pot (12.4k for a big one, ---- when it is not known). With a building account it shows your account's prize (the building's jackpot, read at most once a minute) and, small beside it, the agents' local pot when it is not empty. Your own wins on the account reach the office feed once per round: a slots jackpot sets off the siren and the party, and a slots or roulette payout of 10x the bet or more, or a blackjack natural, makes the room raise a round of coffee. Small wins add nothing.
 
 **Perks.** Four one-time items, owned forever and only by the owner (agents always play at the base edge, with none of them):
 
