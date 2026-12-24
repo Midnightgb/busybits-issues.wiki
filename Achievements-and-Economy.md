@@ -244,9 +244,12 @@ In the shared zones the agents pool coins, each according to its personality (ge
 
 The casino is a room of the office like the others, bought through a room collection (5,000 coins), but it takes **two room cells side
 by side** and is drawn as one wide room with no wall between them: slot machines, a roulette table, a blackjack table, a poker table,
-a craps table (decoration), a bar, the cashier cage, a red carpet, a velvet rope to the VIP corner, the dealer, the cashier, a VIP
+a craps table (decoration), a bar, the cashier cage, a red carpet, a velvet rope to the VIP corner, the dealer, a croupier, the cashier, a VIP
 guard, a waiter and the cat mascot at their posts. The slot lights and the roulette are animated (still when the system asks for
-reduced motion). There is no button and no window for it: **click a piece** (tap it on a phone) and your avatar walks there and opens
+reduced motion). The staff move too: the dealer shuffles and deals while agents sit at the blackjack table (breathing and now and then
+turning a card up when it is empty), the croupier spins the wheel and pauses for the ball to drop while agents play roulette (breathing
+and looking around otherwise), the waiter at the bar polishes a glass and shakes a cocktail now and then and the VIP guard shifts his
+weight and nods when someone walks in. With reduced motion they all stand still. There is no button and no window for it: **click a piece** (tap it on a phone) and your avatar walks there and opens
 that piece's small panel next to it (a bottom sheet on a phone), which closes when you leave:
 
 - **Slot machine, roulette, blackjack:** bet controls inside the table limits (slots 1-50 chips, roulette 5-200, blackjack 10-300), the
