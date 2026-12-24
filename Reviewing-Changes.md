@@ -55,6 +55,14 @@ The Changes tab has a switch: **Agent folder** (the default) and **Worktrees**.
 - **Agent folder** shows the changes in the folder the agent really works in. If a session enters a git worktree (for
   example with EnterWorktree, or an Agent Hub job started in one), the tab follows it and shows that worktree's changes,
   not the main checkout's.
+- **When that folder is not a git repository** (for example a folder that holds many repositories), the tab looks for the
+  repository the agent works in: first the files it (and its subagents) edited recently, newest first; with none, the
+  direct subfolders that have uncommitted changes (up to 50 repositories are checked, symlinks are not followed). Only a
+  repository that is entirely inside that folder is shown, its git directory included: an edit elsewhere, or a `.git`
+  pointing outside, is ignored. Changes inside submodules are not shown in any diff or count. With one
+  repository its diff opens with a note naming it; with several, a list with the number of changed files lets you pick. With
+  none, the tab says no repository with changes was found. Paths stay on this computer: the page only gets the names. A
+  remote office shows the first repository only, without the list.
 - **Worktrees** lists every worktree of the agent's repository (what `git worktree list` prints): the branch (or
   `detached at <commit>`), `↑N` commits ahead and `↓N` behind its upstream, `✎N` files with uncommitted changes, the agents
   working there, and a **locked** or **folder gone** mark when git says so. The row of the agent you opened is tagged
