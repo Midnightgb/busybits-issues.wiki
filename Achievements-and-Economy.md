@@ -292,6 +292,16 @@ ring that has a thick double outline and a step number, so it does not depend on
   ("the agents don't have spare coins yet; you can chip in"), and **Start collection** now switches the card to its running state at once
   with the progress bar at 0 coins and keeps a status line.
 
+### Payday recap
+
+At the end of your local day (18:00 by default; store a number from 0 to 23 as `paydayHour` in the browser storage to change it) one
+notice sums up what you earned: "Payday: today you earned N (your share A, messages B, achievements C)". Your share is the part of the
+agents' earnings that reaches you, messages are the steady trickle and achievements are the paid tiers; a pool refund is not income.
+If the office was closed at that hour, the first open of the next day shows the missed day, named by its date. It shows once per day (the
+last day shown is kept in the browser storage), waits while your quiet hours are on and does not show on a day with no coins. It
+carries counts only: no room, project or task names, and no "best room", because the log has no per-room coins. The numbers come from
+`GET /api/economy/payday?day=YYYY-MM-DD`, read-only, with the same lock as the other economy reads.
+
 ## The casino
 
 The casino is a room of the office like the others, bought through a room collection (5,000 coins), but it takes **two room cells side
