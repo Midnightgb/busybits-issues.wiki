@@ -124,7 +124,9 @@ agent decides whether to buy: a coffee, a cookie or an energy drink (a short ani
 and wardrobe accessories (one per body part). Its personality tilts the decision. What it buys is its own and is drawn on its desk; when
 it leaves, the desk items go to your storage. Agents with a style trait (Vanity, Fashion) sometimes restyle themselves at a new day or
 when they go idle: clothes they own (free), a haircut (15 coins) or a dye (20 coins), at most once every 3 hours, shown as a sparkle
-bubble. Skin and eyes never change.
+bubble. Skin and eyes never change. Every agent also buys a **first piece of clothing** once it has coins to spare above its cushion
+(the central boosts the clothing wish for that first piece only; savers, with their higher aversion, take longer) and wears it as soon as it
+buys it. Payday (when the end-of-day salary lands) and a failed tool (only for the anxious) are shopping moments too.
 
 **Personalities.** Each agent has traits drawn once: the ones in [[Social Life]] plus **Anxiety, Collector, Minimalism, Generosity,
 Fashion and Superstition** (it touches the machine, wears a lucky item and has favorite numbers; it never changes anybody's odds). Agents that already existed keep the traits they had (the central stores the first draw in `personas.json`), so adding traits
@@ -160,7 +162,7 @@ ring that has a thick double outline and a step number, so it does not depend on
 2. **Pool:** open a collection (vaquinha) for a room or an object; the agents chip in and you can too (the ring is on "Start collection").
 3. **Buy:** buy directly with **Buy now**, or finish a collection with **Complete**.
 
-- **Objects:** the pro coffee machine (kitchen) and the arcade, big TV and sofa (lounge). When a goal is funded the object appears in a
+- **Objects:** the pro coffee machine (kitchen) and the arcade, big TV and sofa (lounge, which has three slots so all three can stand together). When a goal is funded the object appears in a
   free spot of its zone, stays when agents leave and joins the idle activities (a new "watch TV" outing and extra seats). An agent that
   leaves gets its share of an unfinished goal sent to you (within what it earned by work, as above). A goal that ever was a building pool never refunds a share this way, even if its pool marker was lost from the file. Each share is debited under its own reference, so a second chip of the same amount is always charged.
 - **Party.** The agents that chipped in gather around the new object for about 5 minutes (cheers, laughs and confetti) and you get the
