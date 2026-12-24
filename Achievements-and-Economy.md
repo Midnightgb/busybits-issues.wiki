@@ -160,6 +160,10 @@ In the shared zones the agents pool coins, each according to its personality (ge
   three names and "and N more". A bought room instead gets a brass plaque on the floor just inside its door reading "Funded by"
   the same names; there is no plaque on the floor for objects, so it never reads as if they paid for the room. The names are the
   agents' display names, the text never shows ids or project paths, and it only reads existing data: no coin moves. At most three hoardings show at once, and a zone with no free spot goes without one.
+- **Funded celebration.** When a goal is funded, a shower of pixel coins falls for about 4 seconds over the new room or object (at most 96 coins at a time,
+  drawn on the existing overlay, and the page redraws only while it falls), the agents who chipped in wave and cheer around it, and you get a one-time toast
+  "🎉 Big TV is funded! Donors: Rebeca, Bob and 2 more." once per goal, with display names only (never a project or task name). With reduced motion
+  there is no shower and no waving: only the toast and the plaque. It is visual only; no coin moves.
 - **Move.** In the office editor, the **Move ...** buttons (one per bought object) put each bought object in another free slot of its zone. The objects belong to
   the office: they cannot be sold or deleted.
 - **Rooms.** The shop also has six whole rooms: a second lounge and second restroom (1,500 coins each), a nap room (1,800), a gym
