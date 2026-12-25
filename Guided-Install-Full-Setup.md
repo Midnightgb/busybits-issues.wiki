@@ -66,7 +66,7 @@ STEPS
    - Tell me to run this in MY OWN interactive terminal inside the clone (because it asks for a password) and wait for me to say it finished:
        npm run remote:setup
      (optional flags: `--user <name>`, `--name <name>`, `--no-service`; `--off` turns it off). Do not run it yourself and do not ask for the password.
-   - Ask which features the phone may use (`permissions` is default; others: `messages`, `spawn`, `terminal` — warn that `terminal` exposes agent commands and output to anyone with the password). If I want more than `permissions`, ask before editing ~/.config/habblaud/env and set `HABBLAUD_REMOTE_ALLOW=<comma-separated list>`, replacing any existing line.
+   - Ask which features the phone may use (`permissions` is default; others: `messages`, `spawn`, `terminal`, `wallet` — warn that `wallet` lets the phone spend my coins (casino, purchases, chip-ins); warn that `terminal` exposes agent commands and output to anyone with the password). If I want more than `permissions`, ask before editing ~/.config/habblaud/env and set `HABBLAUD_REMOTE_ALLOW=<comma-separated list>`, replacing any existing line.
    - Ask me: "Also publish the remote port over Tailscale for access away from home?" If yes:
      - Run `tailscale status` to check Tailscale is up.
      - Remind me to point it at the remote port (443 when free, or the port `remote:setup` chose — never at 4747), and ask before adding `<computer>.<tailnet>.ts.net` to `HABBLAUD_ALLOWED_HOSTS` in ~/.config/habblaud/env (replacing any existing line).
@@ -191,7 +191,7 @@ HABBLAUD_REMOTE_ALLOW=permissions,messages,spawn,terminal
 - `terminal` — the live terminal view and deliveries. **Risk:** this exposes what the agents are doing (commands, output) to
   anyone who has the password, so add it only if you want it. (The *interactive* terminal still never runs from the phone.)
 
-Other values: `demo`, or `none` for view-only. With a login and any control feature (`permissions`, `messages` or `terminal`), you can also arrange rooms and mark sessions pending from another computer through the remote address. See [What works from the remote port](Phone-and-Remote-Access#what-works-from-the-remote-port) and [[Phone and Remote Access]].
+Other values: `demo`, `wallet` (spend your coins: casino, purchases, chip-ins; off by default), or `none` for view-only. With a login and any control feature (`permissions`, `messages` or `terminal`), you can also arrange rooms and mark sessions pending from another computer through the remote address. See [What works from the remote port](Phone-and-Remote-Access#what-works-from-the-remote-port) and [[Phone and Remote Access]].
 
 **Away from home (Tailscale).** With Tailscale on the computer and the phone, publish the remote (login) port to your own
 devices only, with a valid certificate at `https://<computer>.<tailnet>.ts.net`:

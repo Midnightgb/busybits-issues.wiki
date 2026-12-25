@@ -125,6 +125,10 @@ In **Settings** you choose how busy the screen looks:
 | **FPS limit** | 60, 30 or 15 (an upper bound: the map slows itself down when nothing moves) |
 | **Battery saver** | Automatic (phones and laptops on battery), On or Off: lowers the frame rate and drops blur and big shadows |
 
+Whoever **waits on you** also gets a small brass **numbered bell** over its head (it takes the place of the small alert marker, so there is one marker per agent; neighbours stand at two heights so a cluster stays readable), in the same order as the card at the bottom of
+the screen (the attention dock, see [[Notifications]]): the agent that has waited longest wears 1, then 2 and so on up to 9, then
+"9+". Only waiting agents get one, so a crowded office stays calm. The room banners (party, red CI) stay above it.
+
 ## Themes, wallpaper and time of day
 
 - **Office theme** (Settings › Appearance): **Automatic** follows the calendar (Halloween in October, Christmas from November 1

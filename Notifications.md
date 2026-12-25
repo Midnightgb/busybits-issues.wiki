@@ -5,8 +5,14 @@ the tab closed, and (optionally) as a push to your phone through ntfy.
 
 ## In the page
 
-- A **notice** pops up on screen when an agent **needs you** (permission, question, dialog) or fails, and when an
-  agent is overloaded or a machine goes offline. Notices also go to the feed.
+- A **notice** pops up on screen when an agent fails, is overloaded or a machine goes offline. Notices also go to the feed.
+- The **attention dock** is one brass call-bell card at the bottom of the screen for everyone who **needs you** (permission,
+  question, dialog), on desktop and on a phone. It shows the agent that has waited longest, like "Gustavo needs you · +3
+  more". Move through the queue with the **arrow keys** or by **swiping** sideways, press **Reply** to answer inline (an agent
+  that asks for a permission opens its permission card instead), and use the X to dismiss one; it comes back if that agent
+  waits again. Each waiting agent also has a small **numbered bell** over its head in the office, in the same order as the
+  queue (1 to 9, then "9+"). With a screen reader, the card is a region named "Who needs you" and says "Gustavo needs you: ...
+  1 of 4" as you step.
 - The **need you** counter in the top bar (and `P`) takes you to each request.
 - **Sounds** (off by default): a bell when someone needs you, plus typing and elevator sounds. **Settings › Sounds** has a
   master volume and per-category switches; with the tab hidden only the bell rings.

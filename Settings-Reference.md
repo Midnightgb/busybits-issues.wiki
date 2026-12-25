@@ -104,7 +104,7 @@ environment) at install; run `busybits setup` again to drop an old pin.
 | --- | --- | --- |
 | `HABBLAUD_REMOTE_USER` | none | Username for the remote port; with the hash it turns the port on |
 | `HABBLAUD_REMOTE_PASSWORD_HASH` | none | scrypt hash of the password (plain `HABBLAUD_REMOTE_PASSWORD` is rejected) |
-| `HABBLAUD_REMOTE_ALLOW` | `permissions` | `permissions`, `messages`, `terminal`, `spawn`, `demo` (comma-separated) or `none` |
+| `HABBLAUD_REMOTE_ALLOW` | `permissions` | `permissions`, `messages`, `terminal`, `spawn`, `demo`, `wallet` (comma-separated; `wallet` lets the phone spend your coins and is off by default) or `none` |
 | `HABBLAUD_REMOTE_PORT` | `4748` (or `443`) | Remote port (in Docker, the published port) |
 | `HABBLAUD_REMOTE_HOST` | `0.0.0.0` | Node mode: interface the remote port listens on |
 | `HABBLAUD_REMOTE_NAME` | `habblaud` | mDNS name for `<name>.local` (setup writes `busybits`) |

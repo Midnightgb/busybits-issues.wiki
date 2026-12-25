@@ -56,7 +56,7 @@ the fingerprint the setup showed.
   leaked, a certificate for any other site would be rejected. The CA key never goes into the container.
 - **What the phone can do** is set by `HABBLAUD_REMOTE_ALLOW`: `permissions` (the default: approve or deny requests and answer
   questions), `messages`, `terminal` (live terminal, deliveries, **End**, and **Stop the response**; typing into the interactive terminal and **Take over here** never work from the phone),
-  `spawn` (New agent, **End**, and **Stop the response**), `demo`, comma-separated, or `none` (view only).
+  `spawn` (New agent, **End**, and **Stop the response**), `demo`, `wallet` (off by default: the casino, purchases, chip-ins and agent transfers with your coins; a login without it only sees the wallet), comma-separated, or `none` (view only).
 - **Deliveries:** with `terminal` allowed, the box button lists what each agent finished, with a summary and attachments.
 - **Session:** 30 days; changing the password ends all sessions; **Settings › Phone access › Sign out** ends one. After 5
   wrong passwords in a row, each new attempt waits from 1 second up to 5 minutes.
@@ -88,7 +88,7 @@ the top bar, the chat view by default and a soft-key bar for the terminal. Phone
 
 ## What works from the remote port
 
-- **Per `HABBLAUD_REMOTE_ALLOW`:** `permissions` (approve or deny requests and answer questions), `messages` (send messages and images, manage custom rooms and favorites), `spawn` (New agent, **End** a session, and **Stop the response**), `terminal` (read-only live terminal view, deliveries, **End** a session, and **Stop the response**), `demo` (Demo mode toggle).
+- **Per `HABBLAUD_REMOTE_ALLOW`:** `permissions` (approve or deny requests and answer questions), `messages` (send messages and images, manage custom rooms and favorites), `spawn` (New agent, **End** a session, and **Stop the response**), `terminal` (read-only live terminal view, deliveries, **End** a session, and **Stop the response**), `demo` (Demo mode toggle), `wallet` (spend your coins: casino cashier and rounds, shop purchases, chip-ins to goals and agent transfers; never implied by the other features). On this computer the same routes also refuse any request that does not come from the Busybits page itself (no `Origin` header, or one that is not this page), so a script or an agent with a shell cannot spend your coins by calling the API.
 - **With login and any control feature (`permissions`, `messages` or `terminal`):** marking and clearing pending sessions, opening and closing office doors (the owner signed in with a control feature; a view-only login is refused), marking rooms and agents as seen, editing rooms and My office from a computer (phones and touch-only devices still see the arranged floor only), presentation marks and toggle, and checking for updates.
 - **View-only (`HABBLAUD_REMOTE_ALLOW=none`):** shows the live office only; every write above is refused.
 - **Stays local-only:** the interactive terminal (**Take over here** and typing into a session), room renaming, sharing a room with a building, office party, the character/pet/default-look editors, the team roster, the audit log, pairing and building linking, storage and history retention settings, applying updates, and dictation/host file pickers.

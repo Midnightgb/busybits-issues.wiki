@@ -29,6 +29,23 @@ restarts). It needs at least one real agent in the office; with nobody there it 
   reception wall** until the next report. If no portrait could be made, the frame shows a plain silhouette.
 - Reports frozen before this existed celebrate their hours only, and a report older than two weeks is not celebrated.
 
+## Day postcard
+
+A small picture of one day, made to paste into a chat or a README. Tap **Make postcard** on the timelapse bar (for the day you are
+watching) or **Make a postcard of the busiest day** at the top of a weekly report. A 1200x630 card appears in a preview with **Save PNG**
+(on a phone it opens the share sheet).
+
+- **What is on it, and nothing else:** the date, how many agents were working at the day's busiest minute, tasks closed, PRs merged,
+  the standup progress, the red CI count, your pet and a pixel-art slice of the office at that minute. A number Busybits does not know
+  for that day is left out: PRs merged and the standup board only exist for the current day, and the red CI tile is left out when
+  there was none.
+- **What is never on it:** a project, room, agent or machine name, a folder, a task title, a speech bubble, terminal text, a window
+  title, a door code or a building name. Rooms read **Room 1**, **Room 2**, and agents have no name tag. Your pet shows its species
+  and coat, never its name.
+- **Nothing leaves the browser.** The card is drawn in the page from the day's recording the server already keeps; no route is new,
+  nothing is uploaded, and it pays no coins and counts for no achievement. You save the PNG by hand.
+- The button is off, with a reason, when the day has no recording or nobody worked that day.
+
 ## Incidents line
 
 The **Moments of the week** card **Incidents** says how many CI incidents opened in the week, the median minutes from red to green of the

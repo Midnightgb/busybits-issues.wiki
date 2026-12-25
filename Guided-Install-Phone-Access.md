@@ -51,7 +51,8 @@ STEPS
    - Tell me to open https://<name>.local on the phone (add :4748 if port 443 was taken), accept the warning, tap "Install the
      Busybits certificate", trust it and compare the fingerprint the setup printed. Say that by default the phone can only
      approve and deny permission requests; more is allowed only with HABBLAUD_REMOTE_ALLOW (permissions, messages, terminal,
-     spawn, demo), which I should add myself only if I want it.
+     spawn, demo, wallet), which I should add myself only if I want it. `wallet` lets the phone spend my coins (casino,
+     purchases, chip-ins) and is off unless I list it, which I should add myself only if I want it.
 5. Summarize what changed, what is now exposed, and how to turn it off (A: delete the HABBLAUD_HOST line and restart;
    B: `npm run remote:setup -- --off` in the clone, then restart).
 ```
