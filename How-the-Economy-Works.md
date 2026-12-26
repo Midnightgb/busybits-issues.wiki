@@ -104,7 +104,7 @@ that runs the casino, the panels play on the building. Everything is in [[Casino
 ## Celebrations
 
 A funded goal makes a short **shower of pixel coins**, the agents that chipped in cheer, and an object shows its donors when you hover
-or tap it while a room gets a **"Funded by" plaque** inside its door. An agent that put coins in an open goal sometimes shows a **wishlist**
+or tap it while a room gets a **"Funded by" plaque** on its wall. An agent that put coins in an open goal sometimes shows a **wishlist**
 bubble ("Saving for: ..."). A cleared standup, the Monday awards, the trophy case and the alumni wall are other things the office puts on
 display. All of it is visual: no coin moves because of a celebration. See [[Shared Goals and Pools]] and [[The Office]].
 

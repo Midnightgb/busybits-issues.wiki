@@ -3,6 +3,36 @@
 Busybits tells you when an agent needs you in four ways: inside the page, in the browser, as a browser push that works with
 the tab closed, and (optionally) as a push to your phone through ntfy.
 
+## Several agents asking for the same thing
+
+When two or more agents wait for an answer to **exactly the same request** (same agent tool, tool, folder, permission mode
+and complete arguments; for Claude Code's Bash
+the free-text description does not count, since it is not executed), one card takes the top of the attention dock: "5 agents ask for the same thing", with the command,
+the folder and the names (each with that agent's own description of the command). **Allow these 5** (or **Deny these 5**, with one reason for all) first opens the full list and
+the whole request; a second press there decides. Each request is still answered and recorded on its own, and the result
+says when one had already been answered. A group answer never adds an "always allow" rule. **Answer one at a time** under
+the card brings the usual one-by-one card back.
+
+While a group card is up, the dock under it lists only the agents that are not in it. The confirm button sends exactly
+the requests it counts at that moment; one that is no longer on screen is not sent, and the result says so. It stays off
+until every line of the request (tool, folder, mode and command) has been on your screen; **Show what is left** scrolls to
+the next part, and if the group gets smaller the check starts over. In a low window, such as a phone held sideways, the
+card is shorter and shows one group at a time.
+
+A request for the same tool that is not identical stays out and keeps its own card. When it is a close lookalike, its
+sheet in the line at your door has its corner torn off and a small "≠"; from zoom 2.5, or when you point at it, a note
+shows the first character that differs, and the dialog and that agent's permission card show it too. Other requests are
+only named. The sheet is whole again once the group is gone.
+
+The dialog names the agent tool and the raw tool name above the arguments, its buttons stay on screen while the middle
+scrolls, and a list of names longer than its box says how many more there are.
+
+A request stays on its own whenever the office cannot prove it is identical: it is too long to show in full (about 4,000
+characters), the office would mask something in it (a secret, or text that looks like one), it comes from another account or
+Codex home, the permission hook is older than this feature or sent no permission mode, a number in it cannot be compared
+safely, or it is a question or a plan approval. Requests from another machine group only with that machine's own. Update
+the permission plugin (and the Codex hooks) on every machine to get groups.
+
 ## In the page
 
 - A **notice** pops up on screen when an agent fails, is overloaded or a machine goes offline. Notices also go to the feed.
@@ -14,14 +44,19 @@ the tab closed, and (optionally) as a push to your phone through ntfy.
   queue (1 to 9, then "9+"). With a screen reader, the card is a region named "Who needs you" and says "Gustavo needs you: ...
   1 of 4" as you step.
 - The **need you** counter in the top bar (and `P`) takes you to each request.
-- **Sounds** (off by default): a bell when someone needs you, plus typing and elevator sounds. **Settings › Sounds** has a
+- **Sounds** (off by default): a bell when someone needs you, plus typing, elevator and pneumatic post sounds. **Settings › Sounds** has a
   master volume and per-category switches; with the tab hidden only the bell rings.
 - **Browser notifications** (**Settings**, asks the browser for permission) show the same alerts while the tab is in the
   background.
 - **The bell** next to the trophy holds short notes from your leaders and the weekly report notice (see below).
 - **Achievement toasts:** earning a tier shows a gold-bordered toast once, with the badge and the coins ([[Achievements and Economy]]).
-- **What's new:** after an update, the **What's new** window shows what changed since you last looked, each item with a line on how
-  to try it. Which items you have seen is remembered on the server, so the computer and the phone agree and nothing repeats.
+- **What's new:** after an update a cork board with photos of the newest changes opens by itself, once ([[Getting Started]]). It never
+  opens in presentation mode or on a page you reached through an alert.
+
+## A conversation open twice
+
+When one conversation runs in two terminals, the browser notification says so, with the plain Busybits icon, and a toast
+appears in the page. It is not counted as an agent that needs you.
 
 ## Notes from the leaders (the bell)
 
@@ -92,6 +127,9 @@ its turn** and a **card reminder** for a card you own (see below). It comes from
 per agent and event every 2 minutes, at most 6 per minute. The push notification opens the home page (never a deep link, so
 no agent id leaves the machine). The server only posts to the browsers' push services (Apple, Google, Mozilla, Windows),
 never follows a redirect and gives up after 10 seconds.
+
+**While you present:** an agent or room that presentation mode hides sends no browser push, no browser notification and no alert of the
+desktop app, because any of those screens may be the one you share. ntfy still tells your phone.
 
 **Where it is kept:** `push.json` in the data folder (mode 0600): a VAPID key pair made the first time push is used and one
 entry per device. Nothing in the API ever returns a device's endpoint or keys. Deleting the file resets the keys; devices

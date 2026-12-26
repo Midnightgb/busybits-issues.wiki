@@ -98,6 +98,26 @@ browser). Opening it again just brings it to the front. On a phone it fills the 
   your own showcase, not a visitor's.
 - **Unlock toast.** The first time a tier is reached you get a gold-bordered toast with the badge and the coins, with a short sound. A
   tier that was already earned in the wallet this page had does not toast again; the first sync of a page stays quiet.
+- **A badge comes home.** The same moment is played in the office. A ribboned capsule races through the pneumatic post to My office and
+  lands on your desk, its lid jumps off, the badge rises and turns once in the light, and then it flies to the trophy case in the
+  reception. Each tier adds something to the one before it:
+
+  | Tier | What it adds |
+  | --- | --- |
+  | Bronze, and badges with a single tier | The capsule, the badge over your desk and a burst of paper |
+  | Silver | A ring of light on the floor and two colleagues who clap at the door |
+  | Gold | Rays, a line that lights up from end to end, and a cheer from every agent with nothing to do |
+  | Ruby | The light of the room goes down, paper falls in the whole room and a small crowd gathers outside |
+  | Diamond | The capsule crosses the whole line, light falls through the windows onto the lawn, confetti in every room, and a banner with the badge high on the wall of My office until midnight |
+
+  A **hidden** achievement comes in a black capsule that shakes with a "?" and opens in violet smoke. Several badges at once share one
+  show: the best leads and the others stand around it. Agents who work, wait for you or wait for a shell are never called and never
+  cheer. When the light goes down it stays bright in the corridor, where people wait for you, and it does not go down at all while a
+  request runs out in less than 30 seconds. The camera never moves: when My office is outside the picture, or a window lies over it, the
+  toast gets a button **See it in the office**, and the show waits about 20 seconds for you. Only the toast appears in presentation
+  mode, in the time-lapse, in a visit and in the first 10 seconds of a page. With reduced motion the badge stands still over the desk for
+  five seconds. It moves no coin.
+- **New badges twinkle.** The badges you have not looked at yet stand on top of the trophy case and twinkle until you open Achievements.
 - **"New" dot.** After the toast, the badge you just earned is marked with a dot and a **New** tag and listed first in its tab, and the
   trophy button keeps its red dot until you close the window after seeing it. Which badges you have seen is remembered **in this browser
   only** (the first time, everything already earned counts as seen).
@@ -171,8 +191,8 @@ ring that has a thick double outline and a step number, so it does not depend on
   coin marked "+N" hops to it when an agent
   chips in and you see it. When the goal is funded the site comes down in a dust puff (skipped with reduced motion) and the
   object appears. Hover over a funded object (or tap it on a touch screen) to read "Paid for by Rebeca, Bob and 2 more": up to
-  three names and "and N more". A bought room instead gets a brass plaque on the floor just inside its door reading "Funded by"
-  the same names; there is no plaque on the floor for objects, so it never reads as if they paid for the room. The names are the
+  three names and "and N more". A bought room instead gets a brass plaque on its wall, near the sign, reading "Funded by"
+  the same names (as many as fit there, then "+N"); objects have no plaque, so it never reads as if they paid for the room. The names are the
   agents' display names, the text never shows ids or project paths, and it only reads existing data: no coin moves. At most three sites show at once, and a zone with no free spot goes without one.
 - **Construction sites.** What an open collection will build shows up where it will stand. A room goal gets a construction site in
   the free cell of the rooms block that the room will take (no park is drawn under it, and nobody walks in), with a sign showing the
@@ -305,6 +325,15 @@ If the office was closed at that hour, the first open of the next day shows the 
 last day shown is kept in the browser storage), waits while your quiet hours are on and does not show on a day with no coins. It
 carries counts only: no room, project or task names, and no "best room", because the log has no per-room coins. The numbers come from
 `GET /api/economy/payday?day=YYYY-MM-DD`, read-only, with the same lock as the other economy reads.
+
+With the notice comes an **envelope**: it travels through the pneumatic post and leans on the monitor of your desk in My office. Tap it, or
+press **Open** on the notice (or pick "Open the payslip" in the command palette), to see the **payslip**: a narrow slip with a line per reason, the total and a stamp with the date. The
+envelope waits there, also after a reload of the page, until you open it or until the next payday. The slip shows what the day adds up to
+when you open it: before midnight the sum is called "So far today", afterwards "Total of the day". It pays nothing, the coins are in your
+wallet already, and it is remembered in this browser only.
+
+In Demo mode the command palette plays all of this with made-up badges and a made-up payday (type "demo"). They say "Demo", they are never
+stored, your own envelope and badges stay where they are, and nothing of it is left when you switch Demo mode off.
 
 ## The casino
 

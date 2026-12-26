@@ -81,6 +81,11 @@ look. Details: [[Security and Privacy]].
 
 Full reference: `docs/buildings.md` in the source repository.
 
+## Seasons in the city
+
+The city takes the season of your office (Settings, Appearance, Outdoors, or the calendar when it is on automatic): its lawns,
+gardens and trees follow it, and in winter snow lies on the ground and on every roof.
+
 ## Light social in the city
 
 If your building server says it supports it, the city also has: a heart on any building that is not yours (the count shows on its sign), a wheel of ten greetings (key **G**), a stamp at a door (key **C**, within 2 steps or inside, one per building per day, never showing who), profile cards, **Report** and **Block** on a player's card (report first: after a block the server cannot take a report any more), and a "While you were away" card with visits, hearts and stamps when you connect. Blocked players are listed, with **Unblock**, in Settings › Buildings. Without that support none of it appears. See `docs/buildings.md`.

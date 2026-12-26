@@ -90,7 +90,8 @@ the top bar, the chat view by default and a soft-key bar for the terminal. Phone
 
 - **Per `HABBLAUD_REMOTE_ALLOW`:** `permissions` (approve or deny requests and answer questions), `messages` (send messages and images, manage custom rooms and favorites), `spawn` (New agent, **End** a session, and **Stop the response**), `terminal` (read-only live terminal view, deliveries, **End** a session, and **Stop the response**), `demo` (Demo mode toggle), `wallet` (spend your coins: casino cashier and rounds, shop purchases, chip-ins to goals and agent transfers; never implied by the other features). On this computer the same routes also refuse any request that does not come from the Busybits page itself (no `Origin` header, or one that is not this page), so a script or an agent with a shell cannot spend your coins by calling the API.
 - **With login and any control feature (`permissions`, `messages` or `terminal`):** marking and clearing pending sessions, opening and closing office doors (the owner signed in with a control feature; a view-only login is refused), marking rooms and agents as seen, editing rooms and My office from a computer (phones and touch-only devices still see the arranged floor only), presentation marks and toggle, and checking for updates.
-- **View-only (`HABBLAUD_REMOTE_ALLOW=none`):** shows the live office only; every write above is refused.
+- **View-only (`HABBLAUD_REMOTE_ALLOW=none`):** shows the live office only; every write above is refused. While you present it leaves out the agents and rooms you marked
+  with **Hide when presenting**, and gives no recordings and no day numbers.
 - **Stays local-only:** the interactive terminal (**Take over here** and typing into a session), room renaming, sharing a room with a building, office party, the character/pet/default-look editors, the team roster, the audit log, pairing and building linking, storage and history retention settings, applying updates, and dictation/host file pickers.
 
 ## Limits
@@ -101,3 +102,9 @@ the top bar, the chat view by default and a soft-key bar for the terminal. Phone
 - If the computer's IP changes, `docker:up` re-issues the server certificate with the same CA when needed.
 
 Step by step with an AI agent: [[Guided Install Phone Access]].
+
+## The round: one request after the other
+
+When several agents wait, tap **+N more** on the card at the foot of the screen, or flick that card upwards. The oldest
+request opens and, after you tap your answer, the next one comes by itself. The strip at the top says who asks, where and
+how many are left; tap the arrow to skip one and the cross to stop. It never answers for you.

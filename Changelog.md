@@ -5,8 +5,8 @@ as Added, Changed, Fixed and Security. The notes of each version are also publis
 repository: [busybits-issues releases](https://github.com/Midnightgb/busybits-issues/releases).
 
 Inside the app, **Settings › About › See what changed** opens the notes of the version you are running, the **What's new** window shows
-what changed since you last looked (each item with a line on how to try it), and the green **New version** badge in the top bar means
-a newer one is out ([[Getting Started]] explains updating).
+photos of the newest changes and a list of the rest, and the green **New version** badge in the top bar means a newer one is out
+([[Getting Started]] explains updating and that window).
 
 The wiki describes the **current** behavior; when a feature page and the changelog disagree, the changelog entry of the
 latest version wins and the page needs a fix ([[Contributing]]).

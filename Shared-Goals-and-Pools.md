@@ -74,8 +74,8 @@ What the office does when a collection is open, when it is funded and while an a
   kitchen for the coffee machine) with an outline of the thing and a 5-step progress bar; a coin marked "+N" hops to it when an agent
   chips in and you see it. When the goal is funded the hoarding comes down in a dust puff (skipped with reduced motion) and the
   object appears. Hover over a funded object (or tap it on a touch screen) to read "Paid for by Rebeca, Bob and 2 more": up to
-  three names and "and N more". A bought room instead gets a brass plaque on the floor just inside its door reading "Funded by"
-  the same names; there is no plaque on the floor for objects, so it never reads as if they paid for the room. The names are the
+  three names and "and N more". A bought room instead gets a brass plaque on its wall, near the sign, reading "Funded by"
+  the same names (as many as fit there, then "+N"); objects have no plaque, so it never reads as if they paid for the room. The names are the
   agents' display names, the text never shows ids or project paths, and it only reads existing data: no coin moves. At most three hoardings show at once, and a zone with no free spot goes without one.
 - **Party.** The agents that chipped in gather around the new object for about 5 minutes (cheers, laughs and confetti) and you get the
   notice "The office bought {object}! 🎉 {n} agents". It happens once per goal.
@@ -88,6 +88,21 @@ What the office does when a collection is open, when it is funded and while an a
   ~10 minutes and three bubbles on screen at once, and with reduced motion it shows just the same, still. In the agent's details (the **Purchases** section)
   a line reads "Saving for: Sofa (🪙30 / goal 50/100)": its own coins, then what the goal has gathered over its price. The world reads the open goals it
   already receives and the details read GET /api/economy/common; nothing is added on the server and no coin moves.
+
+## The work on the roof
+
+Besides the goals there is one long work: the [terrace on the roof](The-Office.md#the-work-on-the-roof), 40,000 coins in five stages.
+It is not in the catalog and is no goal of the building, so it has rules of its own:
+
+- **Agents.** They give by the same rule as to a goal. While a goal can take coins every third gift goes to the roof, and when none can,
+  every gift does.
+- **The house.** The 50 coins of a cleared standup board go to a goal first and to the roof when no goal is open, never more than 50 a day
+  in all.
+- **You.** With the wallet of this computer the card has a field for your own coins. What is too much for one stage counts for the next,
+  and at the end only what is missing is taken. With a **building account** the team pays: your account is never debited for it.
+- **Final.** There is no refund, also not when an agent leaves. A pause stops all gifts and loses nothing.
+
+It pays nobody: no coins, no achievement, no ranking and no amount per agent. The end of a stage gives one notice.
 
 ## Pending operations
 

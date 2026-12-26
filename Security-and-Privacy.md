@@ -41,7 +41,7 @@ the plugins that act: `npm run mod:install -- --sem-permissoes --sem-mensagens`.
 Every state-changing action that did **not** come from you on this computer is recorded in `~/.habblaud/audit/audit.log`
 (JSON lines, mode `0600`, rotated at 5 MB, 3 files kept): the phone with login, a paired machine acting on the central (and
 the reverse), and a building teammate's request. Each entry has the time, actor, origin (`remote`, `satellite`, `building`, or
-`network`), action (`spawn`, `message`, `pty-open`, `pty-input`, `permission-answer`, `demo-toggle`, `task-change`,
+`network`), action (`spawn`, `message`, `pty-open`, `pty-input`, `permission-answer`, `permission-withdrawn` (the agent's hook left before its request could be shown), `demo-toggle`, `task-change`,
 `settings-change`, `pairing`, `building-link`, `building-request`, `login`), the target id and the result (`ok`, `denied`,
 `failed`).
 

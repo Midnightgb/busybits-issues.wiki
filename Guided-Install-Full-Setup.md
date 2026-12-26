@@ -94,11 +94,11 @@ STEPS
    - Run `busybits task list` to confirm the task board works.
    - Remind me that `/rename <name>` in an agent session makes it a leader for cards with `--owner "<name>"`, and `busybits task add "..." --owner "<name>" --status todo` adds a card.
 10. Newer features worth knowing (no commands; tell me where to look and do not change anything):
-   - Coins, achievements and the shop: the trophy button in the top bar opens Achievements; the coin button opens Economy (Summary, Rooms and Spending); paid clothes, masks, pets, desk items and themes are bought where I pick them, with a Buy button.
+   - Coins, achievements and the shop: the **Money** drawer of the top bar (always showing my balance) opens Economy (Summary, Rooms and Spending), Purchases and goals, the Casino cashier, Rooms for sale and Achievements (in the Classic interface: the coin and trophy buttons of the top bar); paid clothes, masks, pets, desk items and themes are bought where I pick them, with a Buy button.
    - Rooms and objects for the whole office (a gym, a big TV, the casino) are shared goals ("vaquinhas"): the agents chip in on their own, I can chip in too, and "Complete" pays what is missing. If I later link a building server whose account keeps the wallet, my coins move into the account one time, the goals become pools on the building, "Buy now" appears, and the casino plays on the building when it runs one. Read https://github.com/Midnightgb/busybits-issues/wiki/How-the-Economy-Works for the map.
    - The agents have their own wallets and personalities; in an agent's details there are Purchases and Reset personality (owner only).
    - Every Monday the weekly report freezes last week (hours, MVP agent, coins, one section per linked machine) and notifies me through the bell, ntfy and browser push.
-   - The bell next to the trophy holds short notes from my leaders (`busybits notify`), and the What's new window shows what changed after an update.
+   - The bell next to the trophy holds short notes from my leaders (`busybits notify`), and after an update the What's new window opens by itself with photos of the newest changes, each with a Show me button (again later: Work drawer, What's new).
 11. Final verification and next steps:
    - Run and report a compact table with what you observed for each:
      - Health: `curl -s http://127.0.0.1:4747/api/health` (`"ok":true` and `sources`)
@@ -270,7 +270,8 @@ A **reminder** you set on a card you own fires through [[Notifications]] — so,
 5. **Create a card with a reminder** (`busybits task add …`, then set the timer on the card) and confirm the reminder reaches
    your phone.
 6. **Set up presentation mode before you share your screen**: mark the agents and rooms you do not want visible, then toggle
-   presentation mode on; the marked items disappear from the office while the agents keep running.
+   presentation mode on; the marked items disappear from the office at once while the agents keep running. Whatever else would say their
+   name goes too: awards, the frames of former agents, the history, and the tasks and pull requests of a hidden project.
 
 ## Check it is all on
 

@@ -71,7 +71,10 @@ Every version has its own section in `CHANGELOG.md`. While working, note changes
 2. Replace Unreleased with the version and date (`## [0.3.0] - YYYY-MM-DD`), leave an empty Unreleased above it and update the
    links at the end. `npm test` fails if the version has no section.
 3. Merge into `main`, wait for CI to pass on that commit, then `npm run release` (needs an authenticated `gh`;
-   `-- --dry-run` only prints the notes; `-- --notes-only` republishes the public notes). It refuses to run until the `ci.yml`
+   `-- --dry-run` only prints the notes, exactly as they would be sent, and their length; `-- --notes-only` republishes the
+   public notes). A section of more than 60,000 characters goes out in short, every entry with its title and first sentence;
+   if even that is more than the 125,000 characters GitHub takes, the command stops before the tag. It also stops while the section still holds
+   `<!-- opening -->`, the place for its opening paragraph. It refuses to run until the `ci.yml`
    workflow succeeded for that exact commit. It creates the `vX.Y.Z` tag and release and the same notes in the public notes
    repository. Pushing the tag runs `.github/workflows/release.yml`, which publishes to npm (needs the `NPM_TOKEN` secret).
 

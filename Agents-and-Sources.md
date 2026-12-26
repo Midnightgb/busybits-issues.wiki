@@ -36,6 +36,17 @@ the percentages and reset times in `~/.habblaud/usage/<account>.json`; they arri
 Claude Code, a statusline tap does the same (clone only: `npm run usage:install`). Numbers older than 30 minutes show as
 **outdated**; a window that already reset shows **—** until new numbers arrive.
 
+**Will it last?** Under the bars of an account's card, one sentence says whether the quota lasts until it starts again, the
+answer first: "Runs out at 16:50: 50 min before the reset", with the pace it rests on (the last hour's once there are 30
+minutes of readings, before that the average of the window). **The week is counted in whole days**, because a running average
+of its first days does not know about the nights and free days to come: at first it only says how much was used ("34% of the
+week used in 2 days"), later one of three things, never a time: it lasts, it **will be tight** ("Tight week: 62% used, 3 days
+to go", when ordinary days to the end would come to about 105% or more, or 90% is used), or it runs out on a named day, only
+when it does so even leaving room for two free days. The week takes the line from the five hours when it is tight or runs out. The small signal
+beside it says the same without colour (arm up: it lasts; arm level: it runs out before the reset; arm level with a notch cut
+into its tip: it will be tight). Old readings give no forecast, and after a reset the card says "Started again at ..., no reading since" until new
+numbers arrive. The days are remembered in memory only, so after a restart the estimate of the week is coarser.
+
 **Answering from the office:** with the permissions plugin, a permission request makes the character raise a hand and the
 details show **Approve**, **Approve and don't ask again**, **Deny** (with a reason) or **Answer in terminal**; agent
 questions work too. Whichever answer comes first wins. See [[Terminal and Chat View]].

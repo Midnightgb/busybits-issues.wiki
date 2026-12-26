@@ -19,7 +19,7 @@ The first time you open the office after a new report, the central starts one ce
 restarts). It needs at least one real agent in the office; with nobody there it waits for the next time you open it.
 
 - The agents present gather in the **reception lobby** for about a minute. The week's **MVP** walks to a small podium and **three
-  award cards** pop up. The cards come from the week's real numbers: **Most tasks** (tasks closed), **Most patient** (the longest wait
+  award cards** pop up. The cards come from the week's real numbers: **Most tasks** (tasks closed; standup notes do not count), **Most patient** (the longest wait
   of the week), **High roller** (coins in bets) and **Most hours** (hours worked, always available). The MVP's best standings come
   first; a quiet week shows fewer cards. The cards sit over the office and let clicks through; **Close** dismisses them.
 - The MVP earns **30 coins gross** once per report, through the same income path as a task: **24 go to the agent and 6 to you** as the
@@ -32,7 +32,7 @@ restarts). It needs at least one real agent in the office; with nobody there it 
 ## Day postcard
 
 A small picture of one day, made to paste into a chat or a README. Tap **Make postcard** on the timelapse bar (for the day you are
-watching) or **Make a postcard of the busiest day** at the top of a weekly report. A 1200x630 card appears in a preview with **Save PNG**
+watching) or **Make a postcard of the busiest day** at the top of a weekly report (when that day is no longer recorded, the page says so instead). A 1200x630 card appears in a preview with **Save PNG**
 (on a phone it opens the share sheet).
 
 - **What is on it, and nothing else:** the date, how many agents were working at the day's busiest minute, tasks closed, PRs merged,

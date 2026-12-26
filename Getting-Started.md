@@ -65,6 +65,10 @@ The steps turn green by themselves. **See an example office** turns on [demo mod
 look around with made-up agents. The panel hides itself once the first three steps are done and never blocks the office
 (`Esc` closes it). Reopen it from **Help › Getting started** or **Settings › Getting started**.
 
+When the office is set up, **Take the tour** in that panel hands you over to the person at the reception desk: she shows
+you the office on foot in five stops, and it works before your first agent has arrived. See
+[[The Office#your-first-day-a-tour-with-the-receptionist]].
+
 ## Install the Claude Code mod
 
 `busybits setup` already does this when `claude` is on your PATH. The mod (a plugin that runs inside Claude Code) gives you:
@@ -85,6 +89,10 @@ It needs **Claude Code 2.1.287 or newer** (`claude --version`). Sessions that we
 Add `?mock=1` to the address (<http://localhost:4747/?mock=1>) to simulate everything in the browser, or use **View demo**
 (when the office is empty) or **Settings › Demo mode** to add made-up agents next to the real ones. `HABBLAUD_DEMO=1`
 starts with demo mode on. Demo mode also shows a made-up game layer (coins, achievements, a gym and a casino, a standup board and a CI plaque) that you can look at but not spend: it is never written to your wallet or reported to your account, and your own wallet returns when demo mode ends. Parameters: `&speed=3` speeds time up and `&sessions=6` changes the number of simulated sessions.
+
+## The interface: Office or Classic
+
+The interface is made of the same things as the office: a walnut front desk on top, a felt board for the agent list, a paper strip for the activity, a file on a clipboard for the details. The tools of the top bar sit in four labelled drawers (Office, Work, Money, Me); open one to see each tool with its name, what it does and its shortcut. Your balance is always visible on the Money drawer. If you prefer the dark panels from before, choose **Settings, Appearance, Interface, Classic**. Adding `?skin=classic` or `?skin=office` to the address shows one look for that page load only, which is handy to compare them.
 
 ## Where things live
 
@@ -129,9 +137,18 @@ busybits update --rollback   # back to the previous version
 
 ## What's new after an update
 
-After an update, the **What's new** window shows what changed since you last looked, each item with a line on how to try it (the top
-of the changelog: Unreleased and the latest 3 versions). Which ones you have seen is remembered on the server, so the computer and the
-phone agree and nothing repeats. **Settings › About › See what changed** opens the notes of the version you are running ([[Changelog]]).
+After an update, the **What's new** window opens by itself: up to five photos of the newest changes pinned on a cork board, the first one
+large, each with one sentence. **Show me** closes the window and takes you to the thing: a drawer opens, the camera flies there, or your
+character runs to the ping-pong table or out of the door (the first key or tap takes over). A strip of paper below them says how many
+more changes there are and opens a list (Added, Changed, Fixed); press a line to read the whole note and how to try it.
+
+- **Got it** marks everything as seen. Any other way out (Esc, the cross, **Show me**) marks only the photos that were on your screen.
+  What you have seen is remembered on the server, so the computer and the phone agree and nothing comes twice.
+- It opens at most once per page load, and never on a first install, in presentation mode, during a replay, on a page opened from an
+  alert, or on a device that may only look.
+- To see it again: **Work › What's new** in the top bar (on a phone, behind the three dots), the command palette, or the leaders' bell.
+
+**Settings › About › See what changed** opens the notes of the version you are running ([[Changelog]]).
 
 ## Desktop app (early)
 

@@ -134,6 +134,7 @@ environment) at install; run `busybits setup` again to drop an old pin.
 | Setting | Notes |
 | --- | --- |
 | Appearance › Office theme | Automatic, None, Christmas, Halloween ([[The Office]]) |
+| Appearance › Outdoors | Automatic, Spring, Summer, Autumn, Winter: the season outside the building, also in wallpaper mode, on postcards and on the floors of shared buildings ([[The Office]]) |
 | Character names, Activity bubbles, Movement | Always/Automatic/On pointing; All/Important/None; Calm/Normal/Lively |
 | Day/night cycle, FPS limit, Battery saver, Pause when hidden | See [[The Office]] |
 | Sounds, browser notifications | Off by default ([[Notifications]]) |
@@ -145,7 +146,7 @@ environment) at install; run `busybits setup` again to drop an old pin.
 | Characters › Default style, My avatar | Appearance for new agents, your own character and traits |
 | My avatar › Pet | A cat or a dog (a miniature pinscher) in your office (off by default): kind, coat, name and name tag; teammates see it on your floor |
 | Machines | Pairing codes, last seen, **Unpair** (Desvincular) ([[Multiple Machines]]) |
-| Top bar › Economy, trophy, bell | Economy window, achievements, leaders' notes ([[Achievements and Economy]], [[Notifications]]) |
+| Top bar › Money drawer (Economy, Achievements) and Work drawer (Leader notes); in Classic: the coin, trophy and bell buttons | Economy window, achievements, leaders' notes ([[Achievements and Economy]], [[Notifications]]) |
 | Phone access | Sign out ([[Phone and Remote Access]]) |
 | Buildings | Linked buildings ([[Buildings and Teammates]]) |
 | Activity log | What others did on your office; filters and download ([[Security and Privacy]]) |
@@ -181,7 +182,7 @@ inside the attachments or history folder and never follow symbolic links. Retent
 ## Files Busybits keeps (data folder, `~/.habblaud`)
 
 `names.json` (pinned characters), `rooms.json` (room names), `favorites.json` (custom rooms), `floor-layout.json` (arranged
-rooms), `team.json` (your roster, if you made one), `finished.json` (marks you have seen), `pending.json` (sessions you marked as pending), `timeline/`, `stats/`,
+rooms), `team.json` (your roster, if you made one), `finished.json` (marks you have seen), `recap.json` (when you were away and what was merged meanwhile, for [[The Office]]: 7 days at most), `pending.json` (sessions you marked as pending), `timeline/`, `stats/`,
 `attachments/`, `usage/`, `audit/audit.log`, `ntfy.json`, `push.json`, `pulse.json` (daily summary switch, hour and last day), `look-salt` (a random secret that never leaves the machine),
 `economy.json` and `economy-wallets.json` (coins), `personas.json` (agents' traits), `weekly/` (weekly reports), `leader-notes.json`, `buildings/`, `satellite/link.json`, `remote-tls/`, `central-tls/`, `world.json`, `updates.json`. Secrets are stored with
 owner-only permissions (files `0600`, folders `0700`).

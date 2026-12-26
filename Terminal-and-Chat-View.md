@@ -53,7 +53,12 @@ the reason. Subagents do not receive messages.
 With the permissions plugin, when an agent asks for permission (run a command, edit a file, open a page) the character
 raises a hand, a notice with **Reply** pops up, and the details show the command or diff with **Approve**, **Approve and
 don't ask again** (the same rule the terminal would offer), **Deny** (optionally with a reason, and interrupting) or **Answer
-in terminal**. The terminal dialog stays too: whichever answer comes first wins. The **need you** counter and `P` take you to
+in terminal**. The terminal dialog stays too: whichever answer comes first wins. **Approve** stays off until the
+request has been in view for a moment and, for a long command, until you have opened it to its end; a held key and the
+second click of a double click do nothing. **Deny** and **Answer in terminal** also work while the details load or fail. A
+request too long to show can only be approved in the terminal; a very long file says how much of it is not shown. When
+anything is hidden because it looks like a secret, **Approve** stays off: read the request and answer in the terminal. This
+protects you from your own finger, not from other programs on the same computer. The **need you** counter and `P` take you to
 each request. **Agent questions** work the same way (pick options, or write your own under **Other**).
 
 The hook only diverts a request when some Busybits page is open on this computer; with Busybits stopped it exits at once and

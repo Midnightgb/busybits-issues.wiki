@@ -78,7 +78,9 @@ of bets: the building debits the total stake, draws once, pays the total and cou
 jackpot or the lucky charm). The limits are the building's: 5-200 chips per cell (VIP 25-1,000), at most 1,000 in all (VIP 5,000), at most 10 cells;
 the central checks them before sending, and if the building refuses the list anyway it says the bets are outside the table limits. If the reply is
 lost the play stays pending like any other round: "verify" sends the very same list again, in the same order, and the building answers the round it
-already played, so a lost reply never plays twice. A building that does not say it yet keeps the **one chip at a time** board (a tap moves it)
+already played, so a lost reply never plays twice. If the
+building stops saying it takes several bets while one is unanswered, the list is not sent again: the other games and the cashier wait until you discard it, or up to 15 minutes, after which it is
+dropped as unknown (check your chips). A building that does not say it yet keeps the **one chip at a time** board (a tap moves it)
 with the note "Several bets per spin are coming to the building soon".
 
 ## Life in the room
